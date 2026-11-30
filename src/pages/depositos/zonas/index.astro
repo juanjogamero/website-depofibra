@@ -2,11 +2,18 @@
 import Layout from '../../../layouts/Layout.astro';
 import { depositLocalLandings } from '../../../data/depositLocalLandings';
 
-const newZones = depositLocalLandings.filter(zone => zone.slug === 'avila' || zone.slug === 'salamanca');
-const otherZones = depositLocalLandings.filter(zone => zone.slug !== 'avila' && zone.slug !== 'salamanca');
+import { spanishCommunities, existingGuideByProvince } from '../../../data/nationalCoverage';
+
+const publishedSlugs = new Set(depositLocalLandings.map(zone => zone.slug));
+const guideFor = (province: string): string | undefined => {
+  const slug = existingGuideByProvince[province];
+  return slug && publishedSlugs.has(slug as typeof depositLocalLandings[number]['slug']) ? `/depositos/${slug}/` : undefined;
+};
+const provinceCount = spanishCommunities.reduce((n, community) => n + community.provinces.length, 0);
+const guideCount = spanishCommunities.reduce((n, community) => n + community.provinces.filter(name => !!guideFor(name)).length, 0);
 ---
-<Layout title="Depósitos de poliéster por provincias | Depofibra"
-  description="Consulta depósitos de poliéster PRFV para fincas, riego y granjas por provincia. Compara usos y prepara un presupuesto con modelo, código postal y descarga."
+<Layout title="Depósitos de poliéster por comunidades y provincias | Depofibra"
+  description="Consulta depósitos de poliéster por comunidad y provincia. Accede a guías de zonas documentadas y pide presupuesto según producto, destino y transporte."
   canonical="https://depofibra.com/depositos/zonas/"
   activeNav="depositos"
   ogImage="/images/productos/deposito-vertical.jpg"
@@ -26,24 +33,41 @@ const otherZones = depositLocalLandings.filter(zone => zone.slug !== 'avila' && 
       <nav aria-label="Migas de pan" class="zn-crumb"><a href="/">Inicio</a><span aria-hidden="true">/</span><a href="/depositos/">Depósitos</a><span aria-hidden="true">/</span><span>Provincias</span></nav>
       <header class="zn-hero">
         <span class="eyebrow">DEPÓSITOS PRFV · ZONAS DE CONSULTA</span>
-        <h1>Depósitos de poliéster por provincias</h1>
-        <p>¿Necesitas un depósito para reserva de agua, una finca o una explotación ganadera? Trabajamos con depósitos de <strong>100 a 60.000 litros según familia y modelo</strong>. Aquí puedes consultar situaciones de instalación y entrega en diferentes zonas, sin confundir una página provincial con una tienda o delegación local.</p>
-        <p><strong>Depofibra comercializa desde Casariche, Sevilla, referencias de fabricantes externos.</strong> No son sucursales ni indicamos stock o transporte garantizado en estas provincias: todo presupuesto depende del modelo, lugar de carga, destino y acceso.</p>
+        <h1>Depósitos de poliéster por comunidades y provincias</h1>
+        <p>¿Necesitas un depósito para reserva de agua, una finca o una explotación ganadera? Trabajamos con depósitos de <strong>100 a 60.000 litros según familia y modelo</strong>. Aquí encontrarás un índice de las 17 comunidades autónomas y 50 provincias, con enlaces a las guías provinciales que sí están publicadas. La relación geográfica no significa que haya una página específica, una oficina o un suministro confirmado en cada provincia.</p>
+        <p><strong>Depofibra comercializa desde Casariche, Sevilla, referencias de fabricantes externos.</strong> No hay sucursales anunciadas en otras provincias ni se garantiza el suministro por aparecer un territorio en este índice: cada presupuesto depende del modelo, origen de carga, destino, accesos y condiciones del transportista.</p>
         <a href="/contacto/" class="zn-cta">Solicitar presupuesto según destino <span aria-hidden="true">↗</span></a>
       </header>
-      <section aria-labelledby="zn-new-title" class="zn-section">
-        <span class="eyebrow">NUEVAS ZONAS DE ESTUDIO</span>
-        <h2 id="zn-new-title">Ávila y Salamanca: fincas, granjas y regadío</h2>
-        <p>La documentación pública de la Junta de Castilla y León permite identificar actividad agraria y ganadera. Eso no equivale a clientes asegurados ni a poca competencia. Para estos destinos distinguimos consumo, modo de reserva y requisitos de descarga antes de elegir un depósito.</p>
-        <ul class="zn-links">
-          {newZones.map(zone => <li><a href={`/depositos/${zone.slug}/`}>{zone.province}<span aria-hidden="true">↗</span></a><span>{zone.slug === 'avila' ? 'Granjas, fincas y accesos rurales' : 'La Armuña, regadío y ganadería'}</span></li>)}
-        </ul>
-      </section>
-      <section aria-labelledby="zn-other-title" class="zn-section">
-        <span class="eyebrow">OTRAS PROVINCIAS CON GUÍAS</span>
-        <h2 id="zn-other-title">Consultar las zonas ya estudiadas</h2>
-        <p>Las páginas existentes describen usos agrícolas o de almacenamiento y qué información facilita un presupuesto. No indican depósitos disponibles de inmediato en cada localidad.</p>
-        <ul class="zn-links zn-links--others">{otherZones.map(zone => <li><a href={`/depositos/${zone.slug}/`}>{zone.province}<span aria-hidden="true">↗</span></a></li>)}</ul>
+      <section aria-labelledby="zn-regions-title" class="zn-section">
+        <span class="eyebrow">ÍNDICE TERRITORIAL · ESPAÑA</span>
+        <h2 id="zn-regions-title">Encuentra tu comunidad autónoma</h2>
+        <p>Se incluyen <strong>{spanishCommunities.length} comunidades autónomas y {provinceCount} provincias</strong> para facilitar la búsqueda. Las <strong>{guideCount} provincias con guía</strong> se enlazan al contenido existente; las demás figuran para que puedas identificar el destino al solicitar presupuesto, sin crear páginas provinciales vacías.</p>
+        <div class="zn-community-grid">
+          {spanishCommunities.map((community, index) => (
+            <section class="zn-community" aria-labelledby={`zn-community-${index}`}>
+              <h3 id={`zn-community-${index}`}>{community.name}</h3>
+              <ul class="zn-provinces">
+                {community.provinces.map(province => {
+                  const href = guideFor(province);
+                  return (
+                    <li>
+                      {href
+                        ? <a href={href}>{province}<span aria-hidden="true">↗</span><span class="visually-hidden"> — abrir guía provincial</span></a>
+                        : <span>{province}</span>
+                      }
+                      {href && <small>Guía</small>}
+                    </li>
+                  );
+                })}
+              </ul>
+              {(community.name === 'Illes Balears' || community.name === 'Canarias') && (
+                <p class="zn-special">La disponibilidad de transporte marítimo, descarga y coste final deben consultarse antes de considerar el suministro.</p>
+              )}
+            </section>
+          ))}
+        </div>
+        <p class="zn-clarification">¿Tu provincia no tiene todavía una guía específica? Puedes solicitar estudio de una referencia desde <a href="/contacto/">Contacto</a> indicando capacidad, uso y código postal. No se presupone entrega en ningún destino sin verificar transporte y rentabilidad.</p>
+        <p class="zn-clarification">Ceuta y Melilla son ciudades autónomas, no comunidades: su posible suministro debe estudiarse de forma independiente, incluido transporte y requisitos de destino.</p>
       </section>
       <section aria-labelledby="zn-logistics-title" class="zn-section">
         <span class="eyebrow">CÓMO PREPARAR LA CONSULTA</span>
@@ -79,4 +103,18 @@ const otherZones = depositLocalLandings.filter(zone => zone.slug !== 'avila' && 
   .zn-columns h3{font:750 16px/1.5 var(--font-body);color:var(--color-primary-dark);margin-bottom:9px}
   .zn-section a{color:var(--color-primary)}
   @media(max-width:700px){.zn-links,.zn-columns{grid-template-columns:1fr}.zn-hero{padding-bottom:34px}.zn-section{padding:30px 0}}
+
+  /* Índice nacional: texto legible sin 50 páginas duplicadas ni falsas delegaciones. */
+  .zn-community-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:42px;row-gap:0;margin:26px 0}
+  .zn-community{border-top:1px solid #d9e4ed;padding:24px 0}
+  .zn-community h3{font:800 19px/1.3 var(--font-display);color:var(--color-primary-dark);margin:0 0 16px}
+  .zn-provinces{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:7px 15px}
+  .zn-provinces li{display:inline-flex;align-items:baseline;gap:5px;min-width:0;color:#53687d;font:400 14px/1.8 var(--font-body)}
+  .zn-provinces li a{color:var(--color-primary);text-decoration:underline;text-underline-offset:3px;font-weight:650}
+  .zn-provinces li a:hover,.zn-provinces li a:focus-visible{color:var(--color-primary-dark)}
+  .zn-provinces li small{font:600 10px/1.4 var(--font-body);color:#4d657c}
+  .zn-provinces a span[aria-hidden]{margin-left:3px}
+  .zn-community .zn-special{margin:13px 0 0;color:#64788a;font:400 12px/1.65 var(--font-body)}
+  .zn-section .zn-clarification{margin-top:14px}
+  @media(max-width:700px){.zn-community-grid{grid-template-columns:1fr}.zn-community{padding:20px 0}}
 </style>
