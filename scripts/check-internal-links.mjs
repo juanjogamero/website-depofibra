@@ -686,6 +686,45 @@ if (nationalHub) {
   }
 }
 
+// No repetir una sola fotografía principal en los nueve pilotos provinciales.
+// Las rutas de revisión utilizan imágenes originales ya incluidas en el catálogo.
+const pilotSlugsWithUniqueImages = [
+  'navarra', 'lugo', 'la-rioja', 'lleida', 'madrid', 'cantabria',
+  'bizkaia', 'leon', 'valladolid'
+];
+const usedPilotOgImages = new Map();
+const usedPilotSeoTitles = new Map();
+for (const slug of pilotSlugsWithUniqueImages) {
+  const url = '/depositos/' + slug + '/';
+  const file = targetFile(url);
+  if (!file) { errors.push('Visual pilotos: falta ' + url); continue; }
+  const html = content(file);
+  const imageMatch = html.match(/<meta\\s+property=["']og:image["']\\s+content=["']([^"']+)["']/i);
+  const titleMatch = html.match(/<title>([^<]+)<\\/title>/i);
+  const image = imageMatch?.[1] ?? '';
+  const title = titleMatch?.[1] ?? '';
+  if (!image) {
+    errors.push('Visual pilotos: no existe OG image de ' + slug);
+  } else {
+    if (usedPilotOgImages.has(image)) {
+      errors.push('Visual pilotos: imagen OG repetida en ' + slug + ' y ' + usedPilotOgImages.get(image));
+    }
+    usedPilotOgImages.set(image, slug);
+    const imageUrl = localUrl(image, url);
+    if (!imageUrl || !targetFile(imageUrl.pathname)) {
+      errors.push('Visual pilotos: OG sin recurso local existente en ' + slug + ': ' + image);
+    }
+  }
+  if (!title) errors.push('SEO pilotos: falta título en ' + slug);
+  else if (usedPilotSeoTitles.has(title)) errors.push('SEO pilotos: título repetido en ' + slug);
+  else usedPilotSeoTitles.set(title, slug);
+  if (!html.includes('og:image:alt')) errors.push('Visual pilotos: imagen social sin alt en ' + slug);
+}
+const cantabriaSocial = targetFile('/depositos/cantabria/');
+if (cantabriaSocial && !/og:image:alt[^>]+Horizontal de superficie con cunas/i.test(content(cantabriaSocial))) {
+  errors.push('Visual Cantabria: alt social incorrecto para primera foto horizontal');
+}
+
 // Descubrimiento: los hubs de aplicaciones y provincias deben estar enlazados
 // desde la portada y el catálogo a través del pie común; sitemap NO basta solo.
 for (const route of ['/', '/depositos/', '/fosas-septicas/', '/blog/']) {
