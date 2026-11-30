@@ -652,7 +652,7 @@ const batchPilotSpec = [
   ['/depositos/cantabria/', 'Valles Pasiegos', 'no tiene fábrica, almacén, delegación, flota ni stock propio en Cantabria', 'ICANE'],
   ['/depositos/bizkaia/', 'Durangaldea', 'No dispone de fábrica, delegación, almacén, flota ni stock propio en Bizkaia', 'Eustat'],
   ['/depositos/leon/', 'Villadangos', 'No tenemos fábrica, almacén ni delegación en León', 'Ministerio'],
-  ['/depositos/valladolid/', 'Macías Picavea', 'No tenemos fábrica, almacén ni delegación en Valladolid', 'Ministerio']
+  ['/depositos/valladolid/', 'Macías Picavea', 'No ofrecemos fábrica, delegación, flota ni stock propio en Valladolid', 'Gobierno de España']
 ];
 for (const [url, place, disclaimer, source] of batchPilotSpec) {
   const f = targetFile(url);
