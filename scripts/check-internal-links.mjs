@@ -669,6 +669,15 @@ for (const [url, place, disclaimer, source] of batchPilotSpec) {
     errors.push('SEO paquete nacional: falta enlace desde índice a '+url);
   }
 }
+const madridPilot = targetFile('/depositos/madrid/');
+if (madridPilot && !content(madridPilot).includes('1989, 1999 y 2009')) {
+  errors.push('SEO Madrid: series históricas sin fecha, no deben confundirse con demanda actual');
+}
+const bizkaiaPilot = targetFile('/depositos/bizkaia/');
+if (bizkaiaPilot && !content(bizkaiaPilot).includes('euskadi.eus/demografia-empresas-y-su-empleo')) {
+  errors.push('SEO Bizkaia: no se cita la serie pública oficial');
+}
+
 const nationalHub = targetFile('/depositos/zonas/');
 if (nationalHub) {
   const html = content(nationalHub);
