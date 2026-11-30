@@ -251,7 +251,16 @@ import { whatsappContactHref } from '../data/whatsappContact';
     modal?.classList.add('is-open');
     modal?.setAttribute('aria-hidden','false');
     document.body.style.overflow = 'hidden';
-    requestAnimationFrame(() => (document.getElementById('quoteName') as HTMLInputElement | null)?.focus());
+    // La entrada usa una transición CSS de visibilidad. En Chromium un
+    // Enter sobre el CTA puede abrir el diálogo antes de que el campo sea
+    // enfocable: recuperar el foco tras la transición, sin robarlo si el
+    // visitante ya se ha movido dentro del formulario o lo ha cerrado.
+    const focusNameIfOutside = () => {
+      if (!modal?.classList.contains('is-open') || modal.contains(document.activeElement)) return;
+      (document.getElementById('quoteName') as HTMLInputElement | null)?.focus({ preventScroll: true });
+    };
+    requestAnimationFrame(focusNameIfOutside);
+    window.setTimeout(focusNameIfOutside, 280);
   }
 
   function closeQuoteModal() {
