@@ -4,10 +4,12 @@ import { depositLocalLandings } from '../../../data/depositLocalLandings';
 
 import { spanishCommunities, existingGuideByProvince } from '../../../data/nationalCoverage';
 
-const publishedSlugs = new Set(depositLocalLandings.map(zone => zone.slug));
+const publishedSlugs = new Set<string>(depositLocalLandings.map(zone => zone.slug));
+// Solo esta rama incluye una nueva página piloto: no enlazarla en PR#117 ni en producción.
+const pilotPagesIncludedInThisBranch = new Set(['navarra']);
 const guideFor = (province: string): string | undefined => {
   const slug = existingGuideByProvince[province];
-  return slug && publishedSlugs.has(slug as typeof depositLocalLandings[number]['slug']) ? `/depositos/${slug}/` : undefined;
+  return slug && (publishedSlugs.has(slug) || pilotPagesIncludedInThisBranch.has(slug)) ? `/depositos/${slug}/` : undefined;
 };
 const provinceCount = spanishCommunities.reduce((n, community) => n + community.provinces.length, 0);
 const guideCount = spanishCommunities.reduce((n, community) => n + community.provinces.filter(name => !!guideFor(name)).length, 0);
