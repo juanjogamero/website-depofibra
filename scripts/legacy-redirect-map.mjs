@@ -6,7 +6,7 @@
  * GitHub Pages no interpreta reglas HTTP 301 por ruta: este mapa es para HTML
  * meta-refresh inmediato + canonical + fallback, sin tocar DNS ni servidores.
  * Fuente original: scripts/normalizar-legacy-seo.mjs (18 rutas ya normalizadas)
- * y cuatro alias comerciales ya definidos en src/pages/**/.html.astro.
+ * y cuatro alias comerciales ya definidos en los componentes Astro de src/pages y src/pages/blog.
  */
 export const legacyRedirects = Object.freeze([
   ['productos.html', '/'],
