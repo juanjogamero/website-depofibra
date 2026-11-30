@@ -144,7 +144,7 @@ export const spanishCommunities: TerritorialCommunity[] = [
     ]
   }
 ];
-export const existingGuideByProvince: Record<string,string> = {
+export const guideSlugByProvince: Record<string,string> = {
   "Huelva": "huelva",
   "Málaga": "malaga",
   "Sevilla": "sevilla",
@@ -161,5 +161,11 @@ export const existingGuideByProvince: Record<string,string> = {
   "Murcia": "murcia",
   "Navarra": "navarra",
   "Lugo": "lugo",
-  "La Rioja": "la-rioja"
+  "La Rioja": "la-rioja",
+  "Valladolid": "valladolid",
+  "León": "leon",
+  "Bizkaia": "bizkaia",
+  "Cantabria": "cantabria",
+  "Madrid": "madrid",
+  "Lleida": "lleida"
 };
