@@ -5,8 +5,8 @@ import { depositLocalLandings } from '../../../data/depositLocalLandings';
 import { spanishCommunities, existingGuideByProvince } from '../../../data/nationalCoverage';
 
 const publishedSlugs = new Set<string>(depositLocalLandings.map(zone => zone.slug));
-// Solo esta rama incluye ambos pilotos: PR#117 sigue sin nuevos enlaces ni páginas.
-const pilotPagesIncludedInThisBranch = new Set(['navarra', 'lugo']);
+// Solo los tres pilotos existentes en esta rama: #117 sigue sin enlazar estas páginas.
+const pilotPagesIncludedInThisBranch = new Set(['navarra', 'lugo', 'la-rioja']);
 const guideFor = (province: string): string | undefined => {
   const slug = existingGuideByProvince[province];
   return slug && (publishedSlugs.has(slug) || pilotPagesIncludedInThisBranch.has(slug)) ? `/depositos/${slug}/` : undefined;

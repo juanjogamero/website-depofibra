@@ -617,6 +617,33 @@ if (!lugoHub || !content(lugoHub).includes('href="/depositos/lugo/"')) {
   errors.push('SEO Lugo: índice nacional sin enlace a la guía');
 }
 
+// Piloto La Rioja: diferenciar usos agrícolas de vino/productos alimentarios.
+const riojaPilot = targetFile('/depositos/la-rioja/');
+if (!riojaPilot) {
+  errors.push('SEO La Rioja: falta la guía piloto /depositos/la-rioja/');
+} else {
+  const html = content(riojaPilot);
+  for (const fragment of [
+    'Depósitos de poliéster para riego en La Rioja',
+    'La Rioja Alta, Media y Baja',
+    'Plan de Regadíos',
+    'Haro',
+    'Calahorra',
+    'no tenemos fábrica, almacén, delegación, flota ni stock propio en la comunidad',
+    'no ofrecemos un depósito para contener vino',
+    'El transporte externo estándar no incluye la descarga',
+    'href="/depositos/para-riego/"',
+    'href="/depositos/vertical-base-plana/"',
+    'href="/depositos/agua-de-lluvia/"'
+  ]) {
+    if (!html.includes(fragment)) errors.push('SEO La Rioja: falta contenido esencial ' + fragment);
+  }
+}
+const riojaHub = targetFile('/depositos/zonas/');
+if (!riojaHub || !content(riojaHub).includes('href="/depositos/la-rioja/"')) {
+  errors.push('SEO La Rioja: índice nacional sin enlace al piloto');
+}
+
 // Descubrimiento: los hubs de aplicaciones y provincias deben estar enlazados
 // desde la portada y el catálogo a través del pie común; sitemap NO basta solo.
 for (const route of ['/', '/depositos/', '/fosas-septicas/', '/blog/']) {
