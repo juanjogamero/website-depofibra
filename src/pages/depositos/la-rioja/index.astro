@@ -1,0 +1,110 @@
+---
+/**
+ * PROPUESTA NO PUBLICADA: estudio de depósitos para reserva de agua agrícola en La Rioja.
+ * El Plan de Regadíos y el registro agrario NO acreditan demanda comercial privada.
+ * Nunca anunciar almacenamiento de vino, mosto, químicos o agua potable sin ficha específica.
+ */
+import CategoryInterior from '../../../components/CategoryInterior.astro';
+
+const page = {
+  nav: 'depositos',
+  title: 'Depósitos de poliéster para agua en La Rioja',
+  seoTitle: 'Depósitos de poliéster para riego en La Rioja | Depofibra',
+  canonicalPath: '/depositos/la-rioja/',
+  breadcrumb: 'Depósitos en La Rioja',
+  eyebrow: 'LA RIOJA · FINCAS AGRÍCOLAS · RESERVA DE AGUA',
+  description: 'Estudia depósitos de poliéster PRFV para almacenar agua en fincas y regadíos de La Rioja. Compara formatos verticales y horizontales y consulta transporte por destino.',
+  intro: 'En una finca de La Rioja la necesidad de un depósito depende del origen autorizado del agua, del calendario de aportaciones y de la reserva que realmente necesite la explotación. Depofibra comercializa depósitos de poliéster reforzado con fibra de vidrio (PRFV) de fabricantes externos para usos compatibles que deben verificarse por modelo. Podemos estudiar una consulta para La Rioja, pero no tenemos fábrica, almacén, delegación, flota ni stock propio en la comunidad. Tampoco confirmamos rutas, precios o plazos sin comprobar el modelo, el punto de carga y el destino.',
+  items: [
+    {
+      id: 'rioja-vertical',
+      href: '/depositos/vertical-base-plana/',
+      name: 'Depósito vertical de base plana',
+      subtitle: 'Reserva de superficie donde el espacio y la altura sean suficientes',
+      image: '/images/depositos/vertical-base-plana/deposito-poliester-vertical-base-plana-blanco-escala-frontal.webp',
+      mediaCaption: 'Fotografía del catálogo; no representa una entrega ni existencias en La Rioja',
+      tags: ['vertical', 'superficie', 'agua de riego'],
+      specification: 'BASE PLANA · USO Y GEOMETRÍA A VERIFICAR',
+      quoteProduct: 'Depósito vertical de base plana',
+      quoteNote: 'La Rioja: depósito de reserva para finca, uso, litros, municipio, CP, accesos y descarga.',
+      detail: 'Puedes comparar referencias de 5.000, 10.000 y 15.000 litros, además de otras capacidades si se confirman en catálogo. Dimensionar la reserva exige calcular consumo entre aportaciones, caudal de llenado y espacio real disponible. Los litros nominales no bastan para verificar que un modelo encaje en una finca.'
+    },
+    {
+      id: 'rioja-horizontal',
+      href: '/depositos/horizontal-con-cunas/',
+      name: 'Depósito horizontal con cunas',
+      subtitle: 'Formato alternativo cuando la altura del recinto sea limitada',
+      image: '/images/depositos/horizontal-con-cunas/deposito-poliester-horizontal-con-cunas-verde-vista-perspectiva.webp',
+      mediaCaption: 'Referencia visual de la familia horizontal de superficie, no instalación en La Rioja',
+      tags: ['horizontal', 'superficie', 'apoyos'],
+      specification: 'SUPERFICIE · LONGITUD Y CUNAS A CONFIRMAR',
+      quoteProduct: 'Depósito horizontal con cunas',
+      quoteNote: 'La Rioja: valorar horizontal con cunas; uso, litros, longitud, apoyos, CP y descarga.',
+      detail: 'Cuando una nave agrícola o un espacio cubierto limita la altura, el horizontal puede ser una opción que merece comparar. La longitud, los apoyos y la maniobra de entrada son determinantes. Un horizontal de superficie no se considera enterrable sin documentación expresa de esa referencia.'
+    }
+  ],
+  note: 'Esta guía es una orientación sobre reserva de agua, no una oferta de instalación o de suministro local garantizado. La presencia de viñedos o de un plan público de regadíos no demuestra que una finca precise un depósito privado. El uso para vino, mosto, líquidos alimentarios, fertilizantes o productos químicos requiere una referencia expresamente apta y su documentación: ningún depósito del catálogo se declara válido para esos líquidos por aparecer aquí. El transporte externo estándar no incluye la descarga.',
+  guideTitle: 'Viñedo y regadío riojano: qué comprobar antes de elegir una reserva',
+  guideDescription: 'El Gobierno de La Rioja publica estadísticas agrarias municipales y un Plan de Regadíos que analiza las infraestructuras de agua. Son fuentes de contexto territorial, no un listado de compradores ni una garantía de riego disponible.',
+  guideRows: [
+    {
+      title: 'La Rioja Alta, Media y Baja: no todas las fincas tienen el mismo suministro',
+      detail: 'El Gobierno de La Rioja distingue comarcas y municipios en sus fichas agrícolas. En vez de elegir un depósito solo por la zona, identifica si la finca dispone de red de riego, pozo u otra aportación autorizada, su caudal y los turnos reales. No presupongas derechos de agua ni obras pendientes por el lugar.'
+    },
+    {
+      title: 'Reserva entre aportaciones: dimensionar con consumos, no hectáreas',
+      detail: 'Si hay demanda de almacenamiento, calcula los litros consumidos durante el periodo sin reposición y resta la aportación disponible durante ese tiempo. Confirma el margen operativo y el volumen útil de la referencia. Ni una viña ni una superficie cultivada implican por sí solas la compra de un depósito PRFV.'
+    },
+    {
+      title: 'Agua auxiliar en instalaciones agrícolas y bodegas: comprobar el destino',
+      detail: 'Algunas instalaciones agrícolas requieren agua para usos auxiliares compatibles, pero el depósito no se elige por el nombre del sector. El almacenamiento de agua destinada a consumo, limpieza con requisitos higiénicos, vino, mosto u otros líquidos necesita identificar el fluido exacto y comprobar la ficha y documentación específica. Aquí no ofrecemos un depósito para contener vino ni certificamos uso alimentario.'
+    },
+    {
+      title: 'Superficie, altura libre y descarga en cada municipio',
+      detail: 'En explotaciones del entorno de Haro, Nájera, Logroño, Calahorra o Alfaro no basta conocer la provincia. Es necesario revisar anchura y altura de acceso, pendientes, cables, giros, base de apoyo y maniobra del transportista. No asumimos que todos los depósitos salgan de Casariche, ya que la carga depende del fabricante externo.'
+    },
+    {
+      title: 'Si estudias pluviales, primero define la calidad y el uso del agua',
+      detail: 'El agua recogida de cubiertas puede requerir filtración, mantenimiento y tratamiento según su destino. El depósito no la potabiliza ni la vuelve automáticamente adecuada para bebederos o procesos. Compara la reserva con el régimen de aportaciones y la capacidad de captación, sin prometer rendimientos por el clima local.'
+    }
+  ],
+  localLink: { href: '/depositos/zonas/', label: 'Consultar el índice nacional de provincias' },
+  faqs: [
+    {
+      question: '¿Podéis estudiar el suministro de un depósito PRFV a La Rioja?',
+      answer: 'Sí, podemos estudiar una solicitud según modelo y destino, pero no se garantiza suministro sin verificar referencia, origen de carga, transporte, accesos, descarga, precio y margen. Depofibra es comercializadora en Casariche (Sevilla), no fabricante ni delegación en La Rioja.'
+    },
+    {
+      question: '¿Qué litros elegir para agua de riego de una viña?',
+      answer: 'No hay una capacidad universal. Depende del volumen consumido entre aportaciones, el caudal autorizado realmente disponible, la autonomía deseada y las dimensiones de la referencia. Los 5.000, 10.000 o 15.000 litros son ejemplos del catálogo para comparar, no un cálculo de riego.'
+    },
+    {
+      question: '¿Los depósitos de esta página sirven para almacenar vino o mosto?',
+      answer: 'No se afirma tal compatibilidad. Para vino, mosto, líquidos alimentarios o químicos habría que comprobar un modelo expresamente diseñado para el producto, su composición, los materiales de contacto y la documentación correspondiente.'
+    },
+    {
+      question: '¿El Plan de Regadíos implica que necesito un depósito propio?',
+      answer: 'No. Es un diagnóstico público de infraestructuras; puede ayudar a contextualizar el territorio, pero no acredita falta de suministro ni compra necesaria de un depósito privado para una finca.'
+    },
+    {
+      question: '¿Qué pasa si necesito almacenarlo dentro de una nave?',
+      answer: 'Hay que comprobar las medidas libres, maniobra de acceso y soportes. Se puede comparar un vertical de base plana con un horizontal con cunas; ninguno se considera enterrable por defecto.'
+    },
+    {
+      question: '¿Incluís instalación y descarga en Logroño o Calahorra?',
+      answer: 'No se incluyen por defecto. El transporte lo realizan terceros y la descarga estándar no está incluida. Cualquier maniobra, medios de elevación o instalación requiere una propuesta separada confirmada.'
+    }
+  ]
+};
+---
+<CategoryInterior {...page}>
+  <p slot="related-destinations" class="body-lg">
+    Si preparas una consulta para tu finca, revisa primero la
+    <a href="/depositos/para-riego/">guía de depósitos para riego</a>,
+    la <a href="/depositos/vertical-base-plana/">familia vertical de base plana</a> y las
+    <a href="/depositos/agua-de-lluvia/">condiciones de almacenamiento de agua de lluvia</a>.
+    El <a href="https://www.larioja.org/agricultura/es/estadistica-agraria/fichas-municipales" target="_blank" rel="noopener noreferrer">Gobierno de La Rioja publica fichas de superficies de cultivo por municipios y comarcas</a>
+    y el <a href="https://www.larioja.org/agricultura/es/agricultura/regadios" target="_blank" rel="noopener noreferrer">Plan de Regadíos de La Rioja presenta un diagnóstico de las infraestructuras agrícolas</a>.
+    Ninguna de esas fuentes acredita clientes, instalaciones o entregas de Depofibra.
+  </p>
+</CategoryInterior>
