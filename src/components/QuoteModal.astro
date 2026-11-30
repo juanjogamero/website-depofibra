@@ -19,6 +19,11 @@ import { whatsappContactHref } from '../data/whatsappContact';
     <span class="quote-eyebrow">CONTACTO COMERCIAL · DEPOFIBRA</span>
     <h2 id="quoteModalTitle" class="quote-title">Pedir presupuesto</h2>
     <p id="quoteModalDesc" class="quote-desc">Cuatro datos para empezar. Te ayudamos a encontrar el producto adecuado.</p>
+    <div id="quoteSelection" class="quote-selection" hidden>
+      <span class="quote-selection__label">Cotas seleccionadas para consultar</span>
+      <p id="quoteSelectionText" class="quote-selection__text"></p>
+      <small>Medidas orientativas de ficha: el fabricante debe confirmar el modelo y sus dimensiones exteriores.</small>
+    </div>
 
     <!-- Alternativa directa al formulario: una llamada telefónica. -->
     <div class="quote-call" aria-label="Llamar sin rellenar el formulario">
@@ -39,6 +44,7 @@ import { whatsappContactHref } from '../data/whatsappContact';
       <input type="hidden" name="_template" value="box" />
       <input type="hidden" name="_captcha" value="false" />
       <input type="hidden" name="Referencia consultada" id="quoteReference" value="" />
+      <input type="hidden" name="Contexto automático del producto" id="quoteContext" value="" />
       <input type="hidden" name="Página de origen" id="quoteOrigin" value="" />
       <div class="quote-honeypot" aria-hidden="true">
         <label for="quoteWebsite">No rellenar este campo</label>
@@ -109,6 +115,11 @@ import { whatsappContactHref } from '../data/whatsappContact';
   .quote-eyebrow{display:block;color:var(--color-primary);font:800 10px/1.2 var(--font-display);letter-spacing:.1em;margin-bottom:10px}
   .quote-title{color:var(--color-primary-dark);font:800 clamp(23px,3vw,29px)/1.13 var(--font-display);letter-spacing:-.04em;margin:0 42px 8px 0}
   .quote-desc{color:var(--color-gray-600);font:400 14px/1.6 var(--font-body);margin-bottom:20px;max-width:350px}
+  .quote-selection{border:1px solid #d5e2ee;border-radius:11px;padding:10px 12px;background:#f5f9fd;color:var(--color-primary-dark);margin:0 0 13px}
+  .quote-selection[hidden]{display:none}
+  .quote-selection__label{font:800 11px/1.4 var(--font-display);color:#01488e}
+  .quote-selection__text{font:700 13px/1.45 var(--font-body);margin:4px 0}
+  .quote-selection small{display:block;font:400 11px/1.45 var(--font-body);color:#596d7e}
   .quote-honeypot{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden;opacity:0;pointer-events:none}
   .quote-fields{display:grid;grid-template-columns:1fr 1fr;gap:13px}
   .quote-fields .form-group{min-width:0;margin-bottom:0}
@@ -179,8 +190,10 @@ import { whatsappContactHref } from '../data/whatsappContact';
   const closeBtn = document.getElementById('quoteCloseBtn');
   const form = document.getElementById('quoteForm') as HTMLFormElement | null;
   const category = document.getElementById('quoteProduct') as HTMLSelectElement | null;
-  const details = document.getElementById('quoteDetails') as HTMLTextAreaElement | null;
   const quoteReference = document.getElementById('quoteReference') as HTMLInputElement | null;
+  const quoteContext = document.getElementById('quoteContext') as HTMLInputElement | null;
+  const quoteSelection = document.getElementById('quoteSelection');
+  const quoteSelectionText = document.getElementById('quoteSelectionText');
   const quoteOrigin = document.getElementById('quoteOrigin') as HTMLInputElement | null;
   const quoteSubject = document.getElementById('quoteSubject') as HTMLInputElement | null;
   const quoteFeedback = document.getElementById('quoteFeedback');
@@ -190,33 +203,31 @@ import { whatsappContactHref } from '../data/whatsappContact';
   let previousFocus: HTMLElement | null = null;
   const quoteDescription = document.getElementById('quoteModalDesc');
   const defaultQuoteDescription = quoteDescription?.textContent?.trim() || '';
-  let lastAutomaticNote = '';
   let lastAutomaticCategory = '';
 
   function getCategory(value: string): string {
     const text = value.toLowerCase();
-    if (text.includes('fosa') || text.includes('séptic') || text.includes('hidrocarbur') || text.includes('oxidación') || text.includes('biológic')) return 'Fosa séptica';
+    // Un separador de hidrocarburos no es una fosa séptica.
+    if (text.includes('hidrocarbur')) return 'Otra consulta';
+    if (text.includes('fosa') || text.includes('séptic') || text.includes('oxidación') || text.includes('biológic')) return 'Fosa séptica';
     if (text.includes('piscina')) return 'Piscina';
     if (text.includes('cuba') || text.includes('cisterna') || text.includes('remolque')) return 'Cuba o cisterna';
     if (text.includes('depósito') || text.includes('deposito') || text.includes('vertical') || text.includes('horizontal') || text.includes('vaso') || text.includes('rectangular')) return 'Depósito';
     return 'Otra consulta';
   }
 
-  function openQuoteModal(product?: string, note?: string) {
+  function openQuoteModal(product?: string, note?: string, summary?: string) {
     previousFocus = document.activeElement as HTMLElement;
     const selectedProduct = product?.trim() || '';
     const selectedNote = note?.trim() || '';
+    const selectedSummary = summary?.trim() || '';
 
-    // Elimina únicamente la nota añadida automáticamente por el CTA anterior.
-    // Conserva las observaciones que el visitante haya escrito manualmente.
-    if (details && lastAutomaticNote) {
-      details.value = details.value.split('\n')
-        .filter(line => line.trim() !== lastAutomaticNote)
-        .join('\n')
-        .trim();
-    }
-    lastAutomaticNote = '';
+    // Contexto de la ficha separado de lo que realmente escribe el visitante.
+    // Se reemplaza al pasar de una opción de cotas a otra o a un CTA genérico.
     if (quoteReference) quoteReference.value = selectedProduct;
+    if (quoteContext) quoteContext.value = selectedNote;
+    if (quoteSelectionText) quoteSelectionText.textContent = selectedSummary;
+    if (quoteSelection) quoteSelection.hidden = !selectedSummary;
     if (quoteOrigin) quoteOrigin.value = window.location.origin + window.location.pathname;
 
     if (category) {
@@ -229,10 +240,6 @@ import { whatsappContactHref } from '../data/whatsappContact';
         lastAutomaticCategory = '';
       }
     }
-    if (selectedNote && details) {
-      details.value = [details.value.trim(), selectedNote].filter(Boolean).join('\n');
-      lastAutomaticNote = selectedNote;
-    }
     if (quoteDescription) {
       quoteDescription.textContent = selectedProduct
         ? `Consulta sobre: ${selectedProduct}. Indícanos tus datos para estudiar el presupuesto.`
@@ -244,7 +251,16 @@ import { whatsappContactHref } from '../data/whatsappContact';
     modal?.classList.add('is-open');
     modal?.setAttribute('aria-hidden','false');
     document.body.style.overflow = 'hidden';
-    requestAnimationFrame(() => (document.getElementById('quoteName') as HTMLInputElement | null)?.focus());
+    // La entrada usa una transición CSS de visibilidad. En Chromium un
+    // Enter sobre el CTA puede abrir el diálogo antes de que el campo sea
+    // enfocable: recuperar el foco tras la transición, sin robarlo si el
+    // visitante ya se ha movido dentro del formulario o lo ha cerrado.
+    const focusNameIfOutside = () => {
+      if (!modal?.classList.contains('is-open') || modal.contains(document.activeElement)) return;
+      (document.getElementById('quoteName') as HTMLInputElement | null)?.focus({ preventScroll: true });
+    };
+    requestAnimationFrame(focusNameIfOutside);
+    window.setTimeout(focusNameIfOutside, 280);
   }
 
   function closeQuoteModal() {
@@ -262,7 +278,7 @@ import { whatsappContactHref } from '../data/whatsappContact';
         event.preventDefault();
       }
       document.querySelectorAll('.mobile-panel.is-open').forEach(panel => panel.classList.remove('is-open'));
-      openQuoteModal(trigger.dataset.product, trigger.dataset.note);
+      openQuoteModal(trigger.dataset.product, trigger.dataset.note, trigger.dataset.summary);
     });
   });
   closeBtn?.addEventListener('click', closeQuoteModal);
