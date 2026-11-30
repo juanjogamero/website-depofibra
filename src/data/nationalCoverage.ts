@@ -158,5 +158,6 @@ export const existingGuideByProvince: Record<string,string> = {
   "Cuenca": "cuenca",
   "Valencia/València": "valencia",
   "Badajoz": "badajoz",
-  "Murcia": "murcia"
+  "Murcia": "murcia",
+  "Navarra": "navarra"
 };
