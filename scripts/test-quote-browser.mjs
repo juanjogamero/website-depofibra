@@ -175,6 +175,78 @@ try {
   await geometries.context.close();
   console.log('PASS: 5k con dos cotas a 360px, cambio de configuración y observación intacta.');
 
+
+  // QA de accesibilidad básica y de cabida real en pantallas estrechas:
+  // modal operativo a teclado, salida por Escape y recuperación del foco.
+  for (const width of [360, 390]) {
+    const keyboardQa = await newQaPage({ mobile: true });
+    await keyboardQa.page.setViewportSize({ width, height: width === 360 ? 740 : 844 });
+    await keyboardQa.page.goto(base + '/depositos/vertical-base-plana/5000-litros/', { waitUntil: 'load' });
+    const keyboardCta = keyboardQa.page.locator('.cap-measure-cta.open-quote-trigger').first();
+    await keyboardCta.focus();
+    await keyboardQa.page.keyboard.press('Enter');
+    await keyboardQa.page.locator('#quoteSelection').waitFor({ state: 'visible', timeout: 5000 });
+    await keyboardQa.page.waitForFunction(() => document.activeElement?.id === 'quoteName', null, { timeout: 5000 });
+
+    const geometry = await keyboardQa.page.evaluate(() => {
+      const modal = document.querySelector('#quoteModal');
+      const card = document.querySelector('.quote-card');
+      const summary = document.querySelector('#quoteSelection');
+      const rect = card?.getBoundingClientRect();
+      const sr = summary?.getBoundingClientRect();
+      return {
+        viewport: innerWidth,
+        rootScroll: document.documentElement.scrollWidth,
+        cardLeft: rect?.left,
+        cardRight: rect?.right,
+        summaryWidth: sr?.width,
+        cardScrollHeight: card?.scrollHeight,
+        cardClientHeight: card?.clientHeight,
+        activeFocus: document.activeElement?.id,
+        modalOpen: modal?.getAttribute('aria-hidden') === 'false'
+      };
+    });
+    assert.equal(geometry.modalOpen, true, 'El formulario debe estar abierto usando Enter');
+    assert.ok(geometry.rootScroll <= geometry.viewport + 2,
+      width + ' px: la página no debe tener desbordamiento horizontal global');
+    assert.ok(geometry.cardLeft >= -1 && geometry.cardRight <= width + 1,
+      width + ' px: el modal debe caber horizontalmente');
+    assert.ok(geometry.summaryWidth > 120, width + ' px: cotas legibles dentro del modal');
+    assert.ok(geometry.cardScrollHeight >= geometry.cardClientHeight,
+      width + ' px: la tarjeta debe poder desplazar contenido en pantallas bajas');
+
+    await keyboardQa.page.keyboard.press('Shift+Tab');
+    assert.equal(await keyboardQa.page.evaluate(() =>
+      document.querySelector('#quoteModal')?.contains(document.activeElement)), true,
+      'El foco debe permanecer dentro del diálogo con Shift+Tab');
+    await keyboardQa.page.keyboard.press('Escape');
+    assert.equal(await keyboardQa.page.locator('#quoteModal').getAttribute('aria-hidden'), 'true');
+    assert.equal(await keyboardCta.evaluate(el => document.activeElement === el), true,
+      'Escape devuelve el foco al botón original');
+    assert.equal(keyboardQa.submitted.length, 0, 'El uso de teclado nunca envía la solicitud');
+    await keyboardQa.context.close();
+    console.log('PASS: teclado Enter/Escape/Shift+Tab, foco restaurado y sin desbordamiento (' + width + ' px).');
+  }
+
+  // También validar en el navegador las configuraciones de 10k y 15k.
+  for (const [capacity, first, second] of [
+    ['10000', '2.450', '2.500'],
+    ['15000', '2.450', '3.650'],
+  ]) {
+    const capQa = await newQaPage({ mobile: true });
+    await capQa.page.goto(base + '/depositos/vertical-base-plana/' + capacity + '-litros/', { waitUntil: 'load' });
+    await capQa.page.locator('.cap-measure-cta.open-quote-trigger').first().click();
+    await capQa.page.locator('#quoteSelection').waitFor({ state: 'visible', timeout: 5000 });
+    const summary = await capQa.page.locator('#quoteSelectionText').textContent();
+    assert.ok(summary.includes(first) && summary.includes(second),
+      'Resumen de cotas por referencia correcto para ' + capacity);
+    assert.match(await capQa.page.locator('#quoteContext').inputValue(), /NO altura total verificada/);
+    assert.equal(await capQa.page.locator('#quoteDetails').inputValue(), '');
+    assert.equal(capQa.submitted.length, 0);
+    await capQa.context.close();
+    console.log('PASS: cotas orientativas visibles de ' + capacity + ' litros, sin envío.');
+  }
+
   const separator = await newQaPage({ mobile: true });
   await separator.page.goto(base + '/fosas-septicas/', { waitUntil: 'load' });
   await separator.page.locator('.open-quote-trigger[data-note*="separador de hidrocarburos"]').first().click();
