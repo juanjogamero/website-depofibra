@@ -91,6 +91,7 @@ const waHref = waNumber ? `https://wa.me/${waNumber}?text=${encodeURIComponent(w
                     type="button"
                     class="cap-measure-cta open-quote-trigger"
                     data-product={`Depósito vertical de base plana de ${formatNumber(landing.liters)} litros`}
+                    data-summary={`Ø ${formatNumber(measure.diameterMm)} mm · segunda cota ${formatNumber(measure.longitudinalMm)} mm (no es altura total verificada)`}
                     data-note={`Configuración orientativa a estudiar: ${formatNumber(measure.liters)} litros. Diámetro de ficha: ${formatNumber(measure.diameterMm)} mm. Segunda cota de ficha: ${formatNumber(measure.longitudinalMm)} mm (NO altura total verificada). Confirmar modelo, dimensiones reales, uso y transporte según destino.`}
                     aria-label={`Consultar cotas orientativas de ${formatNumber(measure.liters)} litros, diámetro ${formatNumber(measure.diameterMm)} milímetros y segunda cota ${formatNumber(measure.longitudinalMm)} milímetros`}
                   >Consultar estas cotas <span aria-hidden="true">↗</span></button>

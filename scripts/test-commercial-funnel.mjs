@@ -135,6 +135,11 @@ test('La página de gracias no contabiliza visitas directas como consultas acept
   assert.ok(used >= 0 && consumed > used && success > consumed && event > success);
   assert.match(thanksSource, /pref\.analytics !== true\) return/);
   assert.match(thanksSource, /pref\?\.version !== 'depofibra-cookies-v2-ga4-consent'/);
+  assert.match(modalSource, /sessionStorage\.setItem\('depofibra-form-origin-path-v1', window\.location\.pathname\)/);
+  assert.match(thanksSource, /if \(accepted\) submittedFrom = sessionStorage\.getItem\('depofibra-form-origin-path-v1'\)/);
+  assert.match(thanksSource, /sessionStorage\.removeItem\('depofibra-form-origin-path-v1'\)/);
+  assert.ok(modalSource.indexOf('if (!accepted) throw') < modalSource.indexOf("sessionStorage.setItem('depofibra-form-origin-path-v1'"),
+    'La ruta sólo se guarda tras la aceptación del proveedor');
 });
 
 test('Eventos de intención separados de aceptación y respetando la elección analítica', () => {
@@ -153,7 +158,12 @@ test('Eventos de intención separados de aceptación y respetando la elección a
 test('No hay nombres, teléfono, correos ni contenido del formulario en payload de medición', () => {
   const allowed = [...consentSource.matchAll(/dataLayer\?\.push\(([^)]*)\)/g)].map(m => m[1]);
   assert.deepEqual(allowed, ['{event:name}']);
-  assert.match(thanksSource, /layer\.push\(\{event: 'quote_form_provider_accepted'\}\)/);
+  assert.match(thanksSource, /source_page_path: safeSource/);
+  assert.ok(thanksSource.includes('submittedFrom.length <= 140'), 'Límite al parámetro de ruta');
+  assert.ok(thanksSource.includes('[a-z0-9-]'), 'Solo segmentos de ruta estáticos');
+  assert.ok(!thanksSource.includes('source_page_path: quoteDetails'));
+  assert.ok(!thanksSource.includes('source_page_path: quotePhone'));
+  assert.ok(!thanksSource.includes('source_page_path: quoteEmail'));
   assert.ok(!consentSource.includes('formData.forEach('));
 });
 
@@ -216,4 +226,40 @@ test('Las seis fichas de depósitos abren presupuesto in situ y conservan enlace
   assert.match(source, /dimensionsContact\.dataset\.product = productText/);
   assert.match(source, /contact\.href = contactUrl\.pathname \+ contactUrl\.search/);
   assert.match(source, /dimensionsContact\.href = contactUrl\.pathname \+ contactUrl\.search/);
+});
+
+
+test('El modal confirma las cotas sin mezclarlas con las observaciones del visitante', () => {
+  const capacity = read('src/components/CapacityLanding.astro');
+  assert.match(modalSource, /id="quoteSelection" class="quote-selection" hidden/);
+  assert.match(modalSource, /id="quoteSelectionText"/);
+  assert.match(modalSource, /id="quoteContext"/);
+  assert.match(modalSource, /name="Contexto automático del producto"/);
+  assert.match(modalSource, /quoteContext\.value = selectedNote/);
+  assert.match(modalSource, /quoteSelectionText\.textContent = selectedSummary/);
+  assert.match(modalSource, /quoteSelection\.hidden = !selectedSummary/);
+  assert.match(modalSource, /openQuoteModal\(trigger\.dataset\.product, trigger\.dataset\.note, trigger\.dataset\.summary\)/);
+  assert.ok(!modalSource.includes('details.value = [details.value.trim(), selectedNote]'),
+    'La anotación de la ficha no debe figurar como observación del comprador');
+  assert.match(capacity, /data-summary=/);
+  for (const route of [
+    '/depositos/vertical-base-plana/5000-litros/',
+    '/depositos/vertical-base-plana/10000-litros/',
+    '/depositos/vertical-base-plana/15000-litros/'
+  ]) {
+    const html = compiledHtml(route);
+    const buttons = [...html.matchAll(/<button\b[^>]*class=["'][^"']*cap-measure-cta[^"']*["'][^>]*>/g)].map(m => m[0]);
+    assert.ok(buttons.length >= 1, route);
+    for (const button of buttons) {
+      assert.match(button, /data-summary=["'][^"']+["']/, route);
+      assert.match(button, /data-note=["'][^"']+["']/, route);
+      assert.match(button, /no es altura total verificada/);
+    }
+  }
+});
+
+test('El separador de hidrocarburos no se clasifica como fosa séptica', () => {
+  const fosa = read('src/pages/fosas-septicas/index.astro');
+  assert.match(fosa, /"title": "Separadores de hidrocarburos"[\s\S]*?"quoteProduct": "Otra consulta"/);
+  assert.match(modalSource, /if \(text\.includes\('hidrocarbur'\)\) return 'Otra consulta'/);
 });
