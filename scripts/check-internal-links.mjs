@@ -573,6 +573,8 @@ if (!navarraPilot) {
   for (const fragment of [
     'Depósitos de poliéster para riego en Navarra',
     'Ribaforada',
+    '18/11/2026',
+    '15/06/2026',
     'PRFV y PEAD',
     'No tenemos fábrica, delegación, almacén, flota ni stock propio en Navarra',
     'El transporte se estudia por proveedor y destino',
