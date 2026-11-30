@@ -15,14 +15,14 @@ const cookieKey = 'depofibra-cookie-preferences';
 const cookieVersion = 'depofibra-cookies-v2-ga4-consent';
 const browser = await chromium.launch({ headless: true, args: ['--no-sandbox'] });
 
-async function newQaPage({ analytics = false, mobile = false } = {}) {
+async function newQaPage({ analytics = false, mobile = false, consentChosen = false } = {}) {
   const context = await browser.newContext({ viewport: mobile ? { width: 390, height: 844 } : { width: 1280, height: 900 } });
-  if (analytics) {
-    await context.addInitScript(({ key, version }) => {
+  if (analytics || consentChosen) {
+    await context.addInitScript(({ key, version, allowed }) => {
       try {
-        localStorage.setItem(key, JSON.stringify({ version, necessary: true, analytics: true, savedAt: '2026-11-25T00:00:00.000Z' }));
+        localStorage.setItem(key, JSON.stringify({ version, necessary: true, analytics: !!allowed, savedAt: '2026-11-25T00:00:00.000Z' }));
       } catch {}
-    }, { key: cookieKey, version: cookieVersion });
+    }, { key: cookieKey, version: cookieVersion, allowed: analytics });
   }
   let providerResult = false;
   const submitted = [];
@@ -90,8 +90,16 @@ try {
   assert.match(await qa.page.locator('#confirmationTitle').textContent(), /Gracias por tu consulta/);
   assert.equal(qa.submitted.length, 2);
   await qa.page.waitForFunction(() => Array.isArray(window.dataLayer) && window.dataLayer.some(x => x.event === 'quote_form_provider_accepted'), { timeout: 12000 });
+  const acceptedEvents = await qa.page.evaluate(() => (window.dataLayer || []).filter(x => x.event === 'quote_form_provider_accepted'));
+  assert.equal(acceptedEvents.length, 1, 'Un solo evento por éxito simulado');
+  assert.deepEqual(acceptedEvents[0], {
+    event: 'quote_form_provider_accepted',
+    source_page_path: '/depositos/vertical-base-plana/10000-litros/'
+  }, 'Origen exacto de 10k, sin query/hash ni datos del formulario');
   assert.equal(await qa.page.evaluate(() => sessionStorage.getItem('depofibra-form-success-v1')), null,
     'No se puede reutilizar el marcador de éxito');
+  assert.equal(await qa.page.evaluate(() => sessionStorage.getItem('depofibra-form-origin-path-v1')), null,
+    'La ruta de origen se consume y elimina tras la confirmación');
 
   await qa.page.reload({ waitUntil: 'load' });
   assert.equal((await qa.page.locator('#confirmationTitle').textContent())?.trim(), 'Solicitar presupuesto',
@@ -139,6 +147,33 @@ try {
     await next.context.close();
     console.log('PASS: ' + route + ' CTA principal y ' + capacity + ' L con origen limpio (' + (mobile ? 'móvil' : 'escritorio') + ').');
   }
+
+
+  // Un acceso directo con consentimiento nunca simula una aceptación.
+  const directConsented = await newQaPage({ analytics: true });
+  await directConsented.page.goto(base + '/solicitud-enviada/', { waitUntil: 'load' });
+  assert.equal((await directConsented.page.locator('#confirmationTitle').textContent())?.trim(), 'Solicitar presupuesto');
+  assert.equal(await directConsented.page.evaluate(() =>
+    (window.dataLayer || []).filter(x => x.event === 'quote_form_provider_accepted').length), 0);
+  await directConsented.context.close();
+
+  // Éxito ficticio del proveedor SIN consentimiento: confirmación, cero analítica.
+  const noConsent = await newQaPage({ consentChosen: true });
+  await noConsent.page.goto(base + '/depositos/vertical-base-plana/10000-litros/', { waitUntil: 'domcontentloaded' });
+  await noConsent.page.locator('.cap-btn--primary.open-quote-trigger').first().click();
+  await noConsent.page.locator('#quoteName').fill('QA Sin Consentimiento');
+  await noConsent.page.locator('#quoteLocation').fill('Casariche');
+  await noConsent.page.locator('#quotePhone').fill('000000000');
+  noConsent.setProviderResult(true);
+  await noConsent.page.locator('#quoteSubmit').click();
+  await noConsent.page.waitForURL('**/solicitud-enviada/', { timeout: 12000 });
+  assert.match(await noConsent.page.locator('#confirmationTitle').textContent(), /Gracias por tu consulta/);
+  assert.equal(await noConsent.page.evaluate(() =>
+    (window.dataLayer || []).filter(x => x.event === 'quote_form_provider_accepted').length), 0,
+    'Un presupuesto simulado sin consentimiento no manda datos a Analytics');
+  assert.equal(noConsent.submitted.length, 1, 'Solo una solicitud ficticia interceptada');
+  await noConsent.context.close();
+  console.log('PASS: visita directa consentida y aceptación no consentida sin eventos analíticos.');
 
   // Geometrías P1: contexto de la ficha visible, sin arrastrar variantes.
   const geometries = await newQaPage({ mobile: true });
