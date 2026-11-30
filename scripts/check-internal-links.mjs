@@ -699,8 +699,8 @@ for (const slug of pilotSlugsWithUniqueImages) {
   const file = targetFile(url);
   if (!file) { errors.push('Visual pilotos: falta ' + url); continue; }
   const html = content(file);
-  const imageMatch = html.match(/<meta\\s+property=["']og:image["']\\s+content=["']([^"']+)["']/i);
-  const titleMatch = html.match(/<title>([^<]+)<\\/title>/i);
+  const imageMatch = html.match(/<meta\s+property=["']og:image["']\s+content=["']([^"']+)["']/i);
+  const titleMatch = html.match(/<title>([^<]+)<\/title>/i);
   const image = imageMatch?.[1] ?? '';
   const title = titleMatch?.[1] ?? '';
   if (!image) {
