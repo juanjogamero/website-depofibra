@@ -2,13 +2,13 @@
 import Layout from '../../../layouts/Layout.astro';
 import { depositLocalLandings } from '../../../data/depositLocalLandings';
 
-import { spanishCommunities, existingGuideByProvince } from '../../../data/nationalCoverage';
+import { spanishCommunities, guideSlugByProvince } from '../../../data/nationalCoverage';
 
 const publishedSlugs = new Set<string>(depositLocalLandings.map(zone => zone.slug));
-// Solo los tres pilotos existentes en esta rama: #117 sigue sin enlazar estas páginas.
-const pilotPagesIncludedInThisBranch = new Set(['navarra', 'lugo', 'la-rioja']);
+// Las nueve propuestas existen exclusivamente en esta rama de revisión; nunca inferir publicación.
+const pilotPagesIncludedInThisBranch = new Set(['navarra', 'lugo', 'la-rioja', 'lleida', 'madrid', 'cantabria', 'bizkaia', 'leon', 'valladolid']);
 const guideFor = (province: string): string | undefined => {
-  const slug = existingGuideByProvince[province];
+  const slug = guideSlugByProvince[province];
   return slug && (publishedSlugs.has(slug) || pilotPagesIncludedInThisBranch.has(slug)) ? `/depositos/${slug}/` : undefined;
 };
 const provinceCount = spanishCommunities.reduce((n, community) => n + community.provinces.length, 0);
@@ -36,14 +36,14 @@ const guideCount = spanishCommunities.reduce((n, community) => n + community.pro
       <header class="zn-hero">
         <span class="eyebrow">DEPÓSITOS PRFV · ZONAS DE CONSULTA</span>
         <h1>Depósitos de poliéster por comunidades y provincias</h1>
-        <p>¿Necesitas un depósito para reserva de agua, una finca o una explotación ganadera? Trabajamos con depósitos de <strong>100 a 60.000 litros según familia y modelo</strong>. Aquí encontrarás un índice de las 17 comunidades autónomas y 50 provincias, con enlaces a las guías provinciales que forman parte de esta versión del catálogo. La relación geográfica no significa que haya una página específica, una oficina o un suministro confirmado en cada provincia.</p>
+        <p>¿Necesitas un depósito para reserva de agua, una finca o una explotación ganadera? Trabajamos con depósitos de <strong>100 a 60.000 litros según familia y modelo</strong>. Aquí encontrarás un índice de las 17 comunidades autónomas y 50 provincias, con enlaces a las guías provinciales presentes en esta versión de consulta. La relación geográfica no significa que haya una página específica, una oficina o un suministro confirmado en cada provincia.</p>
         <p><strong>Depofibra comercializa desde Casariche, Sevilla, referencias de fabricantes externos.</strong> No son sucursales ni delegaciones locales: no se garantiza el suministro por aparecer un territorio en este índice: cada presupuesto depende del modelo, origen de carga, destino, accesos y condiciones del transportista.</p>
         <a href="/contacto/" class="zn-cta">Solicitar presupuesto según destino <span aria-hidden="true">↗</span></a>
       </header>
       <section aria-labelledby="zn-regions-title" class="zn-section">
         <span class="eyebrow">ÍNDICE TERRITORIAL · ESPAÑA</span>
         <h2 id="zn-regions-title">Encuentra tu comunidad autónoma</h2>
-        <p>Se incluyen <strong>{spanishCommunities.length} comunidades autónomas y {provinceCount} provincias</strong> para facilitar la búsqueda. Las <strong>{guideCount} provincias con guía</strong> se enlazan al contenido existente; las demás figuran para que puedas identificar el destino al solicitar presupuesto, sin crear páginas provinciales vacías.</p>
+        <p>Se incluyen <strong>{spanishCommunities.length} comunidades autónomas y {provinceCount} provincias</strong> para facilitar la búsqueda. Las <strong>{guideCount} provincias con guía en esta versión</strong> se enlazan a contenido disponible en el sitio que se esté revisando; las demás figuran para localizar el destino al solicitar presupuesto, sin inventar páginas provinciales vacías.</p>
         <div class="zn-community-grid">
           {spanishCommunities.map((community, index) => (
             <section class="zn-community" aria-labelledby={`zn-community-${index}`}>
