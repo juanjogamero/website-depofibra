@@ -135,6 +135,11 @@ test('La página de gracias no contabiliza visitas directas como consultas acept
   assert.ok(used >= 0 && consumed > used && success > consumed && event > success);
   assert.match(thanksSource, /pref\.analytics !== true\) return/);
   assert.match(thanksSource, /pref\?\.version !== 'depofibra-cookies-v2-ga4-consent'/);
+  assert.match(modalSource, /sessionStorage\.setItem\('depofibra-form-origin-path-v1', window\.location\.pathname\)/);
+  assert.match(thanksSource, /if \(accepted\) submittedFrom = sessionStorage\.getItem\('depofibra-form-origin-path-v1'\)/);
+  assert.match(thanksSource, /sessionStorage\.removeItem\('depofibra-form-origin-path-v1'\)/);
+  assert.ok(modalSource.indexOf('if (!accepted) throw') < modalSource.indexOf("sessionStorage.setItem('depofibra-form-origin-path-v1'"),
+    'La ruta sólo se guarda tras la aceptación del proveedor');
 });
 
 test('Eventos de intención separados de aceptación y respetando la elección analítica', () => {
@@ -153,7 +158,12 @@ test('Eventos de intención separados de aceptación y respetando la elección a
 test('No hay nombres, teléfono, correos ni contenido del formulario en payload de medición', () => {
   const allowed = [...consentSource.matchAll(/dataLayer\?\.push\(([^)]*)\)/g)].map(m => m[1]);
   assert.deepEqual(allowed, ['{event:name}']);
-  assert.match(thanksSource, /layer\.push\(\{event: 'quote_form_provider_accepted'\}\)/);
+  assert.match(thanksSource, /source_page_path: safeSource/);
+  assert.ok(thanksSource.includes('submittedFrom.length <= 140'), 'Límite al parámetro de ruta');
+  assert.ok(thanksSource.includes('[a-z0-9-]'), 'Solo segmentos de ruta estáticos');
+  assert.ok(!thanksSource.includes('source_page_path: quoteDetails'));
+  assert.ok(!thanksSource.includes('source_page_path: quotePhone'));
+  assert.ok(!thanksSource.includes('source_page_path: quoteEmail'));
   assert.ok(!consentSource.includes('formData.forEach('));
 });
 
