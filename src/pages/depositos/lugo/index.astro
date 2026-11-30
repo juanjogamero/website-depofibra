@@ -1,0 +1,108 @@
+---
+/**
+ * Página editorial piloto de Lugo, NO PUBLICADA.
+ * La existencia de explotaciones bovinas no equivale a necesidad individual ni a ventas.
+ * No hay documentación comercial de entrega, precio o potabilidad específica para Lugo.
+ */
+import CategoryInterior from '../../../components/CategoryInterior.astro';
+
+const page = {
+  nav: 'depositos',
+  title: 'Depósitos de poliéster para fincas y granjas de Lugo',
+  seoTitle: 'Depósitos de poliéster para granjas en Lugo | Depofibra',
+  canonicalPath: '/depositos/lugo/',
+  breadcrumb: 'Depósitos en Lugo',
+  eyebrow: 'LUGO · GRANJAS · RESERVA DE AGUA EN FINCAS',
+  description: 'Depósitos PRFV para estudiar reservas de agua en granjas y fincas de Lugo. Compara verticales, horizontales y condiciones de transporte según uso y destino.',
+  intro: 'En una granja o finca de Lugo, la decisión de instalar una reserva de agua depende del origen del suministro, las horas de autonomía que necesitas y los distintos usos del agua. Depofibra comercializa depósitos de poliéster reforzado con fibra de vidrio (PRFV) de fabricantes externos y puede estudiar una referencia según modelo y destino. No tenemos fábrica, delegación, almacén ni flota propios en Lugo, y no anunciamos disponibilidad o transporte garantizado en la provincia.',
+  items: [
+    {
+      id: 'lugo-vertical',
+      href: '/depositos/vertical-base-plana/',
+      name: 'Vertical de base plana',
+      subtitle: 'Reserva fija en superficie cuando la parcela permite altura y diámetro',
+      image: '/images/depositos/vertical-base-plana/deposito-poliester-vertical-base-plana-blanco-escala-frontal.webp',
+      mediaCaption: 'Imagen del catálogo PRFV, no de un depósito suministrado a Lugo',
+      tags: ['vertical', 'base plana', 'reserva de agua'],
+      specification: 'SUPERFICIE · CAPACIDAD SEGÚN CONSUMO',
+      quoteProduct: 'Depósito vertical de base plana',
+      quoteNote: 'Lugo: depósito vertical para agua en finca/granja; verificar uso, litros, CP, dimensiones, conexiones y descarga.',
+      detail: 'Compara 5.000, 10.000 o 15.000 litros, entre otras capacidades, con el consumo real entre reposiciones. Un depósito grande no garantiza más autonomía útil si faltan datos del llenado. Comprueba el diámetro, la altura exterior, la base de apoyo y las tomas antes de solicitar una oferta.'
+    },
+    {
+      id: 'lugo-horizontal',
+      href: '/depositos/horizontal-con-cunas/',
+      name: 'Horizontal con cunas',
+      subtitle: 'Formato de superficie para instalaciones con limitaciones de altura',
+      image: '/images/depositos/horizontal-con-cunas/deposito-poliester-horizontal-con-cunas-verde-vista-perspectiva.webp',
+      mediaCaption: 'Referencia visual de un depósito de superficie con cunas; no implica disponibilidad en Lugo',
+      tags: ['horizontal', 'cunas', 'superficie'],
+      specification: 'SUPERFICIE · LONGITUD Y APOYOS A CONFIRMAR',
+      quoteProduct: 'Depósito horizontal con cunas',
+      quoteNote: 'Lugo: depósito horizontal de superficie; revisar longitud, apoyos, acceso de camión, CP y descarga.',
+      detail: 'En una nave con altura limitada puede interesar un depósito horizontal, siempre que exista espacio longitudinal suficiente. Los apoyos y conexiones deben corresponder al modelo. No es un depósito enterrable, ni debe colocarse bajo tierra sin documentación expresa de esa referencia.'
+    }
+  ],
+  note: 'Los modelos ilustran familias del catálogo de fabricantes externos; no son unidades disponibles en Lugo. La calidad del agua para consumo animal o humano requiere una verificación específica de uso y documentación. No se afirma que toda la gama pueda almacenar agua de bebida, leche, detergentes, desinfectantes o purines. El transporte lo realizan terceros y la descarga estándar no está incluida.',
+  guideTitle: 'Cómo valorar una reserva de agua para una explotación de Lugo',
+  guideDescription: 'El Instituto Galego de Estatística documenta la actividad bovina de Lugo, pero el número de explotaciones no demuestra que necesiten depósitos privados de PRFV. Cada necesidad se estudia con sus propios consumos y condiciones.',
+  guideRows: [
+    {
+      title: 'Separar agua de bebida de otros usos de la explotación',
+      detail: 'En una granja puede haber consumos diferentes para animales, limpieza de instalaciones o riego. No sumes sin distinguirlos: las exigencias de calidad, aptitud del depósito y documentación pueden variar. Una ficha prevista para agua de riego no acredita por sí sola uso sanitario o consumo animal.'
+    },
+    {
+      title: 'Terra Chá y explotaciones del interior: calcular autonomía real',
+      detail: 'En zonas como Vilalba, Castro de Rei o Cospeito, si la explotación necesita una reserva, calcula primero litros utilizados por unidad de tiempo y cuántas horas o días podría faltar el suministro. Después compara el caudal disponible para recuperar la reserva. No recomendamos una capacidad universal por número de cabezas de ganado.'
+    },
+    {
+      title: 'A Mariña y fincas con accesos condicionados',
+      detail: 'Una nave, finca o instalación con caminos estrechos, pendientes o cables puede limitar el formato admisible del depósito. Indica código postal, altura y anchura libres, firme, espacio de giro y distancia desde el vehículo hasta la ubicación prevista. La viabilidad de la entrega se verifica por transportista.'
+    },
+    {
+      title: 'Aprovechamiento de lluvia: no confundir usos',
+      detail: 'Recoger agua de cubierta para una función compatible requiere un sistema de captación, filtros y mantenimiento adecuados al proyecto. El agua pluvial no se considera automáticamente apta para beber ni para animales; deben revisarse los requisitos y tratamientos necesarios. El depósito por sí solo no potabiliza.'
+    },
+    {
+      title: 'Elegir modelo, conexiones y transporte antes de pedir precio',
+      detail: 'Facilita uso del agua, capacidad estimada, código postal, accesos y medios para la descarga. El origen de carga depende del fabricante que pueda suministrar la referencia, no del domicilio de Depofibra. No hay tarifa provincial única, plazo garantizado ni descarga incluida por defecto.'
+    }
+  ],
+  localLink: { href: '/depositos/zonas/', label: 'Ver otras provincias en el índice nacional' },
+  faqs: [
+    {
+      question: '¿Depofibra vende depósitos para una finca o granja de Lugo?',
+      answer: 'Puedes solicitar que estudiemos un modelo y un transporte a un código postal de Lugo. Depofibra comercializa referencias de fabricantes externos y no tiene delegación, fábrica, almacén ni transporte propios en la provincia. El suministro requiere confirmar disponibilidad, ruta, accesorios, precio y descarga.'
+    },
+    {
+      question: '¿Cómo calculo una reserva de agua para una explotación ganadera?',
+      answer: 'Separa los consumos reales según uso, estima cuánto tiempo quieres cubrir sin suministro y comprueba la frecuencia y el caudal de reposición. La capacidad final también depende de la geometría y del volumen útil del modelo; no se deduce del municipio o del número de animales por sí solo.'
+    },
+    {
+      question: '¿Puedo almacenar agua para que beban los animales en cualquier depósito PRFV?',
+      answer: 'No se puede generalizar. Hay que confirmar que la referencia y su documentación sean adecuadas para ese uso y para los requisitos de calidad del agua de la explotación. La página no certifica ninguna familia para bebida animal.'
+    },
+    {
+      question: '¿Hay depósitos de poliéster para agua de lluvia en Lugo?',
+      answer: 'Se puede estudiar una referencia para almacenamiento de pluviales con el uso compatible. El agua de lluvia necesita valoración de captación, filtrado, mantenimiento y destino; no se presume potable.'
+    },
+    {
+      question: '¿Qué alternativa hay si la nave tiene poca altura?',
+      answer: 'Puede compararse un horizontal de superficie con cunas frente a un vertical. Antes de elegir revisa longitud libre, apoyos, conexiones y maniobra de transporte. Para enterramiento se necesita otro modelo validado.'
+    },
+    {
+      question: '¿El precio de envío a Lugo incluye descarga o instalación?',
+      answer: 'No se incluyen por defecto en el transporte estándar. La disponibilidad de ruta, coste, medios de elevación y cualquier instalación deben verificarse y presupuestarse expresamente.'
+    }
+  ]
+};
+---
+<CategoryInterior {...page}>
+  <p slot="related-destinations" class="body-lg">
+    Consulta la <a href="/depositos/para-granjas/">guía de reserva de agua para granjas</a>,
+    los <a href="/depositos/vertical-base-plana/">depósitos verticales de base plana</a> y
+    los <a href="/depositos/horizontal-con-cunas/">horizontales de superficie</a>.
+    Como contexto estadístico, el <a href="https://www.ige.gal/igebdt/principais.jsp?C=9915%5B12%3A15%3A27%3A32%3A36%5D&amp;COD=62&amp;F=T%5B1%3A0%5D&amp;NA=1&amp;R=0%5Ball%5D&amp;TI=1&amp;idioma=es" target="_blank" rel="noopener noreferrer">Instituto Galego de Estatística recoge explotaciones y efectivos bovinos por provincia en 2025 (actualización de julio de 2026)</a>.
+    Es una fuente de actividad agroganadera, no evidencia de clientes, compras ni entregas de Depofibra.
+  </p>
+</CategoryInterior>
