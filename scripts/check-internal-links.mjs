@@ -686,7 +686,7 @@ if (nationalHub) {
   }
 }
 
-// No repetir una sola fotografía principal en los nueve pilotos provinciales.
+// No repetir una sola fotografía principal entre los nueve pilotos provinciales (PR DRAFT, no publicación).
 // Las rutas de revisión utilizan imágenes originales ya incluidas en el catálogo.
 const pilotSlugsWithUniqueImages = [
   'navarra', 'lugo', 'la-rioja', 'lleida', 'madrid', 'cantabria',
