@@ -56,13 +56,19 @@ try {
   assert.equal(await qa.page.locator('#quoteModal').getAttribute('aria-hidden'), 'false', 'El CTA de 10k debe abrir formulario');
   assert.equal(await qa.page.locator('#quoteProduct').inputValue(), 'Depósito', 'Debe seleccionar categoría de depósito');
   assert.match(await qa.page.locator('#quoteReference').inputValue(), /10\.000 litros/);
-  assert.match(await qa.page.locator('#quoteDetails').inputValue(), /10\.000 litros/);
+  assert.match(await qa.page.locator('#quoteContext').inputValue(), /10\.000 litros/);
+  assert.equal(await qa.page.locator('#quoteDetails').inputValue(), '',
+    'El contexto automático no puede figurar como texto introducido por el comprador');
+  assert.equal(await qa.page.locator('#quoteSelection').isVisible(), false,
+    'El CTA genérico no debe atribuir una geometría concreta');
   assert.equal(await qa.page.locator('#quoteOrigin').inputValue(), base + '/depositos/vertical-base-plana/10000-litros/',
     'La procedencia debe omitir búsquedas y fragmentos potencialmente sensibles');
 
   await qa.page.locator('#quoteName').fill('QA Ficticia');
   await qa.page.locator('#quoteLocation').fill('Casariche');
   await qa.page.locator('#quotePhone').fill('000000000');
+  await qa.page.locator('.quote-more summary').click();
+  await qa.page.locator('#quoteDetails').fill('QA: agua de riego, sin compatibilidad supuesta');
   await qa.page.locator('#quoteSubmit').click();
   await qa.page.waitForFunction(() => !document.getElementById('quoteFeedback')?.hidden, { timeout: 12000 });
   assert.match(await qa.page.locator('#quoteFeedback').textContent(), /No hemos podido confirmar el envío/);
@@ -72,6 +78,9 @@ try {
   assert.equal(qa.submitted.length, 1, 'Primer envío simulado');
   assert.equal(qa.submitted[0]['Página de origen'], base + '/depositos/vertical-base-plana/10000-litros/');
   assert.match(qa.submitted[0]['Referencia consultada'], /10\.000 litros/);
+  assert.match(qa.submitted[0]['Contexto automático del producto'], /10\.000 litros/);
+  assert.equal(qa.submitted[0]['Detalles de la solicitud'], 'QA: agua de riego, sin compatibilidad supuesta',
+    'El cliente conserva sus propias observaciones, distintas del contexto automático');
   assert.ok(!JSON.stringify(qa.submitted[0]).includes('secreto_ficticio_no_reenviar'), 'Nunca enviar query potencialmente sensible');
 
   // Segundo intento: el proveedor lo acepta pero NO se valida entrega de email.
@@ -122,12 +131,56 @@ try {
     assert.equal(await next.page.locator('#quoteModal').getAttribute('aria-hidden'), 'false');
     assert.match(await next.page.locator('#quoteReference').inputValue(), new RegExp(capacity.replace('.', '\\.') + ' litros'),
       'La opción comercial debe precargar ' + capacity + ' L');
-    assert.match(await next.page.locator('#quoteDetails').inputValue(), new RegExp(capacity.replace('.', '\\.') + ' L'),
-      'El formulario conserva el contexto de ' + capacity + ' L');
+    assert.match(await next.page.locator('#quoteContext').inputValue(), new RegExp(capacity.replace('.', '\\.') + ' L'),
+      'El formulario conserva el contexto automático de ' + capacity + ' L');
+    assert.equal(await next.page.locator('#quoteDetails').inputValue(), '',
+      'El textarea no debe autocompletarse con instrucciones de la ficha');
     assert.equal(next.submitted.length, 0, 'La apertura del formulario nunca envía una solicitud');
     await next.context.close();
     console.log('PASS: ' + route + ' CTA principal y ' + capacity + ' L con origen limpio (' + (mobile ? 'móvil' : 'escritorio') + ').');
   }
+
+  // Geometrías P1: contexto de la ficha visible, sin arrastrar variantes.
+  const geometries = await newQaPage({ mobile: true });
+  await geometries.page.setViewportSize({ width: 360, height: 780 });
+  await geometries.page.goto(base + '/depositos/vertical-base-plana/5000-litros/', { waitUntil: 'load' });
+  const cotaButtons = geometries.page.locator('.cap-measure-cta.open-quote-trigger');
+  assert.equal(await cotaButtons.count(), 2, 'Los 5.000 L conservan dos geometrías de referencia');
+  await cotaButtons.nth(0).click();
+  assert.equal(await geometries.page.locator('#quoteSelection').isVisible(), true);
+  assert.match(await geometries.page.locator('#quoteSelectionText').textContent(), /1\.700 mm.*2\.500 mm/);
+  assert.match(await geometries.page.locator('#quoteContext').inputValue(), /Diámetro de ficha: 1\.700 mm/);
+  assert.equal(await geometries.page.locator('#quoteDetails').inputValue(), '');
+  await geometries.page.locator('.quote-more summary').click();
+  await geometries.page.locator('#quoteDetails').fill('QA: acceso a finca con portón estrecho');
+  await geometries.page.locator('#quoteCloseBtn').click();
+
+  await cotaButtons.nth(1).click();
+  assert.match(await geometries.page.locator('#quoteSelectionText').textContent(), /2\.050 mm.*1\.650 mm/);
+  assert.match(await geometries.page.locator('#quoteContext').inputValue(), /Diámetro de ficha: 2\.050 mm/);
+  assert.ok(!(await geometries.page.locator('#quoteContext').inputValue()).includes('1.700 mm'),
+    'No se hereda la primera geometría al seleccionar la segunda');
+  assert.equal(await geometries.page.locator('#quoteDetails').inputValue(), 'QA: acceso a finca con portón estrecho');
+  await geometries.page.locator('#quoteCloseBtn').click();
+
+  await geometries.page.locator('.cap-btn--primary.open-quote-trigger').first().click();
+  assert.equal(await geometries.page.locator('#quoteSelection').isVisible(), false,
+    'El CTA genérico no debe reutilizar una geometría previamente elegida');
+  assert.match(await geometries.page.locator('#quoteContext').inputValue(), /Capacidad solicitada: 5\.000 litros/);
+  assert.equal(await geometries.page.locator('#quoteDetails').inputValue(), 'QA: acceso a finca con portón estrecho');
+  assert.equal(geometries.submitted.length, 0);
+  await geometries.context.close();
+  console.log('PASS: 5k con dos cotas a 360px, cambio de configuración y observación intacta.');
+
+  const separator = await newQaPage({ mobile: true });
+  await separator.page.goto(base + '/fosas-septicas/', { waitUntil: 'load' });
+  await separator.page.locator('.open-quote-trigger[data-note*="separador de hidrocarburos"]').first().click();
+  assert.equal(await separator.page.locator('#quoteProduct').inputValue(), 'Otra consulta');
+  assert.match(await separator.page.locator('#quoteContext').inputValue(), /separador de hidrocarburos/);
+  assert.equal(await separator.page.locator('#quoteDetails').inputValue(), '');
+  assert.equal(separator.submitted.length, 0);
+  await separator.context.close();
+  console.log('PASS: separador correctamente clasificado, sin envío.');
 } finally {
   await browser.close();
 }
