@@ -644,6 +644,39 @@ if (!riojaHub || !content(riojaHub).includes('href="/depositos/la-rioja/"')) {
   errors.push('SEO La Rioja: índice nacional sin enlace al piloto');
 }
 
+
+/* Revisión integrada SEO nacional 2026-11-30: seis rutas reales, sin publicidad de sedes. */
+const batchPilotSpec = [
+  ['/depositos/lleida/', 'Segrià y frutales', 'no tiene fábrica, delegación, almacén, flota ni stock propio en Lleida', 'Generalitat'],
+  ['/depositos/madrid/', 'San Martín de la Vega', 'No tenemos sede, fábrica, almacén, vehículos ni stock propio en Madrid', 'Comunidad de Madrid'],
+  ['/depositos/cantabria/', 'Valles Pasiegos', 'no tiene fábrica, almacén, delegación, flota ni stock propio en Cantabria', 'ICANE'],
+  ['/depositos/bizkaia/', 'Durangaldea', 'No dispone de fábrica, delegación, almacén, flota ni stock propio en Bizkaia', 'Eustat'],
+  ['/depositos/leon/', 'Villadangos', 'No tenemos fábrica, almacén ni delegación en León', 'Ministerio'],
+  ['/depositos/valladolid/', 'Macías Picavea', 'No tenemos fábrica, almacén ni delegación en Valladolid', 'Ministerio']
+];
+for (const [url, place, disclaimer, source] of batchPilotSpec) {
+  const f = targetFile(url);
+  if (!f) { errors.push('SEO paquete nacional: falta '+url); continue; }
+  const page = content(f);
+  for (const marker of [place, disclaimer, source, 'Depofibra', 'descarga']) {
+    if (!page.includes(marker)) errors.push('SEO paquete nacional: '+url+' sin '+marker);
+  }
+  if (!page.includes('href="/depositos/zonas/"')) {
+    errors.push('SEO paquete nacional: '+url+' sin retorno al índice');
+  }
+  const hubFile = targetFile('/depositos/zonas/');
+  if (!hubFile || !content(hubFile).includes('href="'+url+'"')) {
+    errors.push('SEO paquete nacional: falta enlace desde índice a '+url);
+  }
+}
+const nationalHub = targetFile('/depositos/zonas/');
+if (nationalHub) {
+  const html = content(nationalHub);
+  for (const comunidad of ['Andalucía', 'Aragón', 'Asturias', 'Cantabria', 'Castilla y León', 'Cataluña', 'Galicia', 'Madrid', 'Navarra', 'País Vasco', 'La Rioja', 'Canarias', 'Illes Balears']) {
+    if (!html.includes(comunidad)) errors.push('SEO nacional: no aparece '+comunidad);
+  }
+}
+
 // Descubrimiento: los hubs de aplicaciones y provincias deben estar enlazados
 // desde la portada y el catálogo a través del pie común; sitemap NO basta solo.
 for (const route of ['/', '/depositos/', '/fosas-septicas/', '/blog/']) {
