@@ -601,6 +601,7 @@ if (!lugoPilot) {
     'Terra Chá',
     'Vilalba',
     'Instituto Galego de Estatística',
+    '2025',
     'No tenemos fábrica, delegación, almacén ni flota propios en Lugo',
     'El transporte lo realizan terceros y la descarga estándar no está incluida',
     'No se afirma que toda la gama pueda almacenar',
