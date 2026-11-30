@@ -564,6 +564,32 @@ if (!newRegionsIndex) {
 }
 
 
+// PR#118 Navarra piloto, solo página con contenido propio y enlace desde índice nacional.
+const navarraPilot = targetFile('/depositos/navarra/');
+if (!navarraPilot) {
+  errors.push('SEO Navarra: falta la landing piloto /depositos/navarra/');
+} else {
+  const html = content(navarraPilot);
+  for (const fragment of [
+    'Depósitos de poliéster para riego en Navarra',
+    'Ribaforada',
+    '18/11/2026',
+    '15/06/2026',
+    'PRFV y PEAD',
+    'No tenemos fábrica, delegación, almacén, flota ni stock propio en Navarra',
+    'El transporte se estudia por proveedor y destino',
+    'descarga',
+    'href="/depositos/vertical-base-plana/"',
+    'href="/depositos/horizontal-con-cunas/"'
+  ]) {
+    if (!html.includes(fragment)) errors.push('SEO Navarra: falta contenido veraz ' + fragment);
+  }
+}
+const navarraHub = targetFile('/depositos/zonas/');
+if (!navarraHub || !content(navarraHub).includes('href="/depositos/navarra/"')) {
+  errors.push('SEO Navarra: índice nacional sin guía enlazada');
+}
+
 // Descubrimiento: los hubs de aplicaciones y provincias deben estar enlazados
 // desde la portada y el catálogo a través del pie común; sitemap NO basta solo.
 for (const route of ['/', '/depositos/', '/fosas-septicas/', '/blog/']) {

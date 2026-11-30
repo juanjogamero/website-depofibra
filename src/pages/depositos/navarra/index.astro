@@ -1,0 +1,91 @@
+---
+/**
+ * Piloto editorial Navarra, en rama NO PUBLICADA.
+ * Los proyectos públicos de riego NO demuestran demanda de depósitos privados.
+ * La comercialización, la viabilidad de transporte y los modelos se confirman caso a caso.
+ */
+import CategoryInterior from '../../../components/CategoryInterior.astro';
+
+const page = {
+  nav: 'depositos',
+  title: 'Depósitos de agua de poliéster para Navarra',
+  seoTitle: 'Depósitos de poliéster para riego en Navarra | Depofibra',
+  canonicalPath: '/depositos/navarra/',
+  breadcrumb: 'Depósitos en Navarra',
+  eyebrow: 'NAVARRA · RIBERA · RESERVA DE AGUA PARA FINCAS',
+  description: 'Consulta depósitos PRFV para reserva de agua y riego en Navarra. Compara formato vertical y horizontal, consumo entre aportaciones y transporte según destino.',
+  intro: '¿Necesitas un depósito de poliéster reforzado con fibra de vidrio (PRFV) para almacenar agua de riego o reserva en una finca navarra? En Depofibra estudiamos modelos de fabricantes externos según la capacidad, la geometría y el uso de la instalación. No tenemos fábrica, delegación, almacén, flota ni stock propio en Navarra. La posibilidad de suministro se comprueba por referencia y código postal, sin prometer precio ni plazo de entrega provincial.',
+  items: [
+    {
+      id: 'navarra-vertical',
+      href: '/depositos/vertical-base-plana/',
+      name: 'Vertical de base plana',
+      subtitle: 'Reserva fija cuando la base y la altura de la finca lo permiten',
+      image: '/images/depositos/vertical-base-plana/deposito-poliester-vertical-base-plana-blanco-escala-frontal.webp',
+      mediaCaption: 'Fotografía del catálogo de depósitos, no de una entrega realizada en Navarra',
+      tags: ['depósito vertical', 'superficie', 'agua de riego'],
+      specification: 'SUPERFICIE · DIÁMETRO Y ALTURA A VERIFICAR',
+      quoteProduct: 'Depósito vertical de base plana',
+      quoteNote: 'Navarra: consulta de depósito vertical para reserva de agua, uso, litros, código postal, accesos y descarga.',
+      detail: 'Antes de elegir 5.000, 10.000, 15.000 litros u otra referencia, calcula el volumen de agua necesario entre las aportaciones y el consumo por sectores. Comprueba diámetro, altura exterior, conexiones, superficie de apoyo y descarga. Los litros de una tabla no acreditan disponibilidad actual.'
+    },
+    {
+      id: 'navarra-horizontal',
+      href: '/depositos/horizontal-con-cunas/',
+      name: 'Horizontal con cunas',
+      subtitle: 'Alternativa para instalaciones con altura reducida y longitud disponible',
+      image: '/images/depositos/horizontal-con-cunas/deposito-poliester-horizontal-con-cunas-verde-vista-perspectiva.webp',
+      mediaCaption: 'Imagen representativa de depósito horizontal de superficie; no implica suministro local',
+      tags: ['depósito horizontal', 'cunas', 'superficie'],
+      specification: 'SUPERFICIE · APOYOS Y LONGITUD A CONFIRMAR',
+      quoteProduct: 'Depósito horizontal con cunas',
+      quoteNote: 'Navarra: estudiar depósito horizontal, uso del agua, apoyos, longitud, código postal y descarga.',
+      detail: 'Si el acceso a una nave o finca tiene poca altura, revisa un modelo horizontal con las cunas correspondientes. No equivale a un aljibe enterrable. La maniobra del camión, el firme, la longitud disponible y los apoyos son datos tan importantes como la capacidad.'
+    }
+  ],
+  note: 'Depofibra es comercializadora de productos PRFV de fabricantes externos, no fabricante ni instalador en Navarra. Las fotografías y modelos son referencias generales, no unidades reservadas. No todos los depósitos son aptos para agua potable, animales, químicos o enterramiento. El transporte se estudia por proveedor y destino, y el estándar no incluye descarga.',
+  guideTitle: 'Riego en Navarra: cuándo conviene estudiar un depósito de reserva',
+  guideDescription: 'La modernización de infraestructuras hidráulicas es contexto agrícola, no prueba de que una explotación necesite comprar un depósito. Una red con abastecimiento más regular podría incluso reducir la necesidad de almacenamiento individual.',
+  guideRows: [
+    {
+      title: 'Distinguir una red modernizada de una necesidad propia',
+      detail: 'En noviembre de 2026 el Gobierno de Navarra anunció un convenio para la segunda fase del Canal de Navarra en la Ribera. Este proyecto público no significa que una finca concreta tenga cortes, turnos de suministro ni necesidad de un depósito PRFV. Hay que revisar las condiciones reales de cada toma.'
+    },
+    {
+      title: 'Ribaforada: calcular la reserva entre aportaciones reales',
+      detail: 'La Administración foral documentó en 2026 la modernización del regadío tradicional de Ribaforada. Para valorar almacenamiento separado de la red, indica el caudal disponible, el calendario de riego, las horas sin aportación y los litros que consume la instalación durante ese intervalo. No se recomienda una capacidad por hectáreas sin esos datos.'
+    },
+    {
+      title: 'Tudela, Corella y otras fincas de la Ribera: acceso y conexiones',
+      detail: 'La localidad por sí sola no determina geometría ni coste. Comprueba el recorrido para camión, portones, cables, terreno y altura libre. Después define ubicación y diámetro de entradas, salidas y rebosadero que precise la finca; su viabilidad requiere confirmar la referencia.'
+    },
+    {
+      title: 'Comparar PRFV con polietileno sin afirmar superioridad general',
+      detail: 'PRFV y PEAD son materiales diferentes con soluciones comerciales diversas. No existe una elección universal: hay que contrastar ficha de producto, compatibilidad con el líquido, geometría, temperatura admisible, condiciones de instalación y coste total entregado. No confundas una oferta de PEAD con una referencia PRFV equivalente.'
+    },
+    {
+      title: 'Pedir transporte y descarga para el destino real',
+      detail: 'Facilita municipio, código postal, capacidad, anchura y altura de acceso, tipo de vía y medios de descarga disponibles. El origen de carga depende del fabricante externo y no se supone que el transporte salga de Casariche. La descarga estándar no está incluida; cualquier servicio adicional debe presupuestarse y confirmarse.'
+    }
+  ],
+  localLink: { href: '/depositos/zonas/', label: 'Consultar las comunidades y provincias en el índice de depósitos' },
+  faqs: [
+    {question: '¿Puedo pedir un depósito de poliéster para Navarra?', answer: 'Puedes solicitar un estudio de suministro indicando uso, litros y código postal. Depofibra no dispone de almacén, delegación ni fabricación propia en Navarra. Debemos confirmar referencia, ruta, viabilidad, precio y descarga antes de aceptar la operación.'},
+    {question: '¿La ampliación del Canal de Navarra hace necesario un depósito particular?', answer: 'No necesariamente. Una obra pública de regadío no acredita demanda privada. El depósito solo se plantea cuando los consumos y el calendario de suministro justifican una reserva para la explotación concreta.'},
+    {question: '¿Conviene más PRFV o PEAD para agua de riego?', answer: 'Depende de la referencia, el uso y las condiciones de instalación. No se afirma que un material sea siempre superior; compara dimensiones, compatibilidad, documentación y coste total con ofertas equivalentes.'},
+    {question: '¿Qué capacidad necesitaría para una finca de la Ribera?', answer: 'Calcula los litros consumidos durante las horas o días sin reposición y el caudal de entrada realmente disponible. Luego revisa las dimensiones útiles, las conexiones y el espacio de la referencia seleccionada.'},
+    {question: '¿Incluye la descarga del depósito en Tudela o Ribaforada?', answer: 'No como parte del transporte estándar. Hay que confirmar por escrito las condiciones de transporte y prever medios apropiados para la descarga y colocación.'},
+    {question: '¿Sirve cualquier depósito de riego para consumo humano o animales?', answer: 'No. La aptitud debe acreditarse para el modelo y el uso específico, con la documentación que corresponda; no se generaliza a toda la gama de poliéster.'}
+  ]
+};
+---
+<CategoryInterior {...page}>
+  <p slot="related-destinations" class="body-lg">
+    Consulta los <a href="/depositos/para-riego/">criterios para reservar agua de riego</a>, los
+    <a href="/depositos/vertical-base-plana/"> modelos verticales</a> y los
+    <a href="/depositos/horizontal-con-cunas/"> horizontales con cunas</a> antes de solicitar precio.
+    El <a href="https://www.navarra.es/es/-/nota-prensa/convenio-con-el-estado-para-la-ejecucion-y-financiacion-de-la-segunda-fase-del-canal-de-navarra" target="_blank" rel="noopener noreferrer">Gobierno de Navarra documenta el convenio de la segunda fase del Canal de Navarra (18/11/2026)</a> y
+    también <a href="https://www.navarra.es/es/-/nota-prensa/la-presidenta-chivite-anuncia-una-inversion-de-22-millones-para-acometer-la-segunda-fase-de-la-modernizacion-del-regadio-de-ribaforada" target="_blank" rel="noopener noreferrer">las actuaciones de regadío en Ribaforada (15/06/2026)</a>.
+    Estas fuentes no acreditan ventas, demanda privada ni disponibilidad de productos Depofibra.
+  </p>
+</CategoryInterior>
