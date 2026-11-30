@@ -5,8 +5,8 @@ import { depositLocalLandings } from '../../../data/depositLocalLandings';
 import { spanishCommunities, existingGuideByProvince } from '../../../data/nationalCoverage';
 
 const publishedSlugs = new Set<string>(depositLocalLandings.map(zone => zone.slug));
-// Solo esta rama incluye una nueva página piloto: no enlazarla en PR#117 ni en producción.
-const pilotPagesIncludedInThisBranch = new Set(['navarra']);
+// Solo esta rama incluye ambos pilotos: PR#117 sigue sin nuevos enlaces ni páginas.
+const pilotPagesIncludedInThisBranch = new Set(['navarra', 'lugo']);
 const guideFor = (province: string): string | undefined => {
   const slug = existingGuideByProvince[province];
   return slug && (publishedSlugs.has(slug) || pilotPagesIncludedInThisBranch.has(slug)) ? `/depositos/${slug}/` : undefined;
@@ -36,7 +36,7 @@ const guideCount = spanishCommunities.reduce((n, community) => n + community.pro
       <header class="zn-hero">
         <span class="eyebrow">DEPÓSITOS PRFV · ZONAS DE CONSULTA</span>
         <h1>Depósitos de poliéster por comunidades y provincias</h1>
-        <p>¿Necesitas un depósito para reserva de agua, una finca o una explotación ganadera? Trabajamos con depósitos de <strong>100 a 60.000 litros según familia y modelo</strong>. Aquí encontrarás un índice de las 17 comunidades autónomas y 50 provincias, con enlaces a las guías provinciales que sí están publicadas. La relación geográfica no significa que haya una página específica, una oficina o un suministro confirmado en cada provincia.</p>
+        <p>¿Necesitas un depósito para reserva de agua, una finca o una explotación ganadera? Trabajamos con depósitos de <strong>100 a 60.000 litros según familia y modelo</strong>. Aquí encontrarás un índice de las 17 comunidades autónomas y 50 provincias, con enlaces a las guías provinciales que forman parte de esta versión del catálogo. La relación geográfica no significa que haya una página específica, una oficina o un suministro confirmado en cada provincia.</p>
         <p><strong>Depofibra comercializa desde Casariche, Sevilla, referencias de fabricantes externos.</strong> No son sucursales ni delegaciones locales: no se garantiza el suministro por aparecer un territorio en este índice: cada presupuesto depende del modelo, origen de carga, destino, accesos y condiciones del transportista.</p>
         <a href="/contacto/" class="zn-cta">Solicitar presupuesto según destino <span aria-hidden="true">↗</span></a>
       </header>

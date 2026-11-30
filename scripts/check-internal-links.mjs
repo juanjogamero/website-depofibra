@@ -590,6 +590,33 @@ if (!navarraHub || !content(navarraHub).includes('href="/depositos/navarra/"')) 
   errors.push('SEO Navarra: índice nacional sin guía enlazada');
 }
 
+// PR piloto Lugo, respaldado por IGE 2025 y separado de la oferta sin confirmar.
+const lugoPilot = targetFile('/depositos/lugo/');
+if (!lugoPilot) {
+  errors.push('SEO Lugo: falta /depositos/lugo/');
+} else {
+  const html = content(lugoPilot);
+  for (const fragment of [
+    'Depósitos de poliéster para granjas en Lugo',
+    'Terra Chá',
+    'Vilalba',
+    'Instituto Galego de Estatística',
+    '2025',
+    'No tenemos fábrica, delegación, almacén ni flota propios en Lugo',
+    'El transporte lo realizan terceros y la descarga estándar no está incluida',
+    'No se afirma que toda la gama pueda almacenar',
+    'href="/depositos/para-granjas/"',
+    'href="/depositos/vertical-base-plana/"',
+    'href="/depositos/horizontal-con-cunas/"'
+  ]) {
+    if (!html.includes(fragment)) errors.push('SEO Lugo: falta información o enlace verificable ' + fragment);
+  }
+}
+const lugoHub = targetFile('/depositos/zonas/');
+if (!lugoHub || !content(lugoHub).includes('href="/depositos/lugo/"')) {
+  errors.push('SEO Lugo: índice nacional sin enlace a la guía');
+}
+
 // Descubrimiento: los hubs de aplicaciones y provincias deben estar enlazados
 // desde la portada y el catálogo a través del pie común; sitemap NO basta solo.
 for (const route of ['/', '/depositos/', '/fosas-septicas/', '/blog/']) {
