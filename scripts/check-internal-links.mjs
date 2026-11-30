@@ -644,6 +644,87 @@ if (!riojaHub || !content(riojaHub).includes('href="/depositos/la-rioja/"')) {
   errors.push('SEO La Rioja: índice nacional sin enlace al piloto');
 }
 
+
+/* Revisión integrada SEO nacional 2026-11-30: seis rutas reales, sin publicidad de sedes. */
+const batchPilotSpec = [
+  ['/depositos/lleida/', 'Segrià y frutales', 'no tiene fábrica, delegación, almacén, flota ni stock propio en Lleida', 'Generalitat'],
+  ['/depositos/madrid/', 'San Martín de la Vega', 'No tenemos sede, fábrica, almacén, vehículos ni stock propio en Madrid', 'Comunidad de Madrid'],
+  ['/depositos/cantabria/', 'Valles Pasiegos', 'no tiene fábrica, almacén, delegación, flota ni stock propio en Cantabria', 'ICANE'],
+  ['/depositos/bizkaia/', 'Durangaldea', 'No dispone de fábrica, delegación, almacén, flota ni stock propio en Bizkaia', 'Eustat'],
+  ['/depositos/leon/', 'Villadangos', 'No tenemos fábrica, almacén ni delegación en León', 'Ministerio'],
+  ['/depositos/valladolid/', 'Macías Picavea', 'No ofrecemos fábrica, delegación, flota ni stock propio en Valladolid', 'Gobierno de España']
+];
+for (const [url, place, disclaimer, source] of batchPilotSpec) {
+  const f = targetFile(url);
+  if (!f) { errors.push('SEO paquete nacional: falta '+url); continue; }
+  const page = content(f);
+  for (const marker of [place, disclaimer, source, 'Depofibra', 'descarga']) {
+    if (!page.includes(marker)) errors.push('SEO paquete nacional: '+url+' sin '+marker);
+  }
+  if (!page.includes('href="/depositos/zonas/"')) {
+    errors.push('SEO paquete nacional: '+url+' sin retorno al índice');
+  }
+  const hubFile = targetFile('/depositos/zonas/');
+  if (!hubFile || !content(hubFile).includes('href="'+url+'"')) {
+    errors.push('SEO paquete nacional: falta enlace desde índice a '+url);
+  }
+}
+const madridPilot = targetFile('/depositos/madrid/');
+if (madridPilot && !content(madridPilot).includes('1989, 1999 y 2009')) {
+  errors.push('SEO Madrid: series históricas sin fecha, no deben confundirse con demanda actual');
+}
+const bizkaiaPilot = targetFile('/depositos/bizkaia/');
+if (bizkaiaPilot && !content(bizkaiaPilot).includes('euskadi.eus/demografia-empresas-y-su-empleo')) {
+  errors.push('SEO Bizkaia: no se cita la serie pública oficial');
+}
+
+const nationalHub = targetFile('/depositos/zonas/');
+if (nationalHub) {
+  const html = content(nationalHub);
+  for (const comunidad of ['Andalucía', 'Aragón', 'Asturias', 'Cantabria', 'Castilla y León', 'Cataluña', 'Galicia', 'Madrid', 'Navarra', 'País Vasco', 'La Rioja', 'Canarias', 'Illes Balears']) {
+    if (!html.includes(comunidad)) errors.push('SEO nacional: no aparece '+comunidad);
+  }
+}
+
+// No repetir una sola fotografía principal entre los nueve pilotos provinciales (PR DRAFT, no publicación).
+// Las rutas de revisión utilizan imágenes originales ya incluidas en el catálogo.
+const pilotSlugsWithUniqueImages = [
+  'navarra', 'lugo', 'la-rioja', 'lleida', 'madrid', 'cantabria',
+  'bizkaia', 'leon', 'valladolid'
+];
+const usedPilotOgImages = new Map();
+const usedPilotSeoTitles = new Map();
+for (const slug of pilotSlugsWithUniqueImages) {
+  const url = '/depositos/' + slug + '/';
+  const file = targetFile(url);
+  if (!file) { errors.push('Visual pilotos: falta ' + url); continue; }
+  const html = content(file);
+  const imageMatch = html.match(/<meta\s+property=["']og:image["']\s+content=["']([^"']+)["']/i);
+  const titleMatch = html.match(/<title>([^<]+)<\/title>/i);
+  const image = imageMatch?.[1] ?? '';
+  const title = titleMatch?.[1] ?? '';
+  if (!image) {
+    errors.push('Visual pilotos: no existe OG image de ' + slug);
+  } else {
+    if (usedPilotOgImages.has(image)) {
+      errors.push('Visual pilotos: imagen OG repetida en ' + slug + ' y ' + usedPilotOgImages.get(image));
+    }
+    usedPilotOgImages.set(image, slug);
+    const imageUrl = localUrl(image, url);
+    if (!imageUrl || !targetFile(imageUrl.pathname)) {
+      errors.push('Visual pilotos: OG sin recurso local existente en ' + slug + ': ' + image);
+    }
+  }
+  if (!title) errors.push('SEO pilotos: falta título en ' + slug);
+  else if (usedPilotSeoTitles.has(title)) errors.push('SEO pilotos: título repetido en ' + slug);
+  else usedPilotSeoTitles.set(title, slug);
+  if (!html.includes('og:image:alt')) errors.push('Visual pilotos: imagen social sin alt en ' + slug);
+}
+const cantabriaSocial = targetFile('/depositos/cantabria/');
+if (cantabriaSocial && !/og:image:alt[^>]+Horizontal de superficie con cunas/i.test(content(cantabriaSocial))) {
+  errors.push('Visual Cantabria: alt social incorrecto para primera foto horizontal');
+}
+
 // Descubrimiento: los hubs de aplicaciones y provincias deben estar enlazados
 // desde la portada y el catálogo a través del pie común; sitemap NO basta solo.
 for (const route of ['/', '/depositos/', '/fosas-septicas/', '/blog/']) {
