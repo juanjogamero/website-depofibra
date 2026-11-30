@@ -186,7 +186,18 @@ try {
     await keyboardCta.focus();
     await keyboardQa.page.keyboard.press('Enter');
     await keyboardQa.page.locator('#quoteSelection').waitFor({ state: 'visible', timeout: 5000 });
-    await keyboardQa.page.waitForFunction(() => document.activeElement?.id === 'quoteName', null, { timeout: 5000 });
+    await keyboardQa.page.waitForTimeout(320);
+    const focusDiagnostic = await keyboardQa.page.evaluate(() => ({
+      activeId: document.activeElement?.id,
+      activeTag: document.activeElement?.tagName,
+      modalOpen: document.querySelector('#quoteModal')?.getAttribute('aria-hidden'),
+      nameRect: document.getElementById('quoteName')?.getBoundingClientRect().toJSON(),
+      nameDisabled: document.getElementById('quoteName')?.disabled,
+      quoteVisible: getComputedStyle(document.getElementById('quoteName')).visibility,
+      lastKey: document.activeElement?.outerHTML?.slice(0, 180),
+    }));
+    console.log('QA keyboard focus diagnostic:', JSON.stringify(focusDiagnostic));
+    await keyboardQa.page.waitForFunction(() => document.activeElement?.id === 'quoteName', null, { timeout: 2500 });
 
     const geometry = await keyboardQa.page.evaluate(() => {
       const modal = document.querySelector('#quoteModal');
