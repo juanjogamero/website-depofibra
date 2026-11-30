@@ -629,7 +629,7 @@ if (!riojaPilot) {
     'Plan de Regadíos',
     'Haro',
     'Calahorra',
-    'No tenemos fábrica, almacén, delegación, flota ni stock propio en la comunidad',
+    'no tenemos fábrica, almacén, delegación, flota ni stock propio en la comunidad',
     'no ofrecemos un depósito para contener vino',
     'El transporte externo estándar no incluye la descarga',
     'href="/depositos/para-riego/"',
