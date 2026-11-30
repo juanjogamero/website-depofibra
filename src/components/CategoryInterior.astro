@@ -49,7 +49,7 @@ const crumbs = breadcrumb ?? (nav === 'depositos' ? 'Depósitos' : nav === 'pisc
 const categoryShort = nav === 'depositos' ? 'tipos de depósito' : nav === 'piscinas' ? 'modelos de referencia' : nav === 'fosas' ? 'sistemas' : 'configuraciones';
 const activeNav = nav as 'depositos' | 'piscinas' | 'fosas' | 'cubas';
 const socialImage = nav === 'depositos' ? (items[0]?.image ?? '/images/productos/depositos-tipos.jpg') : nav === 'piscinas' ? (items[0]?.image ?? '/images/productos/categoria-piscinas.jpg') : nav === 'fosas' ? '/images/productos/categoria-fosas.jpg' : '/images/productos/deposito-horizontal.jpg';
-const socialImageAlt = nav === 'depositos' ? 'Depósito vertical de poliéster de referencia para riego, sin atribución a una capacidad exacta' : nav === 'piscinas' ? 'Piscina prefabricada de poliéster de referencia' : nav === 'fosas' ? 'Equipos de saneamiento de referencia; fotografía representativa de la familia' : 'Cuba blanca horizontal de poliéster con apoyos azules; fotografía de referencia';
+const socialImageAlt = nav === 'depositos' ? `Fotografía orientativa de ${items[0]?.name ?? 'depósito de poliéster'}, sin atribución a ninguna instalación o capacidad exacta` : nav === 'piscinas' ? 'Piscina prefabricada de poliéster de referencia' : nav === 'fosas' ? 'Equipos de saneamiento de referencia; fotografía representativa de la familia' : 'Cuba blanca horizontal de poliéster con apoyos azules; fotografía de referencia';
 const selectionTips = nav === 'depositos'
   ? [
       ['Consumo y autonomía', 'Indica cuántos litros gastas y cada cuánto repones agua.'],
