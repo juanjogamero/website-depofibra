@@ -147,6 +147,14 @@ try {
   const cotaButtons = geometries.page.locator('.cap-measure-cta.open-quote-trigger');
   assert.equal(await cotaButtons.count(), 2, 'Los 5.000 L conservan dos geometrías de referencia');
   await cotaButtons.nth(0).click();
+  const cotaDiag = await geometries.page.evaluate(() => ({
+    summary: document.querySelector('.cap-measure-cta')?.getAttribute('data-summary'),
+    modal: document.querySelector('#quoteModal')?.getAttribute('aria-hidden'),
+    selectionHidden: document.querySelector('#quoteSelection')?.hidden,
+    selectionText: document.querySelector('#quoteSelectionText')?.textContent,
+    selectionDisplay: getComputedStyle(document.querySelector('#quoteSelection')).display,
+  }));
+  console.log('QA cota diagnostic:', JSON.stringify(cotaDiag));
   assert.equal(await geometries.page.locator('#quoteSelection').isVisible(), true);
   assert.match(await geometries.page.locator('#quoteSelectionText').textContent(), /1\.700 mm.*2\.500 mm/);
   assert.match(await geometries.page.locator('#quoteContext').inputValue(), /Diámetro de ficha: 1\.700 mm/);
