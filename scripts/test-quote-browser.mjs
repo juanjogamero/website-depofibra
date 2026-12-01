@@ -132,10 +132,10 @@ try {
   const rainQa = await newQaPage({ analytics: false, mobile: true });
   await rainQa.page.goto(base + '/depositos/agua-de-lluvia/', { waitUntil: 'load' });
   assert.equal(await rainQa.page.locator('[data-rain-estimator]').count(), 1);
-  assert.match(await rainQa.page.locator('[data-rain-output]').textContent(), /8\\.000 litros/);
+  assert.match(await rainQa.page.locator('[data-rain-output]').textContent(), /8\.000 litros/);
   await rainQa.page.locator('[data-rain-area]').fill('800');
   await rainQa.page.locator('[data-rain-rainfall]').fill('10');
-  assert.match(await rainQa.page.locator('[data-rain-output]').textContent(), /6\\.400 litros/,
+  assert.match(await rainQa.page.locator('[data-rain-output]').textContent(), /6\.400 litros/,
     '800 m² × 10 mm × 80% = 6.400 L');
   await rainQa.page.locator('[data-rain-factor]').fill('0');
   assert.match(await rainQa.page.locator('[data-rain-output]').textContent(), /Revisa los valores/);
