@@ -584,7 +584,7 @@ try {
     assert.match(prompt, testCase.category === 'Depósito' ? /consumo entre turnos/ : /Ocupación de la vivienda/,
       'Orientar a una consulta técnicamente útil según necesidad');
     const quoteInput = qaHero.page.locator('#quoteDetails');
-    assert.notEqual(await quoteInput.getAttribute('required'), '', 'El detalle no debe convertirse en obligatorio');
+    assert.equal(await quoteInput.getAttribute('required'), null, 'El detalle no debe convertirse en obligatorio');
     assert.equal(await qaHero.page.locator('#quotePostal').getAttribute('required'), null,
       'No elevar barreras añadiendo obligaciones de CP');
     // La orientación aparece como placeholder, nunca como declaración escrita por el cliente.
