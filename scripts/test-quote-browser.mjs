@@ -147,6 +147,8 @@ try {
     await noJsPage.goto(base + route, { waitUntil: 'domcontentloaded' });
     const first = noJsPage.locator('a.open-quote-trigger[data-contact-cta]').first();
     assert.ok(await first.count(), 'El CTA no es enlace HTML con JavaScript apagado: ' + route);
+    // La navegación móvil fija ocupa la parte inferior: centrar sin forzar clic.
+    await first.evaluate(element => element.scrollIntoView({ block: 'center', inline: 'nearest' }));
     await first.click();
     const destination = new URL(noJsPage.url());
     assert.equal(destination.pathname, '/contacto/', 'Destino de contacto sin JS: ' + route);
