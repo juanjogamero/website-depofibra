@@ -57,3 +57,12 @@ Para cualquier referencia del gate: 1) modelo vigente; 2) ficha y compatibilidad
 - Evidencia técnica: `docs/SEO_GEO_PREPUBLICACION_MATRIZ_PR131.md`; acta de continuidad `docs/SEO_GEO_PR130_REGISTRO_PENDIENTE_DRIVE.md`.
 - Drive sigue denegando modificaciones a Docs (últimos intentos 403 PERMISSION_DENIED). Este archivo es la **copia pendiente de conciliación**, no una actualización del registro maestro ni de T-110.
 - **No se ha contactado a proveedores, creado presupuestos reales, publicado anuncios ni efectuado gastos en esta fase.**
+
+
+## 8. Resultado de cualificación contextual y QA final (01/12/2026)
+
+**Cambio preparado, no publicado:** `src/components/QuoteModal.astro` permite que al elegir en la nueva página un depósito para invernadero, una fosa rural o un depósito para lluvia, se abra voluntariamente la zona **opcional** de detalles, con etiqueta y ejemplo adaptados al uso. No se genera texto en nombre del comprador, no se añaden campos obligatorios y el texto que una persona hubiera escrito no se borra al cerrar o reabrir el formulario. La calculadora no traslada medidas al formulario. Los datos recibidos siguen siendo los que voluntariamente envíe el cliente por el sistema ya confirmado por Dirección.
+
+**QA realizada sobre commit de código `e0ed68f0b60e6acf5e5db0835c4ec8d92afc718d`:** GitHub Actions `Verificar SEO sin publicar` run **46656290097 COMPLETED SUCCESS**; `QA navegador de solicitudes de presupuesto (sin envíos)` run **46656290137 COMPLETED SUCCESS**. Prueba de tipos Depósito/Fosa, campos opcionales, ausencia de auto-relleno y no envío comercial externo. Dos capturas adicionales de modal con etiqueta contextual en Chromium móvil 390 px, en el artefacto `depofibra-qa-nichos-responsive` id **15491584823**, retención temporal 7 días; revisadas, texto y botón de envío visibles, sin desbordamientos observados. No constituye prueba en teléfono físico.
+
+**Inconsistencia documental conocida:** el conector pudo leer las pestañas `GATE_PREOFERTA_PRFV` y `TAREAS`, pero el intento del 01/12/2026 de actualizar `TAREAS!H111` (T-110) devolvió **403 PERMISSION_DENIED**. Por tanto **no se ha actualizado Drive**: registro maestro, manual SEO, radar externo, índice y panel conservan su última versión accesible. Sin cambios en presupuestos, CRM, GTM/GA4, web pública o proveedores. El plan de faseo es PROPUESTO, y la revisión 16/12 con autorización expresa sigue siendo condición necesaria.
