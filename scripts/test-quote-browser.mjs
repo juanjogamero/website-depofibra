@@ -506,6 +506,8 @@ try {
     });
     const noJsPage = await noJsContext.newPage();
     await noJsPage.goto(base + route, { waitUntil: 'domcontentloaded' });
+    assert.equal(await noJsPage.locator('#mobileNav').isVisible(), false,
+      'Sin JS no debe tapar las tarjetas la barra móvil con paneles inertes');
     const first = noJsPage.locator('a.pc-product__quote').first();
     assert.equal(await first.count(), 1, 'CTA de tarjeta debe ser un enlace sin JS en ' + route);
     const target = await first.getAttribute('href');
