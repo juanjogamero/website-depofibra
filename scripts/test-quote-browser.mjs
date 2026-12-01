@@ -8,6 +8,7 @@
  * node scripts/test-quote-browser.mjs
  */
 import assert from 'node:assert/strict';
+import { mkdir } from 'node:fs/promises';
 import { chromium } from 'playwright';
 
 const base = 'http://127.0.0.1:4321';
@@ -492,6 +493,93 @@ try {
     await niche.context.close();
     console.log('PASS: landing comercial móvil ' + route + ' sin envío.');
   }
+  // QA fallback de tarjetas sin JS: todos los catálogos comparten CategoryCatalog.
+  // Los botones anteriores no tenían href y quedaban inoperativos sin scripts.
+  for (const route of ['/depositos/para-invernaderos/', '/fosas-septicas/para-casas-de-campo/', '/piscinas/', '/cubas-cisternas/']) {
+    const noJsContext = await browser.newContext({
+      viewport: { width: 360, height: 780 },
+      javaScriptEnabled: false,
+    });
+    await noJsContext.route('**/*', async request => {
+      const url = new URL(request.request().url());
+      return url.origin === base ? request.continue() : request.abort();
+    });
+    const noJsPage = await noJsContext.newPage();
+    await noJsPage.goto(base + route, { waitUntil: 'domcontentloaded' });
+    const first = noJsPage.locator('a.pc-product__quote').first();
+    assert.equal(await first.count(), 1, 'CTA de tarjeta debe ser un enlace sin JS en ' + route);
+    const target = await first.getAttribute('href');
+    assert.match(target || '', /^\\/contacto\\/\\?producto=/, 'Fallback de contacto por producto en ' + route);
+    assert.equal(await first.getAttribute('data-contact-cta'), '', 'Marca de fallback explícita');
+    const expectedProduct = new URL(target, base).searchParams.get('producto');
+    await first.click();
+    await noJsPage.waitForURL('**/contacto/?producto=*', { timeout: 8000 });
+    assert.equal(new URL(noJsPage.url()).searchParams.get('producto'), expectedProduct,
+      'Sin JS se debe mantener el producto en Contacto');
+    await noJsContext.close();
+    console.log('PASS: CTA sin JavaScript navega a Contacto, conservando el producto desde ' + route);
+  }
+
+  // QA de tarjetas con JS: el enlace abre modal en origen y mantiene el contexto limpio.
+  for (const route of ['/depositos/para-invernaderos/', '/fosas-septicas/para-casas-de-campo/', '/piscinas/', '/cubas-cisternas/']) {
+    const qaCard = await newQaPage({ consentChosen: true, mobile: true });
+    await qaCard.page.goto(base + route, { waitUntil: 'load' });
+    const first = qaCard.page.locator('a.pc-product__quote').first();
+    const product = await first.getAttribute('data-product');
+    assert.ok(product, 'El producto debe estar presente en el CTA');
+    assert.equal(await first.getAttribute('data-note'), null,
+      'Un CTA de categoría no debe enviar una nota técnica interna del fabricante');
+    await first.click();
+    assert.equal(await qaCard.page.locator('#quoteModal').getAttribute('aria-hidden'), 'false',
+      'El modal debe abrirse sin navegación');
+    assert.equal(await qaCard.page.locator('#quoteReference').inputValue(), product,
+      'El formulario debe conservar la referencia de la tarjeta');
+    assert.equal(await qaCard.page.locator('#quoteContext').inputValue(), '',
+      'No se debe trasladar un checklist interno al contacto');
+    assert.equal(await qaCard.page.locator('#quoteDetails').inputValue(), '',
+      'No atribuir al comprador notas automáticas');
+    assert.equal(new URL(qaCard.page.url()).pathname, route,
+      'Con JavaScript el comprador debe permanecer en la página de catálogo');
+    await qaCard.page.keyboard.press('Escape');
+    assert.equal(await qaCard.page.locator('#quoteModal').getAttribute('aria-hidden'), 'true');
+    assert.equal(qaCard.submitted.length, 0, 'No se realizan envíos comerciales en QA');
+    await qaCard.context.close();
+    console.log('PASS: CTA con JS abre modal y mantiene contexto comercial limpio en ' + route);
+  }
+
+  // Evidencia visual privada de la versión integrada: capturas de navegador
+  // sin datos reales y con todas las peticiones a terceros bloqueadas.
+  await mkdir('qa-artifacts', { recursive: true });
+  for (const width of [320, 390, 768, 1366]) {
+    const evidence = await newQaPage({ consentChosen: true });
+    await evidence.page.setViewportSize({ width, height: width < 769 ? 844 : 900 });
+    for (const route of ['/depositos/para-invernaderos/', '/fosas-septicas/para-casas-de-campo/']) {
+      await evidence.page.goto(base + route, { waitUntil: 'load' });
+      const overflow = await evidence.page.evaluate(() => ({
+        viewport: window.innerWidth,
+        total: document.documentElement.scrollWidth,
+        heading: document.querySelectorAll('h1').length,
+        missingCards: document.querySelectorAll('article.pc-product').length !== 3,
+      }));
+      assert.equal(overflow.heading, 1, width + ' px: H1 único ' + route);
+      assert.equal(overflow.missingCards, false, width + ' px: tres familias de catálogo ' + route);
+      assert.ok(overflow.total <= overflow.viewport + 2,
+        width + ' px: sin desplazamiento horizontal ' + route + ' ' + JSON.stringify(overflow));
+      if (width === 390 || width === 1366) {
+        const name = route.includes('invernaderos') ? 'invernaderos' : 'fosas-rurales';
+        await evidence.page.screenshot({ path: `qa-artifacts/${name}-${width}.png`, fullPage: false, animations: 'disabled' });
+      }
+    }
+    await evidence.context.close();
+    console.log('PASS: fichas SEO / invernaderos y fosas, responsive ' + width + ' px.');
+  }
+  const rainEvidence = await newQaPage({ consentChosen: true, mobile: true });
+  await rainEvidence.page.goto(base + '/depositos/agua-de-lluvia/', { waitUntil: 'load' });
+  await rainEvidence.page.locator('[data-rain-estimator]').scrollIntoViewIfNeeded();
+  await rainEvidence.page.screenshot({ path: 'qa-artifacts/calculadora-lluvia-390.png', fullPage: false, animations: 'disabled' });
+  await rainEvidence.context.close();
+  console.log('PASS: captura de calculadora de lluvia sin datos de clientes ni llamadas externas.');
+
 } finally {
   await browser.close();
 }
