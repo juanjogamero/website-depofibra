@@ -135,6 +135,11 @@ test('La página de gracias no contabiliza visitas directas como consultas acept
   assert.ok(used >= 0 && consumed > used && success > consumed && event > success);
   assert.match(thanksSource, /pref\.analytics !== true\) return/);
   assert.match(thanksSource, /pref\?\.version !== 'depofibra-cookies-v2-ga4-consent'/);
+  assert.match(modalSource, /sessionStorage\.setItem\('depofibra-form-origin-path-v1', window\.location\.pathname\)/);
+  assert.match(thanksSource, /if \(accepted\) submittedFrom = sessionStorage\.getItem\('depofibra-form-origin-path-v1'\)/);
+  assert.match(thanksSource, /sessionStorage\.removeItem\('depofibra-form-origin-path-v1'\)/);
+  assert.ok(modalSource.indexOf('if (!accepted) throw') < modalSource.indexOf("sessionStorage.setItem('depofibra-form-origin-path-v1'"),
+    'La ruta sólo se guarda tras la aceptación del proveedor');
 });
 
 test('Eventos de intención separados de aceptación y respetando la elección analítica', () => {
@@ -153,7 +158,12 @@ test('Eventos de intención separados de aceptación y respetando la elección a
 test('No hay nombres, teléfono, correos ni contenido del formulario en payload de medición', () => {
   const allowed = [...consentSource.matchAll(/dataLayer\?\.push\(([^)]*)\)/g)].map(m => m[1]);
   assert.deepEqual(allowed, ['{event:name}']);
-  assert.match(thanksSource, /layer\.push\(\{event: 'quote_form_provider_accepted'\}\)/);
+  assert.match(thanksSource, /source_page_path: safeSource/);
+  assert.ok(thanksSource.includes('submittedFrom.length <= 140'), 'Límite al parámetro de ruta');
+  assert.ok(thanksSource.includes('[a-z0-9-]'), 'Solo segmentos de ruta estáticos');
+  assert.ok(!thanksSource.includes('source_page_path: quoteDetails'));
+  assert.ok(!thanksSource.includes('source_page_path: quotePhone'));
+  assert.ok(!thanksSource.includes('source_page_path: quoteEmail'));
   assert.ok(!consentSource.includes('formData.forEach('));
 });
 
@@ -216,4 +226,90 @@ test('Las seis fichas de depósitos abren presupuesto in situ y conservan enlace
   assert.match(source, /dimensionsContact\.dataset\.product = productText/);
   assert.match(source, /contact\.href = contactUrl\.pathname \+ contactUrl\.search/);
   assert.match(source, /dimensionsContact\.href = contactUrl\.pathname \+ contactUrl\.search/);
+});
+
+
+test('El modal confirma las cotas sin mezclarlas con las observaciones del visitante', () => {
+  const capacity = read('src/components/CapacityLanding.astro');
+  assert.match(modalSource, /id="quoteSelection" class="quote-selection" hidden/);
+  assert.match(modalSource, /id="quoteSelectionText"/);
+  assert.match(modalSource, /id="quoteContext"/);
+  assert.match(modalSource, /name="Contexto automático del producto"/);
+  assert.match(modalSource, /quoteContext\.value = selectedNote/);
+  assert.match(modalSource, /quoteSelectionText\.textContent = selectedSummary/);
+  assert.match(modalSource, /quoteSelection\.hidden = !selectedSummary/);
+  assert.match(modalSource, /openQuoteModal\(trigger\.dataset\.product, trigger\.dataset\.note, trigger\.dataset\.summary\)/);
+  assert.ok(!modalSource.includes('details.value = [details.value.trim(), selectedNote]'),
+    'La anotación de la ficha no debe figurar como observación del comprador');
+  assert.match(capacity, /data-summary=/);
+  for (const route of [
+    '/depositos/vertical-base-plana/5000-litros/',
+    '/depositos/vertical-base-plana/10000-litros/',
+    '/depositos/vertical-base-plana/15000-litros/'
+  ]) {
+    const html = compiledHtml(route);
+    const buttons = [...html.matchAll(/<button\b[^>]*class=["'][^"']*cap-measure-cta[^"']*["'][^>]*>/g)].map(m => m[0]);
+    assert.ok(buttons.length >= 1, route);
+    for (const button of buttons) {
+      assert.match(button, /data-summary=["'][^"']+["']/, route);
+      assert.match(button, /data-note=["'][^"']+["']/, route);
+      assert.match(button, /no es altura total verificada/);
+    }
+  }
+});
+
+test('El separador de hidrocarburos no se clasifica como fosa séptica', () => {
+  const fosa = read('src/pages/fosas-septicas/index.astro');
+  assert.match(fosa, /"title": "Separadores de hidrocarburos"[\s\S]*?"quoteProduct": "Otra consulta"/);
+  assert.match(modalSource, /if \(text\.includes\('hidrocarbur'\)\) return 'Otra consulta'/);
+});
+
+test('CTA SEO de depósitos tienen enlace real a Contacto, producto y modal progresivo', () => {
+  const cases = [
+    ['/depositos/', 1],
+    ['/depositos/precios/', 7],
+    ['/depositos/gran-capacidad/', 7],
+    ['/depositos/a-medida/', 2],
+    ['/depositos/vertical-base-plana/5000-litros/', 1],
+    ['/depositos/vertical-base-plana/10000-litros/', 1],
+    ['/depositos/vertical-base-plana/15000-litros/', 1],
+  ];
+  for (const [route, minimum] of cases) {
+    const html = compiledHtml(route);
+    const anchors = [...html.matchAll(/<a\b[^>]*>/gi)].map(match => match[0])
+      .filter(tag => /\bopen-quote-trigger\b/.test(tag) && /\bdata-contact-cta\b/.test(tag));
+    assert.ok(anchors.length >= minimum, route + ': enlaces CTA con fallback insuficientes');
+    for (const anchor of anchors) {
+      assert.match(anchor, /href=["']\/contacto\/\?producto=/, route + ': href sin producto');
+      assert.match(anchor, /\bdata-product=["'][^"']+["']/, route + ': falta contexto comercial');
+    }
+    if (route.includes('/precios/') || route.includes('/gran-capacidad/') || route.includes('/a-medida/')) {
+      for (const anchor of anchors) {
+        assert.doesNotMatch(anchor, /\bdata-note=/, route + ': no incluir instrucciones operativas en observaciones del cliente');
+      }
+    }
+  }
+  assert.match(modalSource, /trigger instanceof HTMLAnchorElement && trigger\.matches\('\[data-contact-cta\], \[data-contact-measures\]'\)/);
+  assert.match(modalSource, /event\.preventDefault\(\)/);
+});
+
+test('El layout conserva un solo main por ficha y landing comercial', () => {
+  const routes = [
+    '/depositos/vertical-base-plana/',
+    '/depositos/horizontal-con-cunas/',
+    '/depositos/horizontal-enterrable/',
+    '/depositos/vertical-con-patas/',
+    '/depositos/tipo-vaso/',
+    '/depositos/cuadrados-rectangulares/',
+    '/depositos/precios/',
+    '/depositos/gran-capacidad/',
+    '/depositos/a-medida/',
+  ];
+  for (const route of routes) {
+    const html = compiledHtml(route);
+    const mains = [...html.matchAll(/<main(?:\s|>)/gi)];
+    assert.equal(mains.length, 1, route + ': exactamente un landmark main');
+    assert.match(html, /<main\b[^>]*id=["']main-content["']/, route + ': enlace Saltar al contenido');
+    assert.match(html, /href=["']#main-content["']/, route + ': enlace accesible a contenido');
+  }
 });
