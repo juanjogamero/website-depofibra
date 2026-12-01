@@ -53,7 +53,7 @@ const contactHref = `/contacto/?producto=${encodeURIComponent(product.quoteProdu
     })} />
   </Fragment>
 
-  <main class="product-page" data-product-name={product.quoteProduct} data-whatsapp-number={whatsappNumber}>
+  <div class="product-page" data-product-name={product.quoteProduct} data-whatsapp-number={whatsappNumber}>
     <div class="container">
       <nav class="product-breadcrumb" aria-label="Migas de pan">
         <a href="/depositos/">← Volver a depósitos</a>
@@ -306,7 +306,7 @@ const contactHref = `/contacto/?producto=${encodeURIComponent(product.quoteProdu
         <div class="product-related__grid">{related.map(item => <a href={`/depositos/${item.slug}/`} class="product-related__item"><span class="product-related__image" style={`--related-photo:url("${item.gallery[0].src}")`}><img src={item.gallery[0].src} alt={item.gallery[0].alt} width="420" height="320" loading="lazy" /></span><span class="product-related__name">{item.shortName}<span aria-hidden="true">↗</span></span><small>{item.installation}</small></a>)}</div>
       </section>
     </div>
-  </main>
+  </div>
 </Layout>
 
 <script>
