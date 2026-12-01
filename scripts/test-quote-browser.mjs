@@ -550,6 +550,7 @@ try {
   }
 
   // Puerta comercial superior: presupuesto directo en landings y acceso real a calculadora.
+  await mkdir('qa-artifacts', { recursive: true });
   const heroCases = [
     { route: '/depositos/para-invernaderos/', parent: '/depositos/', product: 'Depósito de agua para invernadero', category: 'Depósito' },
     { route: '/fosas-septicas/para-casas-de-campo/', parent: '/fosas-septicas/', product: 'Fosa para vivienda rural', category: 'Fosa séptica' },
@@ -589,6 +590,20 @@ try {
       'No elevar barreras añadiendo obligaciones de CP');
     // La orientación aparece como placeholder, nunca como declaración escrita por el cliente.
     assert.equal(await quoteInput.inputValue(), '');
+    const modalGeometry = await qaHero.page.locator('.quote-card').evaluate(el => ({
+      scrollHeight: el.scrollHeight,
+      clientHeight: el.clientHeight,
+      overflowY: getComputedStyle(el).overflowY,
+      width: el.getBoundingClientRect().width
+    }));
+    assert.ok(modalGeometry.width <= 390 && modalGeometry.overflowY === 'auto',
+      'El modal guiado debe poder desplazarse dentro de la pantalla móvil ' + JSON.stringify(modalGeometry));
+    const safeSlug = testCase.category === 'Depósito' ? 'invernadero' : 'fosa-rural';
+    await qaHero.page.locator('label[for="quoteDetails"]').scrollIntoViewIfNeeded();
+    await qaHero.page.screenshot({
+      path: 'qa-artifacts/form-' + safeSlug + '-detalle-390.png',
+      animations: 'disabled'
+    });
     await quoteInput.fill('QA ficticia: detalle escrito voluntariamente por cliente de prueba');
     await qaHero.page.keyboard.press('Escape');
     await qaHero.page.locator('.pc-intro__actions .pc-intro__action').click();
