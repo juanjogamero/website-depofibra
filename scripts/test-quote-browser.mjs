@@ -559,6 +559,14 @@ try {
     await qaHero.page.goto(base + testCase.route, { waitUntil: 'load' });
     assert.equal(await qaHero.page.locator('.pc-breadcrumb a[href="' + testCase.parent + '"]').count(), 1,
       'Debe poder volver a la categoría principal');
+    const trail = await qaHero.page.locator('script[type="application/ld+json"]').evaluateAll(scripts =>
+      scripts.map(el => { try { return JSON.parse(el.textContent || '{}'); } catch { return null; } })
+        .find(data => data?.['@type'] === 'BreadcrumbList'));
+    assert.equal(trail?.itemListElement?.length, 3, 'BreadcrumbList de tres niveles');
+    assert.equal(trail.itemListElement[0].item, 'https://depofibra.com/');
+    assert.equal(trail.itemListElement[1].item, 'https://depofibra.com' + testCase.parent);
+    assert.equal(trail.itemListElement[2].item, 'https://depofibra.com' + testCase.route);
+    assert.equal(trail.itemListElement[2].position, 3);
     const hero = qaHero.page.locator('.pc-intro__actions .pc-intro__action');
     assert.equal(await hero.count(), 1, 'CTA comercial visible en cabecera de ' + testCase.route);
     assert.equal(await hero.getAttribute('data-product'), testCase.product);
@@ -591,6 +599,12 @@ try {
   const jump = await newQaPage({ mobile: true, consentChosen: true });
   await jump.page.goto(base + '/depositos/agua-de-lluvia/', { waitUntil: 'load' });
   assert.equal(await jump.page.locator('.pc-breadcrumb a[href="/depositos/"]').count(), 1);
+  const rainTrail = await jump.page.locator('script[type="application/ld+json"]').evaluateAll(scripts =>
+    scripts.map(el => { try { return JSON.parse(el.textContent || '{}'); } catch { return null; } })
+      .find(data => data?.['@type'] === 'BreadcrumbList'));
+  assert.equal(rainTrail?.itemListElement?.length, 3);
+  assert.equal(rainTrail.itemListElement[1].item, 'https://depofibra.com/depositos/');
+  assert.equal(rainTrail.itemListElement[2].item, 'https://depofibra.com/depositos/agua-de-lluvia/');
   const jumpLink = jump.page.locator('.pc-intro__actions .pc-intro__action');
   assert.equal(await jumpLink.getAttribute('href'), '#calculadora-lluvia');
   await jumpLink.click();
