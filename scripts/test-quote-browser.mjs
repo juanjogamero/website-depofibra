@@ -385,6 +385,62 @@ try {
       console.log('PASS: cinco rutas, toque real emulado ' + width + 'px, JavaScript ' + (jsEnabled ? 'ON' : 'OFF') + ', cero envíos.');
     }
   }
+
+  // QA VISUAL-GEOMETRICA T112 de la categoría, sin enviar peticiones externas.
+  // El orden se verifica en DOM y por coordenadas de layout, no por CSS order.
+  for (const width of [320, 360, 390, 768, 1366]) {
+    const categoryQa = await newQaPage({ mobile: width < 769, consentChosen: true });
+    await categoryQa.page.setViewportSize({ width, height: width <= 390 ? 800 : 900 });
+    await categoryQa.page.goto(base + '/depositos/', { waitUntil: 'load' });
+    const check = await categoryQa.page.evaluate(() => {
+      const intro = document.querySelector('.pc-intro');
+      const capacities = document.getElementById('por-capacidad');
+      const families = document.getElementById('catalogo');
+      const links = Array.from(capacities?.querySelectorAll('nav a') || []);
+      return {
+        allPresent: !!intro && !!capacities && !!families,
+        domOrder: !!intro && !!capacities && !!families
+          && !!(intro.compareDocumentPosition(capacities) & Node.DOCUMENT_POSITION_FOLLOWING)
+          && !!(capacities.compareDocumentPosition(families) & Node.DOCUMENT_POSITION_FOLLOWING),
+        layoutOrder: !!intro && !!capacities && !!families
+          && intro.getBoundingClientRect().bottom <= capacities.getBoundingClientRect().top + 2
+          && capacities.getBoundingClientRect().bottom <= families.getBoundingClientRect().top + 2,
+        h1Count: document.querySelectorAll('h1').length,
+        sectionCount: document.querySelectorAll('#por-capacidad').length,
+        familyCards: families?.querySelectorAll('article.pc-product').length || 0,
+        featuredBadges: families?.querySelectorAll('.pc-product__featured').length || 0,
+        structuredFamilyCount: Array.from(document.querySelectorAll('script[type="application/ld+json"]'))
+          .map(script => {
+            try { return JSON.parse(script.textContent || '{}'); } catch { return null; }
+          })
+          .find(item => item?.['@type'] === 'CollectionPage'
+            && item?.mainEntity?.['@type'] === 'ItemList')
+          ?.mainEntity?.itemListElement?.length || 0,
+        linkCount: links.length,
+        firstHref: links[0]?.getAttribute('href'),
+        firstMinHeight: links[0] ? getComputedStyle(links[0]).minHeight : null,
+        viewport: innerWidth,
+        scrollWidth: document.documentElement.scrollWidth
+      };
+    });
+    assert.ok(check.allPresent && check.domOrder && check.layoutOrder,
+      width + ' px: capacidades deben seguir a intro y preceder visualmente al catálogo: ' + JSON.stringify(check));
+    assert.equal(check.h1Count, 1, width + ' px: H1 único');
+    assert.equal(check.sectionCount, 1, width + ' px: selector único');
+    assert.equal(check.familyCards, 6, width + ' px: seis familias intactas');
+    assert.equal(check.structuredFamilyCount, 6, width + ' px: ItemList conserva seis familias');
+    assert.equal(check.featuredBadges, 0, width + ' px: no mostrar Más consultado sin evidencia');
+    assert.equal(check.linkCount, 6, width + ' px: cinco fichas + familia completa');
+    assert.equal(check.firstHref, '/depositos/vertical-base-plana/5000-litros/');
+    assert.equal(check.firstMinHeight, '44px', width + ' px: superficie táctil de 44px');
+    assert.ok(check.scrollWidth <= check.viewport + 2,
+      width + ' px: no debe aparecer desbordamiento horizontal ' + JSON.stringify(check));
+    await categoryQa.page.locator('#por-capacidad nav a').first().click();
+    await categoryQa.page.waitForURL('**/depositos/vertical-base-plana/5000-litros/', { timeout: 8000 });
+    assert.equal(categoryQa.submitted.length, 0, 'Un enlace a capacidad nunca envía presupuesto');
+    await categoryQa.context.close();
+    console.log('PASS: /depositos/ capacidades antes de catálogo y link real 5.000 L a ' + width + ' px.');
+  }
 } finally {
   await browser.close();
 }
