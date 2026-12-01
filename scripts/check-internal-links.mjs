@@ -1090,6 +1090,50 @@ for (const [route, commercialText] of commercialGuideBridges) {
     errors.push('SEO guías comerciales: conservar contacto y CTA en ' + route);
   }
 }
+// Control editorial de pilotos SEO: páginas distintas de las categorías y sin esquemas de precio ficticios.
+const nicheLandings = [
+  ['/depositos/para-invernaderos/', 'Depósitos de agua para invernaderos', '/depositos/vertical-base-plana/'],
+  ['/fosas-septicas/para-casas-de-campo/', 'Fosas sépticas para casas de campo', '/fosas-septicas/fosa-estanca/'],
+];
+for (const [route, heading, productHref] of nicheLandings) {
+  const file = targetFile(route);
+  if (!file) { errors.push('Piloto SEO: no se genera ' + route); continue; }
+  const html = content(file);
+  if (!html.includes(heading) || !/<h1\b/i.test(html)) errors.push('Piloto SEO: falta H1 propio en ' + route);
+  if (!html.includes('https://depofibra.com' + route)) errors.push('Piloto SEO: falta URL canónica en ' + route);
+  if (!html.includes('href="' + productHref + '"')) errors.push('Piloto SEO: falta enlace a familia en ' + route);
+  if (!html.includes('fabricantes externos') || !/no incluye descarg/i.test(html)) {
+    errors.push('Piloto SEO: faltan límites comerciales/descarga en ' + route);
+  }
+  if (!html.includes('open-quote-trigger') || !html.includes('data-product=')) {
+    errors.push('Piloto SEO: falta vía de presupuesto contextual en ' + route);
+  }
+  if (/<meta[^>]+(?:name|property)=["'](?:keywords|product:price:amount)["']/i.test(html)) {
+    errors.push('Piloto SEO: metadatos de precio/keyword no autorizados en ' + route);
+  }
+}
+for (const [origin, dest] of [
+  ['/depositos/para-riego/', '/depositos/para-invernaderos/'],
+  ['/fosas-septicas/', '/fosas-septicas/para-casas-de-campo/'],
+]) {
+  const file = targetFile(origin);
+  if (!file || !content(file).includes('href="' + dest + '"')) {
+    errors.push('Piloto SEO: enlace desde página pilar ausente ' + origin + ' -> ' + dest);
+  }
+}
+const rainCalculatorFile = targetFile('/depositos/agua-de-lluvia/');
+if (!rainCalculatorFile) errors.push('Pluviales: página comercial ausente');
+else {
+  const html = content(rainCalculatorFile);
+  if (!html.includes('data-rain-estimator') || !html.includes('data-rain-output') ||
+      !html.includes('8.000 litros') || !html.includes('500 m²') ||
+      !html.includes('data-rain-area') || !html.includes('data-rain-factor')) {
+    errors.push('Pluviales: falta estimador accesible con fórmula de ejemplo');
+  }
+  if (!html.includes('href="/depositos/vertical-base-plana/"') ||
+      !html.includes('data-contact-cta')) errors.push('Pluviales: falta enlace a compra o contacto');
+}
+
 const counts = `${htmlFiles.length} HTML, ${checkedLinks} enlaces internos, ${checkedFragments} anclas, ${checkedMediaAssets} referencias de imágenes locales, ${checkedSitemapUrls} URLs del sitemap`;
 if (errors.length) {
   console.error(`ERROR en la auditoría de enlaces (${counts}):\n` + errors.map(e => ' - ' + e).join('\n'));

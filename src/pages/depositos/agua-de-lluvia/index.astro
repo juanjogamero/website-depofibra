@@ -4,6 +4,7 @@
  * Sin confundir recuperación pluvial con uso potable, kit completo o montaje propio.
  */
 import CategoryInterior from '../../../components/CategoryInterior.astro';
+import RainHarvestEstimator from '../../../components/RainHarvestEstimator.astro';
 const page = {
   "nav": "depositos",
   "title": "Depósitos para recoger agua de lluvia en naves y fincas",
@@ -126,7 +127,10 @@ const page = {
 };
 ---
 <CategoryInterior {...page}>
-  <p slot="related-destinations" class="body-lg">
+  <Fragment slot="related-destinations">
+    <RainHarvestEstimator />
+    <p class="body-lg">
     Una lluvia de 1 mm representa 1 litro de agua por metro cuadrado antes de pérdidas, como explica la <a href="https://www.aemet.es/documentos/es/conocermas/recursos_en_linea/publicaciones_y_estudios/publicaciones/GuiaObsNivoMet/GuiaObsNivoMet_ed2013.pdf" target="_blank" rel="noopener noreferrer">guía de observación de AEMET</a>. Para un aprovechamiento real hay que estudiar también canalones, filtrado, consumo y normativa aplicable. Si ya tienes agua almacenada y necesitas elegir autonomía para regar, compara nuestros <a href="/depositos/para-riego/">depósitos para riego</a>. Si tu objetivo es un uso industrial o de consumo, la referencia y su documentación deben revisarse expresamente con el fabricante.
-  </p>
+    </p>
+  </Fragment>
 </CategoryInterior>
