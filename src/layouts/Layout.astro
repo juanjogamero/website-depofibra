@@ -89,6 +89,12 @@ const robotsContent = isPreview ? 'noindex, nofollow, noarchive' : indexable ? '
     @import '../styles/global.css';
   </style>
 
+  <!-- Sin JavaScript la barra móvil usa botones desplegables inertes;
+       ocultarla evita que tape enlaces de contacto y compras. -->
+  <noscript><style is:inline>
+    #mobileNav, #mobileProductsPanel, #mobileContactPanel { display: none !important; }
+  </style></noscript>
+
   <slot name="head" />
 </head>
 <body>

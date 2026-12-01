@@ -327,7 +327,7 @@ if (depositCatalogFile && verticalFamilyFile) {
     if (!targetFile(route)) errors.push('SEO capacidades: la ficha de ' + liters + ' litros no existe');
   }
   if (!catalogHtml.includes('id="por-capacidad"') ||
-      !catalogHtml.includes('Depósitos de agua por capacidad') ||
+      !catalogHtml.includes('Depósitos verticales por capacidad') ||
       !catalogHtml.includes('fondo plano')) {
     errors.push('SEO catálogo: falta acceso compacto y contextual a capacidades');
   }
@@ -1090,6 +1090,27 @@ for (const [route, commercialText] of commercialGuideBridges) {
     errors.push('SEO guías comerciales: conservar contacto y CTA en ' + route);
   }
 }
+
+/* Lanzamiento parcial: la calculadora se incorpora en URL vigente, NO se crean
+ * landings de fosas rurales o invernaderos aún sin gate comercial. */
+const rainQaFile = targetFile('/depositos/agua-de-lluvia/');
+if (!rainQaFile) errors.push('Piloto CRO+lluvia: falta página vigente');
+else {
+  const html = content(rainQaFile);
+  for (const token of ['data-rain-estimator', 'data-rain-output', '500 m²',
+    '8.000 litros', 'href="#calculadora-lluvia"', 'href="/depositos/vertical-base-plana/"',
+    'data-contact-cta', 'https://depofibra.com/depositos/agua-de-lluvia/']) {
+    if (!html.includes(token)) errors.push('Piloto CRO+lluvia: falta ' + token);
+  }
+}
+for (const newRoute of ['/depositos/para-invernaderos/', '/fosas-septicas/para-casas-de-campo/']) {
+  if (targetFile(newRoute)) errors.push('Piloto de lanzamiento parcial: NO debe generar ' + newRoute);
+}
+const pilar = targetFile('/depositos/');
+if (!pilar || !content(pilar).includes('href="/depositos/agua-de-lluvia/"')) {
+  errors.push('Piloto CRO+lluvia: conservar enlace a lluvia desde página pilar');
+}
+
 const counts = `${htmlFiles.length} HTML, ${checkedLinks} enlaces internos, ${checkedFragments} anclas, ${checkedMediaAssets} referencias de imágenes locales, ${checkedSitemapUrls} URLs del sitemap`;
 if (errors.length) {
   console.error(`ERROR en la auditoría de enlaces (${counts}):\n` + errors.map(e => ' - ' + e).join('\n'));
