@@ -147,15 +147,17 @@ try {
     await noJsPage.goto(base + route, { waitUntil: 'domcontentloaded' });
     const first = noJsPage.locator('a.open-quote-trigger[data-contact-cta]').first();
     assert.ok(await first.count(), 'El CTA no es enlace HTML con JavaScript apagado: ' + route);
-    // La navegación móvil fija ocupa la parte inferior: centrar sin forzar clic.
-    await first.evaluate(element => element.scrollIntoView({ block: 'center', inline: 'nearest' }));
-    await first.click();
+    // Comprobar navegación HTML mediante teclado con JavaScript desactivado.
+    // La interacción táctil con la barra fija se verifica aparte, sin forzar clics.
+    await first.focus();
+    await first.press('Enter');
+    await noJsPage.waitForURL('**/contacto/?producto=*', { timeout: 8000 });
     const destination = new URL(noJsPage.url());
     assert.equal(destination.pathname, '/contacto/', 'Destino de contacto sin JS: ' + route);
     assert.ok(destination.searchParams.get('producto'), 'Se conserva el producto sin JS: ' + route);
   }
   await noJsContext.close();
-  console.log('PASS: cinco CTA SEO enlazan a Contacto sin JavaScript y con producto.');
+  console.log('PASS: cinco CTA SEO se activan con teclado sin JavaScript y conservan producto.');
 } finally {
   await browser.close();
 }
