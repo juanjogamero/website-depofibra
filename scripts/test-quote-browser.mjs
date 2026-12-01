@@ -435,6 +435,30 @@ try {
     assert.equal(check.firstMinHeight, '44px', width + ' px: superficie táctil de 44px');
     assert.ok(check.scrollWidth <= check.viewport + 2,
       width + ' px: no debe aparecer desbordamiento horizontal ' + JSON.stringify(check));
+    // QA COPY CATEGORÍA T112-P1: conservar destinos comerciales y cautelas,
+    // sin duplicación del texto ni cambios de H1/metadatos.
+    const copy = await categoryQa.page.evaluate(() => {
+      const first = document.querySelector('#por-capacidad .dep-volumes__copy p');
+      const help = document.querySelector('.dep-help__content p');
+      return {
+        capacityText: first?.textContent || '',
+        helpText: help?.textContent || '',
+        capacityDestinations: [...(first?.querySelectorAll('a') || [])].map(a => a.getAttribute('href')),
+        helpDestinations: [...(help?.querySelectorAll('a') || [])].map(a => a.getAttribute('href')),
+        pageTitle: document.title,
+      };
+    });
+    assert.deepEqual(copy.capacityDestinations, ['/depositos/precios/', '/depositos/gran-capacidad/', '/depositos/a-medida/'],
+      width + ' px: conservar los tres destinos de la introducción de capacidades');
+    assert.deepEqual(copy.helpDestinations, ['#por-capacidad', '/depositos/vertical-base-plana/', '/depositos/para-riego/'],
+      width + ' px: conservar tres enlaces de decisión de la ayuda');
+    assert.equal(copy.helpText.split('no todas las capacidades existen en todos los formatos').length - 1, 1,
+      width + ' px: no repetir la misma advertencia');
+    assert.match(copy.helpText, /no son enterrables por defecto/);
+    assert.match(copy.helpText, /aptitud para agua potable requiere documentación específica/);
+    assert.match(copy.helpText, /de 100 a 60\.000 litros, según familia y referencia/);
+    assert.match(copy.capacityText, /se confirman por modelo/);
+    assert.match(copy.pageTitle, /Depósitos de poliéster de 100 a 60\.000 L/);
     await categoryQa.page.locator('#por-capacidad nav a').first().click();
     await categoryQa.page.waitForURL('**/depositos/vertical-base-plana/5000-litros/', { timeout: 8000 });
     assert.equal(categoryQa.submitted.length, 0, 'Un enlace a capacidad nunca envía presupuesto');
