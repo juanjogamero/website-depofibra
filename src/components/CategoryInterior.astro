@@ -33,6 +33,8 @@ interface Props {
   seoTitle?: string;
   canonicalPath?: string;
   breadcrumb?: string;
+  breadcrumbParent?: { href: string; label: string };
+  introAction?: { label: string; href: string; quoteProduct?: string };
   localLink?: { href: string; label: string };
   intro: string;
   items: Item[];
@@ -43,7 +45,7 @@ interface Props {
   faqs: FAQ[];
   feature?: Feature;
 }
-const {nav,title,eyebrow,description,seoTitle,canonicalPath,breadcrumb,localLink,intro,items,note,guideTitle,guideDescription,guideRows,faqs,feature}=Astro.props;
+const {nav,title,eyebrow,description,seoTitle,canonicalPath,breadcrumb,breadcrumbParent,introAction,localLink,intro,items,note,guideTitle,guideDescription,guideRows,faqs,feature}=Astro.props;
 const path = canonicalPath ?? (nav === 'depositos' ? '/depositos/' : nav === 'piscinas' ? '/piscinas/' : nav === 'fosas' ? '/fosas-septicas/' : '/cubas-cisternas/');
 const crumbs = breadcrumb ?? (nav === 'depositos' ? 'Depósitos' : nav === 'piscinas' ? 'Piscinas' : nav === 'fosas' ? 'Fosas sépticas' : 'Cubas y cisternas');
 const categoryShort = nav === 'depositos' ? 'tipos de depósito' : nav === 'piscinas' ? 'modelos de referencia' : nav === 'fosas' ? 'sistemas' : 'configuraciones';
@@ -97,6 +99,15 @@ const catalogItems = items.map(item => ({
         url:`https://depofibra.com${item.href ?? `${path}#detalle-${item.id}`}`,
       }))},
     })} />
+    {breadcrumbParent && <script type="application/ld+json" set:html={JSON.stringify({
+      '@context': 'https://schema.org',
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Inicio', item: 'https://depofibra.com/' },
+        { '@type': 'ListItem', position: 2, name: breadcrumbParent.label, item: `https://depofibra.com${breadcrumbParent.href}` },
+        { '@type': 'ListItem', position: 3, name: crumbs, item: `https://depofibra.com${path}` },
+      ],
+    })} />}
   </Fragment>
 
   <div class:list={['df-catalog', `df-catalog--${nav}`]}>
@@ -105,6 +116,8 @@ const catalogItems = items.map(item => ({
       eyebrow={eyebrow}
       description={intro}
       breadcrumb={crumbs}
+      breadcrumbParent={breadcrumbParent}
+      introAction={introAction}
       items={catalogItems}
       note={note}
       countLabel={categoryShort}

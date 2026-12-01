@@ -1,0 +1,85 @@
+---
+/**
+ * Nueva intención comercial: fosa para vivienda rural sin conexión a alcantarillado.
+ * No promete autorización, marcado CE universal, instalaciones ni legalización.
+ */
+import CategoryInterior from '../../../components/CategoryInterior.astro';
+
+const page = {
+  nav: 'fosas',
+  title: 'Fosas sépticas para casas de campo y viviendas aisladas',
+  seoTitle: 'Fosa séptica para casa de campo | Tipos y presupuesto | Depofibra',
+  canonicalPath: '/fosas-septicas/para-casas-de-campo/',
+  breadcrumb: 'Fosa séptica para casa de campo',
+  breadcrumbParent: { href: '/fosas-septicas/', label: 'Fosas sépticas' },
+  introAction: { label: 'Consultar opciones para mi vivienda', href: '/contacto/?producto=Fosa%20para%20vivienda%20rural', quoteProduct: 'Fosa para vivienda rural' },
+  eyebrow: 'VIVIENDA RURAL · SIN ALCANTARILLADO · SANEAMIENTO',
+  description: 'Compara fosa estanca, filtro biológico y oxidación total para casa de campo o finca sin alcantarillado. Consulta documentación, condiciones y presupuesto.',
+  intro: '¿Tu casa de campo o vivienda aislada no tiene conexión a la red de alcantarillado? Antes de comprar una fosa séptica hay que distinguir entre almacenar aguas residuales para su retirada y tratarlas con una solución autorizada para el lugar. Depofibra comercializa equipos de poliéster de fabricantes externos y puede estudiar referencias según ocupación, uso de la vivienda, terreno y código postal. El equipo no sustituye un proyecto ni garantiza por sí solo permisos de instalación o vertido.',
+  items: [
+    {
+      id: 'rural-estanca',
+      href: '/fosas-septicas/fosa-estanca/',
+      name: 'Fosa séptica estanca',
+      subtitle: 'Acumulación sin salida de vertido',
+      image: '/images/fosas-septicas/estanca.svg',
+      visualType: 'illustration',
+      mediaCaption: 'Esquema orientativo, no ficha de fabricante ni sistema autorizado',
+      tags: ['estanca', 'almacenamiento'],
+      specification: 'SIN VERTIDO · VACIADO',
+      quoteProduct: 'Fosa estanca para vivienda rural',
+      detail: 'Retiene las aguas residuales para su retirada por gestor autorizado según proceda. La frecuencia y viabilidad del vaciado dependen de la ocupación, el volumen y el acceso del vehículo de mantenimiento.'
+    },
+    {
+      id: 'rural-biologica',
+      href: '/fosas-septicas/fosa-biologica/',
+      name: 'Fosa con filtro biológico',
+      subtitle: 'Tratamiento biológico según proyecto',
+      image: '/images/fosas-septicas/filtro-biologico.svg',
+      visualType: 'illustration',
+      mediaCaption: 'Esquema orientativo; rendimiento y documentación a verificar',
+      tags: ['biologico', 'tratamiento'],
+      specification: 'TRATAMIENTO · A COMPROBAR',
+      quoteProduct: 'Fosa con filtro biológico para vivienda aislada',
+      detail: 'Incorpora tratamiento, pero el sistema y la posible evacuación del efluente requieren estudio técnico y revisión de autorizaciones, terreno, uso y documentación del modelo. No equivale a permiso automático de vertido.'
+    },
+    {
+      id: 'rural-oxidacion',
+      href: '/fosas-septicas/oxidacion-total/',
+      name: 'Depuradora de oxidación total',
+      subtitle: 'Tratamiento con aireación y mantenimiento',
+      image: '/images/fosas-septicas/oxidacion-total.svg',
+      visualType: 'illustration',
+      mediaCaption: 'Esquema ilustrativo; equipo y prestaciones por confirmar',
+      tags: ['oxidacion', 'tratamiento'],
+      specification: 'DEPURACIÓN · AIREACIÓN',
+      quoteProduct: 'Oxidación total para vivienda aislada',
+      detail: 'Puede estudiarse cuando el proyecto exige un tipo concreto de depuración. Suele requerir suministro eléctrico, seguimiento y mantenimiento según fabricante; no es una solución universal para cualquier parcela.'
+    }
+  ],
+  note: 'Las imágenes son esquemas, no certificados. El tamaño, los habitantes equivalentes, las prestaciones, marcado CE o declaración de prestaciones cuando procedan y las autorizaciones se verifican por modelo y administración competente. Excavación, instalación, permisos, mantenimiento y descarga no se incluyen por defecto.',
+  guideTitle: 'Cinco datos para elegir una fosa en una casa de campo',
+  guideDescription: 'Una segunda residencia ocupada algunos fines de semana puede tener condiciones de uso distintas de una vivienda habitual. No compres una fosa solo por el número de personas anunciado.',
+  guideRows: [
+    { title: 'Ocupación habitual u ocasional', detail: 'Indica si la vivienda se utiliza todo el año, fines de semana o temporadas, y cuántas personas la ocupan. El dimensionamiento por habitantes equivalentes y caudales requiere una valoración técnica del caso.' },
+    { title: '¿Se necesita almacenar o tratar?', detail: 'Una estanca requiere vaciado; filtro biológico y oxidación total son soluciones de tratamiento diferentes. La elección depende del proyecto y del destino del agua, y no debe hacerse sin aclarar si existe o no vertido.' },
+    { title: 'Terreno y organismo competente', detail: 'La parcela, el suelo, el nivel freático, la presencia de zonas protegidas y la demarcación hidrográfica pueden cambiar los requisitos. Antes de instalar, el técnico debe contrastar el régimen aplicable con el ayuntamiento y la administración hidráulica o entidad competente.' },
+    { title: 'Documentación y mantenimiento', detail: 'Solicita fabricante y referencia, ficha técnica, instalación y mantenimiento, y documentación reglamentaria aplicable al producto. No presupongas que una declaración comercial genérica de homologación garantiza el cumplimiento en tu caso.' },
+    { title: 'Entrega y medios de descarga', detail: 'Indica el código postal, anchura de acceso, zona de maniobra y disponibilidad de medios de descarga. El transporte es externo y el estándar no incluye descargar el equipo, ni excavación o montaje.' }
+  ],
+  faqs: [
+    { question: '¿Qué fosa séptica necesito para una casa de campo de cuatro personas?', answer: 'Cuatro ocupantes son una referencia inicial, pero también importa si la vivienda se utiliza a diario, qué caudal genera y si el proyecto necesita almacenamiento estanco o tratamiento. La documentación y dimensiones del equipo se verifican antes de recomendar un modelo.' },
+    { question: '¿Puedo instalar una fosa en una finca rústica sin alcantarillado?', answer: 'Depende del proyecto, la normativa territorial e hidráulica y las autorizaciones o declaraciones que procedan. Hay supuestos reglados distintos según demarcación y tipo de vertido; comprar un equipo no legaliza automáticamente la instalación.' },
+    { question: '¿Una fosa estanca necesita vaciados?', answer: 'Sí. Es un equipo de acumulación, no de tratamiento con vertido. Su uso requiere prever un servicio adecuado de retirada y acceso para el mantenimiento.' },
+    { question: '¿Cuál es la diferencia entre filtro biológico y oxidación total?', answer: 'Son soluciones de tratamiento distintas. La oxidación total incorpora aireación con consumos y mantenimiento propios; el filtro biológico tiene otro proceso. El rendimiento y la adecuación se comprueban con la documentación de la referencia y el proyecto.' },
+    { question: '¿Las fosas de Depofibra están homologadas?', answer: 'Depofibra comercializa equipos de fabricantes externos; no declara homologación general de toda la gama. Para cada modelo hay que solicitar la ficha y las declaraciones, marcado CE y demás documentación cuando sean exigibles por la normativa aplicable.' },
+    { question: '¿Cuánto cuesta una fosa séptica para una casa de campo?', answer: 'El presupuesto depende del sistema y la referencia, la ocupación, el destino y el transporte. No publicamos un precio antiguo como si fuera vigente; las obras, la instalación y la descarga se revisan por separado.' },
+    { question: '¿Depofibra realiza la instalación o gestiona el permiso de vertido?', answer: 'No se ofrece ese servicio por defecto. Podemos estudiar el suministro del equipo; el proyecto, los trámites, la excavación y el montaje deben confirmarse con los profesionales y administraciones competentes.' }
+  ]
+};
+---
+<CategoryInterior {...page}>
+  <p slot="related-destinations" class="body-lg">
+    Antes de presupuestar, compara las fichas de <a href="/fosas-septicas/fosa-estanca/">fosa estanca</a>, <a href="/fosas-septicas/fosa-biologica/">filtro biológico</a> y <a href="/fosas-septicas/oxidacion-total/">oxidación total</a>. La <a href="/blog/normativa-fosas-septicas-2026-permisos-documentacion/">guía de documentación y permisos</a> ayuda a preparar preguntas para el técnico; no sustituye la consulta al organismo competente. Si el destino es Sevilla, revisa los <a href="/fosas-septicas/sevilla/">criterios de compra y transporte en Sevilla</a> sin suponer que disponemos de instalaciones allí.
+  </p>
+</CategoryInterior>

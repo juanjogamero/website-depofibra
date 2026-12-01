@@ -46,3 +46,11 @@ jobs:
             sleep 1
           done
           node scripts/test-quote-browser.mjs
+      - name: Conservar capturas QA de páginas candidatas (sin publicar)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: depofibra-qa-nichos-responsive
+          path: qa-artifacts/*.png
+          retention-days: 7
+          if-no-files-found: warn

@@ -18,7 +18,6 @@ const products = [
     href: '/depositos/vertical-base-plana/',
     quoteProduct: 'Depósito vertical de base plana',
     filters: ['todos', 'superficie', 'vertical'],
-    featured: true,
   },
   {
     id: 'horizontal-cunas',
@@ -96,7 +95,7 @@ const formats = [
     id: 'vaso',
     number: '05',
     title: 'Tipo vaso',
-    text: 'Un formato distinto de los depósitos habituales cerrados. Para comprobar su adecuación conviene concretar el uso, el volumen necesario y la configuración requerida.',
+    text: 'Si buscas un recipiente abierto o con acceso superior, esta familia puede ser una opción a revisar. No todos los modelos se entregan sin tapa: confirma uso, volumen y configuración de la referencia.',
   },
   {
     id: 'rectangular',
@@ -122,6 +121,10 @@ const questions = [
   {
     q: '¿Todos los depósitos son aptos para agua potable?',
     a: 'No. Si el destino es agua de consumo humano, hay que verificar expresamente la adecuación y la documentación de la referencia elegida.',
+  },
+  {
+    q: '¿Se puede pedir un depósito de poliéster abierto o sin tapa?',
+    a: 'Si necesitas un depósito abierto o acceso por la parte superior, indícalo expresamente. Podemos revisar las familias tipo vaso y cuadrados o rectangulares, pero no todos los modelos se suministran sin tapa ni comparten las mismas condiciones de uso. La configuración, el líquido compatible, las medidas y la disponibilidad se confirman por referencia.',
   },
   {
     q: '¿Puedo pedir presupuesto con transporte?',
@@ -190,37 +193,39 @@ const categoryFaqs = questions.map(item => ({ question: item.q, answer: item.a }
       note="Fotografías de referencia de distintas unidades y configuraciones. Las medidas, accesorios, documentación y condiciones se confirman para cada modelo."
       countLabel="tipos"
       squarePhotos={true}
-    />
-
-    <!-- Enlaces directos de compra por litros: fichas existentes, sin nuevas tarjetas ni fotografías. -->
-    <section class="dep-volumes" id="por-capacidad" aria-labelledby="dep-volumes-title">
-      <div class="container dep-volumes__layout">
-        <div class="dep-volumes__copy">
-          <span class="eyebrow">Verticales de base plana</span>
-          <h2 id="dep-volumes-title">Depósitos de agua por capacidad</h2>
-          <p>Consulta fichas de depósitos verticales de poliéster (PRFV) de fondo plano para riego y reserva en superficie. Las medidas y el suministro se confirman por referencia. Si quieres comparar importes, <a href="/depositos/precios/">solicita precio según capacidad y destino</a>; para reservas superiores, consulta <a href="/depositos/gran-capacidad/">depósitos de gran capacidad</a>. Si necesitas bocas o dimensiones especiales, revisa <a href="/depositos/a-medida/">qué opciones de depósitos a medida podemos estudiar</a> antes de comprar.</p>
-        </div>
-        <div class="dep-volumes__choice">
-          <nav class="dep-volumes__links" aria-label="Fichas de depósitos verticales de poliéster por capacidad">
-            <a href="/depositos/vertical-base-plana/5000-litros/">Depósito vertical de 5.000 litros</a>
-            <a href="/depositos/vertical-base-plana/10000-litros/">Depósito vertical de 10.000 litros</a>
-            <a href="/depositos/vertical-base-plana/15000-litros/">Depósito vertical de 15.000 litros</a>
-            <a href="/depositos/vertical-base-plana/20000-litros/">20.000 litros</a>
-            <a href="/depositos/vertical-base-plana/30000-litros/">30.000 litros</a>
-            <a class="dep-volumes__more" href="/depositos/vertical-base-plana/">Ver todas las capacidades de fondo plano</a>
-          </nav>
-          <div class="dep-volumes__comparison">
-            <h3>¿Qué diferencia hay entre 5.000, 10.000 y 15.000 litros?</h3>
-            <ul>
-              <li><strong>5.000 L (5 m³):</strong> hay dos geometrías de referencia; comprueba cuál encaja por altura y acceso.</li>
-              <li><strong>10.000 L (10 m³):</strong> compara el consumo entre reposiciones, el espacio y la posición de las tomas.</li>
-              <li><strong>15.000 L (15 m³):</strong> revisa especialmente las dimensiones finales, la base y la maniobra de descarga.</li>
-            </ul>
-            <p>Son criterios de comparación, no recomendaciones universales: el volumen útil, las medidas y la aptitud se verifican por modelo. El transporte estándar no incluye descarga.</p>
+    >
+      <Fragment slot="before-products">
+        <!-- Enlaces directos de compra por litros: fichas existentes, sin nuevas tarjetas ni fotografías. -->
+        <section class="dep-volumes" id="por-capacidad" aria-labelledby="dep-volumes-title">
+          <div class="container dep-volumes__layout">
+            <div class="dep-volumes__copy">
+              <span class="eyebrow">Verticales de base plana</span>
+              <h2 id="dep-volumes-title">Depósitos verticales por capacidad</h2>
+              <p>Compara depósitos verticales de base plana para reserva de agua en superficie. Las medidas, conexiones y condiciones de suministro se confirman por modelo. Si necesitas un importe, <a href="/depositos/precios/">solicita presupuesto según capacidad y destino</a>. También puedes consultar <a href="/depositos/gran-capacidad/">opciones de gran capacidad</a> o <a href="/depositos/a-medida/">configuraciones a medida sujetas a estudio</a>.</p>
+            </div>
+            <div class="dep-volumes__choice">
+              <nav class="dep-volumes__links" aria-label="Fichas de depósitos verticales de poliéster por capacidad">
+                <a href="/depositos/vertical-base-plana/5000-litros/">Depósito vertical de 5.000 litros</a>
+                <a href="/depositos/vertical-base-plana/10000-litros/">Depósito vertical de 10.000 litros</a>
+                <a href="/depositos/vertical-base-plana/15000-litros/">Depósito vertical de 15.000 litros</a>
+                <a href="/depositos/vertical-base-plana/20000-litros/">20.000 litros</a>
+                <a href="/depositos/vertical-base-plana/30000-litros/">30.000 litros</a>
+                <a class="dep-volumes__more" href="/depositos/vertical-base-plana/">Ver todas las capacidades de fondo plano</a>
+              </nav>
+              <div class="dep-volumes__comparison">
+                <h3>¿Qué diferencia hay entre 5.000, 10.000 y 15.000 litros?</h3>
+                <ul>
+                  <li><strong>5.000 L (5 m³):</strong> hay dos geometrías de referencia; comprueba cuál encaja por altura y acceso.</li>
+                  <li><strong>10.000 L (10 m³):</strong> compara el consumo entre reposiciones, el espacio y la posición de las tomas.</li>
+                  <li><strong>15.000 L (15 m³):</strong> revisa especialmente las dimensiones finales, la base y la maniobra de descarga.</li>
+                </ul>
+                <p>Son criterios de comparación, no recomendaciones universales: el volumen útil, las medidas y la aptitud se verifican por modelo. El transporte estándar no incluye descarga.</p>
+              </div>
+            </div>
           </div>
-        </div>
-      </div>
-    </section>
+        </section>
+      </Fragment>
+    </CategoryCatalog>
 
     <!-- Acceso visible a las aplicaciones comerciales, sin crear fichas duplicadas ni tarjetas. -->
     <section class="dep-uses" id="por-uso" aria-labelledby="dep-uses-title">
@@ -235,6 +240,10 @@ const categoryFaqs = questions.map(item => ({ question: item.q, answer: item.a }
             <li>
               <a href="/depositos/para-riego/">Depósitos para riego agrícola <span aria-hidden="true">↗</span></a>
               <p>Compara capacidad de reserva y formatos para una finca o instalación de riego.</p>
+            </li>
+            <li>
+              <a href="/depositos/para-invernaderos/">Depósitos para invernaderos <span aria-hidden="true">↗</span></a>
+              <p>Reserva de agua para cultivo bajo plástico, según el consumo y los turnos de riego.</p>
             </li>
             <li>
               <a href="/depositos/para-olivar/">Depósitos para riego del olivar <span aria-hidden="true">↗</span></a>
@@ -294,10 +303,10 @@ const categoryFaqs = questions.map(item => ({ question: item.q, answer: item.a }
           <h2 class="heading-lg" id="dep-help-title">Lo importante no es solo cuántos litros necesitas.</h2>
         </div>
         <div class="dep-help__content">
-          <p class="body-lg">Al elegir un depósito de agua de poliéster para riego o almacenamiento, revisa la capacidad, las dimensiones, las conexiones y las condiciones de entrega. Puedes consultar directamente arriba las aplicaciones para riego, granjas, captación de lluvia o agua de pozo, sin confundir el uso del depósito con su instalación. Un depósito vertical de superficie no equivale a uno enterrable. Para agua potable, verifica la aptitud y la documentación del modelo concreto. Si buscas un vertical de base plana, consulta el apartado de <a href="#por-capacidad">capacidades de 5.000 a 30.000 litros</a> o la <a href="/depositos/vertical-base-plana/">familia completa de fondo plano</a>. La gama global abarca <strong>de 100 a 60.000 litros, según familia y referencia</strong>; no todas las capacidades existen en todos los formatos. Para comparar el uso, consulta también los <a href="/depositos/para-riego/">depósitos para riego agrícola</a>. Para presupuestar cualquier otro tamaño se comprueba primero la referencia; no todas las capacidades existen en todos los formatos.</p>
+          <p class="body-lg">Antes de elegir un depósito de poliéster para agua o riego, comprueba los litros necesarios, el espacio disponible, las conexiones y las condiciones de entrega. Si buscas un vertical de base plana, compara las <a href="#por-capacidad">fichas de 5.000 a 30.000 litros</a> o consulta la <a href="/depositos/vertical-base-plana/">familia completa de fondo plano</a>. Para uso agrícola, revisa también los <a href="/depositos/para-riego/">depósitos para riego</a>. Los depósitos de superficie no son enterrables por defecto y la aptitud para agua potable requiere documentación específica del modelo. La gama de Depofibra abarca <strong>de 100 a 60.000 litros, según familia y referencia</strong>, pero no todas las capacidades existen en todos los formatos. Antes de presupuestar se comprueban modelo, condiciones y destino.</p>
           <p class="body-lg">Atendemos consultas desde <strong>Casariche (Sevilla)</strong> según producto y logística. Consulta los criterios para <a href="/depositos/sevilla/">Sevilla</a>, <a href="/depositos/murcia/">Murcia</a> y <a href="/depositos/valencia/">Valencia</a>. Si tu finca está en <a href="/depositos/huelva/">Huelva</a>, revisa cómo dimensionar una reserva para riego de frutos rojos; si está en las Vegas del Guadiana, consulta los <a href="/depositos/badajoz/">depósitos para riego en Badajoz</a> y las condiciones de suministro por turnos. También puedes estudiar <a href="/depositos/palencia/">Palencia</a> y <a href="/depositos/soria/">Soria</a>. Todas las propuestas requieren confirmar modelo, código postal, accesos, ruta y descarga. Estas páginas no representan sedes locales.</p>
           <p class="body-lg">Para otras zonas agrícolas y ganaderas, consulta las condiciones específicas de reserva y entrega en <a href="/depositos/segovia/">Segovia</a>, <a href="/depositos/huesca/">Huesca</a> y <a href="/depositos/teruel/">Teruel</a>. En <a href="/depositos/cuenca/">Cuenca</a>, revisa además las diferencias entre depósitos de superficie y aljibes enterrables y los requisitos de suministro de agua. Son destinos de estudio, no sucursales: el presupuesto dependerá del modelo y del punto de entrega.</p>
-          <button class="btn btn--primary open-quote-trigger" type="button">Consultar mi depósito <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></button>
+          <a class="btn btn--primary open-quote-trigger" href="/contacto/?producto=Dep%C3%B3sito%20PRFV" data-contact-cta data-product="Depósito PRFV">Consultar mi depósito <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
         </div>
       </div>
     </section>
@@ -324,7 +333,7 @@ const categoryFaqs = questions.map(item => ({ question: item.q, answer: item.a }
   .dep-volumes__copy p{font:400 13px/1.7 var(--font-body);color:var(--color-gray-600);max-width:510px}
   .dep-volumes__choice{min-width:0}
   .dep-volumes__links{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:baseline}
-  .dep-volumes__links a{color:var(--color-primary);font:750 13px/1.6 var(--font-display);text-decoration:underline;text-underline-offset:4px}
+  .dep-volumes__links a{display:inline-flex;align-items:center;min-height:44px;color:var(--color-primary);font:750 13px/1.6 var(--font-display);text-decoration:underline;text-underline-offset:4px}
   .dep-volumes__links a:hover,.dep-volumes__links a:focus-visible{color:var(--color-primary-dark);text-decoration-thickness:2px}
   .dep-volumes__links .dep-volumes__more{font-weight:600;color:var(--color-gray-600)}
   .dep-volumes__comparison{border-top:1px solid var(--color-gray-200);margin-top:18px;padding-top:15px}
