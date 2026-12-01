@@ -313,3 +313,36 @@ test('El layout conserva un solo main por ficha y landing comercial', () => {
     assert.match(html, /href=["']#main-content["']/, route + ': enlace accesible a contenido');
   }
 });
+
+
+test('Selector de capacidades precede al catálogo de familias, sin duplicados ni etiquetas no contrastadas', () => {
+  const component = read('src/components/CategoryCatalog.astro');
+  const category = read('src/pages/depositos/index.astro');
+  assert.match(component, /<slot name="before-products"\s*\/>/, 'El catálogo ofrece un punto de inserción semántico');
+  assert.match(category, /<Fragment slot="before-products">/, 'El bloque no se clona');
+  assert.equal((category.match(/id="por-capacidad"/g) || []).length, 1, 'Una única sección de capacidades');
+  assert.doesNotMatch(category, /featured:\s*true/, 'No etiquetar Más consultado sin evidencia');
+
+  const html = compiledHtml('/depositos/');
+  const h1s = [...html.matchAll(/<h1(?:\s|>)/gi)];
+  assert.equal(h1s.length, 1, 'La categoría conserva un H1');
+  const intro = html.indexOf('class="pc-intro"');
+  const volumes = html.indexOf('id="por-capacidad"');
+  const families = html.indexOf('id="catalogo"');
+  assert.ok(intro >= 0 && volumes > intro && families > volumes,
+    'Orden en el HTML: cabecera -> capacidades -> seis familias');
+  assert.equal((html.match(/id="por-capacidad"/g) || []).length, 1, 'Un único ancla por-capacidad');
+  assert.equal((html.match(/id="catalogo"/g) || []).length, 1, 'Un único catálogo de familias');
+  assert.match(html.slice(volumes, families), /Depósitos verticales por capacidad/);
+  const links = html.slice(volumes, families);
+  for (const liters of [5000, 10000, 15000, 20000, 30000]) {
+    const href = '/depositos/vertical-base-plana/' + liters + '-litros/';
+    assert.ok(links.includes('href="' + href + '"'), 'Enlace HTML a ficha ' + liters);
+    assert.equal(links.split('href="' + href + '"').length - 1, 1, 'Una sola mención de ' + liters + ' en selector');
+  }
+  assert.ok(links.includes('href="/depositos/vertical-base-plana/"'), 'Conservar acceso a familia completa');
+  assert.ok(!html.includes('Más consultado'), 'Evitar afirmación comercial sin fuente en la ficha de familia');
+  assert.ok(html.slice(families).includes('Explora los modelos'), 'No desaparece catálogo');
+  assert.match(html, /"@type":"ItemList"/, 'Datos estructurados conservados');
+  assert.equal((html.match(/<main(?:\s|>)/gi) || []).length, 1, 'Una región main');
+});
