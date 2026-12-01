@@ -272,8 +272,8 @@ import { whatsappContactHref } from '../data/whatsappContact';
 
   document.querySelectorAll<HTMLElement>('.open-quote-trigger').forEach(trigger => {
     trigger.addEventListener('click', event => {
-      // Solo los dos enlaces comerciales de las fichas de depósito abren el
-      // modal in situ; su href sigue disponible si JavaScript está desactivado.
+      // Los enlaces comerciales con alternativa a Contacto abren el modal
+      // con JS activo; conservan href cuando JavaScript está desactivado.
       if (trigger instanceof HTMLAnchorElement && trigger.matches('[data-contact-cta], [data-contact-measures]')) {
         event.preventDefault();
       }
