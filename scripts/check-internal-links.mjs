@@ -327,7 +327,7 @@ if (depositCatalogFile && verticalFamilyFile) {
     if (!targetFile(route)) errors.push('SEO capacidades: la ficha de ' + liters + ' litros no existe');
   }
   if (!catalogHtml.includes('id="por-capacidad"') ||
-      !catalogHtml.includes('Depósitos de agua por capacidad') ||
+      !catalogHtml.includes('Depósitos verticales por capacidad') ||
       !catalogHtml.includes('fondo plano')) {
     errors.push('SEO catálogo: falta acceso compacto y contextual a capacidades');
   }
