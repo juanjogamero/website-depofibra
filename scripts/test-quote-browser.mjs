@@ -145,8 +145,10 @@ try {
     await dimensions.click();
     assert.equal(await current.page.locator('#quoteModal').getAttribute('aria-hidden'), 'false',
       'Al activar el enlace se abre el formulario sin navegación');
-    assert.match(await current.page.locator('#quoteReference').inputValue(), new RegExp(
-      liters.toLocaleString('es-ES').replace('.', '\\.') + ' litros'));
+    const capacityLabel = new Intl.NumberFormat('es-ES', { useGrouping: 'always' }).format(liters);
+    assert.ok((await current.page.locator('#quoteReference').inputValue()).includes(capacityLabel + ' litros'),
+      'La referencia debe conservar los separadores españoles de millares');
+
     assert.match(await current.page.locator('#quoteDetails').inputValue(), /orientativa/i,
       'No presentar las dimensiones históricas como confirmadas');
     assert.equal(current.submitted.length, 0, 'No hay correos enviados por las pruebas');
