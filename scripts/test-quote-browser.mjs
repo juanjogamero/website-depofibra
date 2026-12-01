@@ -128,6 +128,33 @@ try {
     await next.context.close();
     console.log('PASS: ' + route + ' CTA principal y ' + capacity + ' L con origen limpio (' + (mobile ? 'móvil' : 'escritorio') + ').');
   }
+  // Piloto SEO #130: calculadora de lluvia útil, sin envío ni datos personales.
+  const rainQa = await newQaPage({ analytics: false, mobile: true });
+  await rainQa.page.goto(base + '/depositos/agua-de-lluvia/', { waitUntil: 'load' });
+  assert.equal(await rainQa.page.locator('[data-rain-estimator]').count(), 1);
+  assert.match(await rainQa.page.locator('[data-rain-output]').textContent(), /8\\.000 litros/);
+  await rainQa.page.locator('[data-rain-area]').fill('800');
+  await rainQa.page.locator('[data-rain-rainfall]').fill('10');
+  assert.match(await rainQa.page.locator('[data-rain-output]').textContent(), /6\\.400 litros/,
+    '800 m² × 10 mm × 80% = 6.400 L');
+  await rainQa.page.locator('[data-rain-factor]').fill('0');
+  assert.match(await rainQa.page.locator('[data-rain-output]').textContent(), /Revisa los valores/);
+  assert.equal(rainQa.submitted.length, 0, 'Calcular lluvia no envía formulario');
+  await rainQa.context.close();
+  console.log('PASS: cálculo de pluviales visible, editable, valida entrada y no envía datos.');
+
+  // Las dos páginas nuevas mantienen un solo H1, sin desbordamientos ni peticiones externas.
+  for (const route of ['/depositos/para-invernaderos/', '/fosas-septicas/para-casas-de-campo/']) {
+    const niche = await newQaPage({ analytics: false, mobile: true });
+    await niche.page.goto(base + route, { waitUntil: 'load' });
+    assert.equal(await niche.page.locator('h1').count(), 1, 'H1 único en ' + route);
+    assert.equal(await niche.page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1), true,
+      'Sin desbordamiento horizontal en ' + route);
+    assert.ok(await niche.page.locator('a[href="/contacto/"]').count() >= 1, 'Ruta de contacto accesible en ' + route);
+    assert.equal(niche.submitted.length, 0, 'Sin solicitudes reales o simuladas en navegación ' + route);
+    await niche.context.close();
+    console.log('PASS: landing comercial móvil ' + route + ' sin envío.');
+  }
 } finally {
   await browser.close();
 }
