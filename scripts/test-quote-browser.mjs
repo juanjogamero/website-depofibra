@@ -108,7 +108,7 @@ try {
   ]) {
     const next = await newQaPage({ analytics: false, mobile });
     await next.page.goto(base + route + '?utm_source=qa_secreta_no_compartir', { waitUntil: 'load' });
-    assert.equal(await next.page.locator('main.purchase-page h1').count(), 1, 'Una cabecera comercial única en ' + route);
+    assert.equal(await next.page.locator('.purchase-page h1').count(), 1, 'Una cabecera comercial única en ' + route);
     const first = next.page.locator('.purchase-hero .open-quote-trigger');
     await first.click();
     assert.equal(await next.page.locator('#quoteModal').getAttribute('aria-hidden'), 'false', 'CTA principal funcional en ' + route);
@@ -122,12 +122,38 @@ try {
     assert.equal(await next.page.locator('#quoteModal').getAttribute('aria-hidden'), 'false');
     assert.match(await next.page.locator('#quoteReference').inputValue(), new RegExp(capacity.replace('.', '\\.') + ' litros'),
       'La opción comercial debe precargar ' + capacity + ' L');
-    assert.match(await next.page.locator('#quoteDetails').inputValue(), new RegExp(capacity.replace('.', '\\.') + ' L'),
-      'El formulario conserva el contexto de ' + capacity + ' L');
+    assert.doesNotMatch(await next.page.locator('#quoteDetails').inputValue(), /Verificar|Confirmar|comprobar coste/i,
+      'Las instrucciones internas de comprobación no se inyectan en observaciones del cliente');
     assert.equal(next.submitted.length, 0, 'La apertura del formulario nunca envía una solicitud');
     await next.context.close();
     console.log('PASS: ' + route + ' CTA principal y ' + capacity + ' L con origen limpio (' + (mobile ? 'móvil' : 'escritorio') + ').');
   }
+
+  // QA con JavaScript desactivado: la ruta de contacto sigue disponible.
+  // Sin envíos de formularios ni llamadas a servicios externos.
+  const noJsContext = await browser.newContext({ javaScriptEnabled: false, viewport: { width: 390, height: 844 } });
+  await noJsContext.route('**/*', route => {
+    const url = new URL(route.request().url());
+    return url.origin === base ? route.continue() : route.abort();
+  });
+  const noJsPage = await noJsContext.newPage();
+  for (const route of [
+    '/depositos/',
+    '/depositos/precios/',
+    '/depositos/gran-capacidad/',
+    '/depositos/a-medida/',
+    '/depositos/vertical-base-plana/10000-litros/',
+  ]) {
+    await noJsPage.goto(base + route, { waitUntil: 'domcontentloaded' });
+    const first = noJsPage.locator('a.open-quote-trigger[data-contact-cta]').first();
+    assert.ok(await first.count(), 'El CTA no es enlace HTML con JavaScript apagado: ' + route);
+    await first.click();
+    const destination = new URL(noJsPage.url());
+    assert.equal(destination.pathname, '/contacto/', 'Destino de contacto sin JS: ' + route);
+    assert.ok(destination.searchParams.get('producto'), 'Se conserva el producto sin JS: ' + route);
+  }
+  await noJsContext.close();
+  console.log('PASS: cinco CTA SEO enlazan a Contacto sin JavaScript y con producto.');
 } finally {
   await browser.close();
 }
