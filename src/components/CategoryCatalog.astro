@@ -69,13 +69,13 @@ const { title, eyebrow, description, breadcrumb, items, note, countLabel = 'mode
               {item.subtitle && <p>{item.subtitle}</p>}
               <div class="pc-product__actions">
                 <a class="pc-product__detail" href={item.href}>{item.href.startsWith('#') ? 'Ver información' : 'Ver producto'} <span aria-hidden="true">↗</span></a>
-                <button
-                  type="button"
+                <a
+                  href={`/contacto/?producto=${encodeURIComponent(item.quoteProduct)}`}
                   class="pc-product__quote open-quote-trigger"
+                  data-contact-cta
                   data-product={item.quoteProduct}
-                  data-note={item.quoteNote ?? ''}
                   aria-label={`Solicitar presupuesto de ${item.name}`}
-                >Pedir presupuesto <span aria-hidden="true">↗</span></button>
+                >Pedir presupuesto <span aria-hidden="true">↗</span></a>
               </div>
             </div>
           </article>
@@ -131,7 +131,7 @@ const { title, eyebrow, description, breadcrumb, items, note, countLabel = 'mode
   .pc-product__actions{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;border-top:1px solid var(--color-gray-200);margin-top:auto;padding-top:12px}
   .pc-product__detail{display:inline-flex;align-items:center;gap:7px;min-height:44px;font:800 12px/1.3 var(--font-display);color:var(--color-primary)}
   .pc-product__detail:hover{text-decoration:underline;text-underline-offset:3px}
-  .pc-product__quote{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:44px;padding:0 15px;border:1px solid var(--color-primary);border-radius:999px;background:#fff;color:var(--color-primary);font:800 12px/1.2 var(--font-display);white-space:nowrap;cursor:pointer;transition:color .2s ease,background .2s ease}
+  .pc-product__quote{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:44px;padding:0 15px;border:1px solid var(--color-primary);border-radius:999px;background:#fff;color:var(--color-primary);font:800 12px/1.2 var(--font-display);white-space:nowrap;cursor:pointer;text-decoration:none;transition:color .2s ease,background .2s ease}
   .pc-product__quote:hover{background:var(--color-primary);color:#fff}
   .pc-products__note{margin:18px 0 0;color:var(--color-gray-500);font:400 12px/1.7 var(--font-body)}
   @media(max-width:1120px){.pc-products__grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
