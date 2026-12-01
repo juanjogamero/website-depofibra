@@ -84,7 +84,7 @@ import { whatsappContactHref } from '../data/whatsappContact';
         </div>
       </div>
 
-      <details class="quote-more">
+      <details class="quote-more" id="quoteMore">
         <summary>¿Quieres añadir algún detalle? <span aria-hidden="true">+</span></summary>
         <div class="form-group">
           <label class="form-label" for="quoteDetails">Capacidad, medidas o información útil (opcional)</label>
@@ -203,6 +203,11 @@ import { whatsappContactHref } from '../data/whatsappContact';
   let previousFocus: HTMLElement | null = null;
   const quoteDescription = document.getElementById('quoteModalDesc');
   const defaultQuoteDescription = quoteDescription?.textContent?.trim() || '';
+  const quoteMore = document.getElementById('quoteMore') as HTMLDetailsElement | null;
+  const quoteDetailsInput = document.getElementById('quoteDetails') as HTMLTextAreaElement | null;
+  const quoteDetailsLabel = document.querySelector<HTMLLabelElement>('label[for="quoteDetails"]');
+  const defaultDetailsLabel = quoteDetailsLabel?.textContent?.trim() || 'Capacidad, medidas o información útil (opcional)';
+  const defaultDetailsPlaceholder = quoteDetailsInput?.placeholder || '';
   let lastAutomaticCategory = '';
 
   function getCategory(value: string): string {
@@ -216,11 +221,53 @@ import { whatsappContactHref } from '../data/whatsappContact';
     return 'Otra consulta';
   }
 
+  // Solo orientación visual: no introduce datos en nombre del comprador.
+  // El cliente decide qué información escribir; no se añaden campos obligatorios.
+  function showRelevantOptionalQuestions(product: string) {
+    const normalized = product.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+    const invernadero = normalized.includes('invernadero');
+    const fosaRural = (normalized.includes('fosa') || normalized.includes('oxidacion')) &&
+      (normalized.includes('rural') || normalized.includes('casa de campo') || normalized.includes('vivienda aislada'));
+    const lluvia = normalized.includes('lluvia') || normalized.includes('pluvial');
+    const guided = invernadero || fosaRural || lluvia;
+
+    if (quoteDetailsLabel) {
+      quoteDetailsLabel.textContent = invernadero
+        ? 'Capacidad o consumo entre turnos, uso del agua y accesos (opcional)'
+        : fosaRural
+        ? 'Ocupación de la vivienda, uso habitual/ocasional y opción a estudiar (opcional)'
+        : lluvia
+        ? 'Capacidad aproximada, origen de la lluvia y uso previsto (opcional)'
+        : defaultDetailsLabel;
+    }
+    if (quoteDetailsInput) {
+      quoteDetailsInput.placeholder = invernadero
+        ? 'Ej.: reserva de unos 10.000 L para riego, agua de comunidad; acceso por portón.'
+        : fosaRural
+        ? 'Ej.: vivienda de uso ocasional para 4 personas; no hay alcantarillado.'
+        : lluvia
+        ? 'Ej.: cubierta de nave, depósito de unos 15.000 L para riego no potable.'
+        : defaultDetailsPlaceholder;
+    }
+    if (quoteMore) {
+      // Mantener cualquier texto que el visitante ya hubiera introducido.
+      // Al volver a un CTA genérico, solo cerrar la apertura automática si está vacío.
+      if (guided) {
+        quoteMore.open = true;
+        quoteMore.dataset.autoExpanded = 'true';
+      } else if (quoteMore.dataset.autoExpanded === 'true') {
+        if (!quoteDetailsInput?.value.trim()) quoteMore.open = false;
+        quoteMore.dataset.autoExpanded = 'false';
+      }
+    }
+  }
+
   function openQuoteModal(product?: string, note?: string, summary?: string) {
     previousFocus = document.activeElement as HTMLElement;
     const selectedProduct = product?.trim() || '';
     const selectedNote = note?.trim() || '';
     const selectedSummary = summary?.trim() || '';
+    showRelevantOptionalQuestions(selectedProduct);
 
     // Contexto de la ficha separado de lo que realmente escribe el visitante.
     // Se reemplaza al pasar de una opción de cotas a otra o a un CTA genérico.
@@ -272,8 +319,8 @@ import { whatsappContactHref } from '../data/whatsappContact';
 
   document.querySelectorAll<HTMLElement>('.open-quote-trigger').forEach(trigger => {
     trigger.addEventListener('click', event => {
-      // Solo los dos enlaces comerciales de las fichas de depósito abren el
-      // modal in situ; su href sigue disponible si JavaScript está desactivado.
+      // Los enlaces comerciales con alternativa a Contacto abren el modal
+      // con JS activo; conservan href cuando JavaScript está desactivado.
       if (trigger instanceof HTMLAnchorElement && trigger.matches('[data-contact-cta], [data-contact-measures]')) {
         event.preventDefault();
       }

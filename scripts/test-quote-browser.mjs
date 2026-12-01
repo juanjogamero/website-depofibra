@@ -465,6 +465,70 @@ try {
     await categoryQa.context.close();
     console.log('PASS: /depositos/ capacidades antes de catálogo y link real 5.000 L a ' + width + ' px.');
   }
+
+  // Gate de lanzamiento parcial A+B: URL de lluvia existente, sin páginas nuevas.
+  const rainQa = await newQaPage({ analytics: false, mobile: true, consentChosen: true });
+  await rainQa.page.goto(base + '/depositos/agua-de-lluvia/', { waitUntil: 'load' });
+  assert.equal(await rainQa.page.locator('#calculadora-lluvia[data-rain-estimator]').count(), 1);
+  assert.ok((await rainQa.page.locator('[data-rain-output]').textContent() || '').includes('8.000 litros'));
+  await rainQa.page.locator('[data-rain-area]').fill('800');
+  await rainQa.page.locator('[data-rain-rainfall]').fill('10');
+  assert.ok((await rainQa.page.locator('[data-rain-output]').textContent() || '').includes('6.400 litros'));
+  await rainQa.page.locator('[data-rain-factor]').fill('0');
+  assert.ok((await rainQa.page.locator('[data-rain-output]').textContent() || '').includes('Revisa los valores'));
+  await rainQa.page.locator('[data-rain-factor]').fill('80');
+  const topJump = rainQa.page.locator('.pc-intro__actions .pc-intro__action');
+  assert.equal(await topJump.getAttribute('href'), '#calculadora-lluvia');
+  await topJump.click();
+  await rainQa.page.waitForFunction(() => location.hash === '#calculadora-lluvia');
+  assert.equal(await rainQa.page.locator('.pc-breadcrumb a[href="/depositos/"]').count(), 1);
+  const trail = await rainQa.page.locator('script[type="application/ld+json"]').evaluateAll(nodes =>
+    nodes.map(n => { try { return JSON.parse(n.textContent || '{}'); } catch { return null; } })
+      .find(x => x && x['@type'] === 'BreadcrumbList'));
+  assert.equal(trail?.itemListElement?.length, 3);
+  assert.equal(trail.itemListElement[1].item, 'https://depofibra.com/depositos/');
+  assert.equal(trail.itemListElement[2].item, 'https://depofibra.com/depositos/agua-de-lluvia/');
+  await rainQa.page.locator('#calculadora-lluvia a[data-contact-cta]').click();
+  assert.equal(await rainQa.page.locator('#quoteModal').getAttribute('aria-hidden'), 'false');
+  assert.equal(await rainQa.page.locator('#quoteProduct').inputValue(), 'Depósito');
+  assert.equal(await rainQa.page.locator('#quoteMore').evaluate(node => node.open), true);
+  assert.ok((await rainQa.page.locator('label[for="quoteDetails"]').textContent() || '').includes('origen de la lluvia'));
+  assert.equal(await rainQa.page.locator('#quoteDetails').inputValue(), '');
+  assert.equal(await rainQa.page.locator('#quoteDetails').getAttribute('required'), null);
+  assert.equal(rainQa.submitted.length, 0, 'QA nunca envía solicitudes reales');
+  await rainQa.context.close();
+  console.log('PASS: calculadora integrada, breadcrumb, CTA y cualificación opcional de lluvia.');
+
+  // Controles compartidos: con JS se abre el modal, sin JS se mantiene Contacto.
+  const cardsOn = await newQaPage({ analytics: false, mobile: true, consentChosen: true });
+  await cardsOn.page.goto(base + '/piscinas/', { waitUntil: 'load' });
+  const firstCard = cardsOn.page.locator('a.pc-product__quote').first();
+  assert.equal(await firstCard.count(), 1);
+  const cardProduct = await firstCard.getAttribute('data-product');
+  await firstCard.click();
+  assert.equal(await cardsOn.page.locator('#quoteModal').getAttribute('aria-hidden'), 'false');
+  assert.equal(await cardsOn.page.locator('#quoteReference').inputValue(), cardProduct);
+  assert.equal(await cardsOn.page.locator('#quoteDetails').inputValue(), '');
+  assert.equal(cardsOn.submitted.length, 0);
+  await cardsOn.context.close();
+  const noJsContext = await browser.newContext({
+    viewport: { width: 390, height: 844 }, javaScriptEnabled: false,
+  });
+  await noJsContext.route('**/*', req => {
+    const url = new URL(req.request().url());
+    return url.origin === base ? req.continue() : req.abort();
+  });
+  const noJsPage = await noJsContext.newPage();
+  await noJsPage.goto(base + '/piscinas/', { waitUntil: 'domcontentloaded' });
+  assert.equal(await noJsPage.locator('#mobileNav').isVisible(), false);
+  const fallback = noJsPage.locator('a.pc-product__quote').first();
+  const fallbackProduct = await fallback.getAttribute('data-product');
+  await fallback.click();
+  await noJsPage.waitForURL('**/contacto/?producto=*', { timeout: 8000 });
+  assert.equal(new URL(noJsPage.url()).searchParams.get('producto'), fallbackProduct);
+  await noJsContext.close();
+  console.log('PASS: CTA de catálogo con y sin JavaScript y barra móvil no obstructiva.');
+
 } finally {
   await browser.close();
 }
