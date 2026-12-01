@@ -38,7 +38,7 @@
     const factor = root.querySelector<HTMLInputElement>('[data-rain-factor]');
     const output = root.querySelector<HTMLOutputElement>('[data-rain-output]');
     if (!area || !rain || !factor || !output) return;
-    const nf = new Intl.NumberFormat('es-ES', { maximumFractionDigits: 0 });
+    const nf = new Intl.NumberFormat('es-ES', { maximumFractionDigits: 0, useGrouping: 'always' });
     const calculate = () => {
       if (!area.value || !rain.value || !factor.value) {
         output.textContent = 'Completa los tres datos';
