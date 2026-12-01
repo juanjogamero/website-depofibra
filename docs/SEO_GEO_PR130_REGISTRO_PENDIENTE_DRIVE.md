@@ -14,7 +14,7 @@ https://github.com/juanjogamero/website-depofibra/pull/130
 2. Nueva página candidata `/fosas-septicas/para-casas-de-campo/` para viviendas aisladas: diferencia estanca / filtro biológico / oxidación total; requisitos de documentación, habitantes, vertido y organismo competente.
 3. En `/depositos/agua-de-lluvia/` se integra estimador de captación local, con campos m² / mm / factor supuesto y resultado; ilustración `500 × 20 × 0,8 = 8.000 L`, **no** recomendación de tamaño de depósito ni consumo potable.
 4. Enlaces desde `/depositos/para-riego/`, `/fosas-septicas/` y `/depositos/gran-capacidad/`, respuesta sobre comunidades de regantes y dos URLs en `sitemap.xml.ts`.
-5. Pruebas sobre H1/canonicals/enlaces y navegación con Chromium móvil emulado, sin servicios externos ni envío real. Se detectó una incidencia de formateo `Intl.NumberFormat('es-ES')` para 8.000 que produjo «8000»; se corrigió a `useGrouping: 'always'` y quedó **pendiente confirmar resultado de CI sobre el commit de corrección**.
+5. Pruebas sobre H1/canonicals/enlaces y navegación con Chromium móvil emulado, sin servicios externos ni envío real. Se detectó una incidencia de formato `Intl.NumberFormat('es-ES')` para 8.000 que produjo «8000»; corregida a `useGrouping: 'always'` en commit `d6d6d44566b3df2711f6e11699500ae0d9a06233`. **VERIFICADO:** GitHub CI «Verificar SEO sin publicar» run **46646259601 COMPLETED SUCCESS**, y «QA navegador de solicitudes (sin envíos)» run **46646259606 COMPLETED SUCCESS**, incluyendo pruebas en Chromium móvil emulado. No equivale a teléfono físico ni prueba de venta.
 
 ## Restricciones y riesgos
 - Los modelos PRFV son de fabricantes externos; compatibilidad, documentos, porte, precio, descarga y margen no están confirmados.
