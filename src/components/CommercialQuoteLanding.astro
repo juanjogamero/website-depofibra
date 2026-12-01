@@ -35,6 +35,7 @@ interface Props {
 }
 const page = Astro.props;
 const canonical = `https://depofibra.com${page.canonicalPath}`;
+const quoteContactHref = (product: string) => `/contacto/?producto=${encodeURIComponent(product)}`;
 const site = Astro.site?.origin ?? 'https://depofibra.com';
 const structuredData = {
   '@context': 'https://schema.org',
@@ -63,7 +64,7 @@ const structuredData = {
   <Fragment slot="head">
     <script type="application/ld+json" set:html={JSON.stringify(structuredData)} />
   </Fragment>
-  <main class="purchase-page">
+  <div class="purchase-page">
     <section class="purchase-hero" aria-labelledby="purchase-title">
       <div class="purchase-container">
         <nav class="purchase-breadcrumb" aria-label="Migas de pan">
@@ -73,7 +74,7 @@ const structuredData = {
         <h1 id="purchase-title">{page.h1}</h1>
         <p class="purchase-lead">{page.introduction}</p>
         <div class="purchase-actions">
-          <button type="button" class="purchase-primary open-quote-trigger" data-product={page.quoteProduct} data-note={page.quoteNote}>Pedir presupuesto <span aria-hidden="true">↗</span></button>
+          <a href={quoteContactHref(page.quoteProduct)} class="purchase-primary open-quote-trigger" data-contact-cta data-product={page.quoteProduct}>Pedir presupuesto <span aria-hidden="true">↗</span></a>
           <a href="/contacto/" class="purchase-secondary">Ver otras formas de contacto</a>
         </div>
         <p class="purchase-note">Depofibra comercializa depósitos PRFV de fabricantes externos. Modelo, condiciones, precio y transporte se verifican antes de ofrecer una propuesta. El transporte estándar no incluye descarga.</p>
@@ -94,7 +95,7 @@ const structuredData = {
                 <h3><a href={option.href}>{option.name} <span aria-hidden="true">↗</span></a></h3>
                 <p>{option.detail}</p>
               </div>
-              <button type="button" class="purchase-option-quote open-quote-trigger" data-product={option.quoteProduct} data-note={option.quoteNote}>Solicitar precio <span aria-hidden="true">↗</span></button>
+              <a href={quoteContactHref(option.quoteProduct)} class="purchase-option-quote open-quote-trigger" data-contact-cta data-product={option.quoteProduct}>Solicitar precio <span aria-hidden="true">↗</span></a>
             </article>
           ))}
         </div>
@@ -157,10 +158,10 @@ const structuredData = {
           <h2 id="purchase-bottom-title">Pide una propuesta de producto y transporte.</h2>
           <p>Indica capacidad aproximada, uso y código postal. Si tienes limitaciones de acceso o descarga, coméntalas para estudiar una opción viable.</p>
         </div>
-        <button type="button" class="purchase-primary open-quote-trigger" data-product={page.quoteProduct} data-note={page.quoteNote}>Solicitar precio <span aria-hidden="true">↗</span></button>
+        <a href={quoteContactHref(page.quoteProduct)} class="purchase-primary open-quote-trigger" data-contact-cta data-product={page.quoteProduct}>Solicitar precio <span aria-hidden="true">↗</span></a>
       </div>
     </section>
-  </main>
+  </div>
 </Layout>
 
 <style>
@@ -174,7 +175,7 @@ const structuredData = {
   .purchase-hero h1{font:800 clamp(2.2rem,5vw,4rem)/1.11 var(--font-display,'Plus Jakarta Sans',sans-serif);letter-spacing:-.05em;color:#002d59;max-width:850px;margin:0 0 23px}
   .purchase-lead{font:400 clamp(16px,1.65vw,19px)/1.8 var(--font-body,Inter,sans-serif);color:#415b75;max-width:780px;margin:0}
   .purchase-actions{display:flex;align-items:center;flex-wrap:wrap;gap:16px;margin:29px 0 16px}
-  .purchase-primary{font:800 13px/1.4 var(--font-display,'Plus Jakarta Sans',sans-serif);min-height:50px;border-radius:10px;border:1px solid #01488e;background:#01488e;color:white;cursor:pointer;padding:14px 20px;display:inline-flex;gap:20px;justify-content:center;align-items:center}
+  .purchase-primary{font:800 13px/1.4 var(--font-display,'Plus Jakarta Sans',sans-serif);min-height:50px;border-radius:10px;border:1px solid #01488e;background:#01488e;color:white;text-decoration:none;cursor:pointer;padding:14px 20px;display:inline-flex;gap:20px;justify-content:center;align-items:center}
   .purchase-primary:hover{background:#002d59;border-color:#002d59}
   .purchase-secondary{font:650 13px/1.5 var(--font-body,Inter,sans-serif);color:#01488e;text-decoration:underline;text-underline-offset:4px}
   .purchase-note{font:400 12px/1.75 var(--font-body,Inter,sans-serif);color:#738398;max-width:760px}
@@ -188,7 +189,7 @@ const structuredData = {
   .purchase-option h3 a{text-decoration:none;color:#002d59}
   .purchase-option h3 a:hover{color:#01488e;text-decoration:underline}
   .purchase-option p{font:400 13px/1.7 var(--font-body,Inter,sans-serif);color:#5c6f82;margin:0;max-width:700px}
-  .purchase-option-quote{border:1px solid #b5cde1;border-radius:8px;background:#fff;color:#01488e;font:750 12px/1.35 var(--font-body,Inter,sans-serif);padding:11px 15px;cursor:pointer;min-width:140px;display:inline-flex;justify-content:space-between;gap:11px}
+  .purchase-option-quote{border:1px solid #b5cde1;border-radius:8px;background:#fff;color:#01488e;font:750 12px/1.35 var(--font-body,Inter,sans-serif);padding:11px 15px;cursor:pointer;text-decoration:none;min-width:140px;display:inline-flex;justify-content:space-between;gap:11px}
   .purchase-option-quote:hover{background:#eaf2fb;border-color:#01488e}
   .purchase-guide{background:#f7fafd}
   .purchase-guide-layout{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(30px,6vw,84px)}
@@ -217,7 +218,7 @@ const structuredData = {
   .purchase-bottom h2{max-width:680px}
   .purchase-bottom p:not(.purchase-eyebrow){font:400 14px/1.7 var(--font-body,Inter,sans-serif);color:#4f647a;max-width:630px;margin:0}
   .purchase-bottom .purchase-primary{flex-shrink:0}
-  :global(.purchase-page button:focus-visible),.purchase-related-list a:focus-visible,.purchase-breadcrumb a:focus-visible{outline:3px solid #7fb8eb;outline-offset:3px}
+  :global(.purchase-page button:focus-visible),.purchase-primary:focus-visible,.purchase-option-quote:focus-visible,.purchase-related-list a:focus-visible,.purchase-breadcrumb a:focus-visible{outline:3px solid #7fb8eb;outline-offset:3px}
   @media(max-width:800px){.purchase-guide-layout{grid-template-columns:1fr;gap:5px}.purchase-related-list{grid-template-columns:1fr}.purchase-bottom-layout{align-items:flex-start;flex-direction:column}}
   @media(max-width:560px){.purchase-container{width:calc(100% - 32px)}.purchase-hero{padding-top:16px}.purchase-breadcrumb{margin-bottom:32px}.purchase-option{align-items:stretch;flex-direction:column;gap:16px}.purchase-option-quote{align-self:flex-start}.purchase-actions{align-items:stretch;flex-direction:column}.purchase-primary{width:100%}.purchase-secondary{align-self:flex-start}.purchase-bottom .purchase-primary{align-self:stretch}.purchase-hero h1{font-size:2.15rem}}
 </style>
