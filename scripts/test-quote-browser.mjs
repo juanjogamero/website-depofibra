@@ -520,6 +520,11 @@ try {
     return url.origin === base ? req.continue() : req.abort();
   });
   const noJsPage = await noJsContext.newPage();
+  await noJsPage.goto(base + '/depositos/agua-de-lluvia/', { waitUntil: 'domcontentloaded' });
+  assert.equal(await noJsPage.locator('#calculadora-lluvia [data-rain-area]').isVisible(), false,
+    'No mostrar controles de lluvia que no funcionen sin JavaScript');
+  assert.ok((await noJsPage.locator('#calculadora-lluvia noscript').textContent() || '')
+    .includes('ejemplo fijo de cálculo'), 'Explicitar la limitación sin JS');
   await noJsPage.goto(base + '/piscinas/', { waitUntil: 'domcontentloaded' });
   assert.equal(await noJsPage.locator('#mobileNav').isVisible(), false);
   const fallback = noJsPage.locator('a.pc-product__quote').first();
