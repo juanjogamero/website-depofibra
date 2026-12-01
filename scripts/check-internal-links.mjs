@@ -1121,6 +1121,10 @@ for (const [origin, dest] of [
     errors.push('Piloto SEO: enlace desde página pilar ausente ' + origin + ' -> ' + dest);
   }
 }
+const depositsHubFile = targetFile('/depositos/');
+if (!depositsHubFile || !content(depositsHubFile).includes('href="/depositos/para-invernaderos/"')) {
+  errors.push('Piloto SEO: la página pilar /depositos/ debe enlazar a la nueva intención de invernadero');
+}
 const rainCalculatorFile = targetFile('/depositos/agua-de-lluvia/');
 if (!rainCalculatorFile) errors.push('Pluviales: página comercial ausente');
 else {
