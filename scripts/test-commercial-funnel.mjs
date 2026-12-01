@@ -217,3 +217,54 @@ test('Las seis fichas de depósitos abren presupuesto in situ y conservan enlace
   assert.match(source, /contact\.href = contactUrl\.pathname \+ contactUrl\.search/);
   assert.match(source, /dimensionsContact\.href = contactUrl\.pathname \+ contactUrl\.search/);
 });
+
+
+test('CTA SEO de depósitos tienen enlace real a Contacto, producto y modal progresivo', () => {
+  const cases = [
+    ['/depositos/', 1],
+    ['/depositos/precios/', 7],
+    ['/depositos/gran-capacidad/', 7],
+    ['/depositos/a-medida/', 2],
+    ['/depositos/vertical-base-plana/5000-litros/', 1],
+    ['/depositos/vertical-base-plana/10000-litros/', 1],
+    ['/depositos/vertical-base-plana/15000-litros/', 1],
+  ];
+  for (const [route, minimum] of cases) {
+    const html = compiledHtml(route);
+    const anchors = [...html.matchAll(/<a\b[^>]*>/gi)].map(match => match[0])
+      .filter(tag => /\bopen-quote-trigger\b/.test(tag) && /\bdata-contact-cta\b/.test(tag));
+    assert.ok(anchors.length >= minimum, route + ': enlaces CTA con fallback insuficientes');
+    for (const anchor of anchors) {
+      assert.match(anchor, /href=["']\/contacto\/\?producto=/, route + ': href sin producto');
+      assert.match(anchor, /\bdata-product=["'][^"']+["']/, route + ': falta contexto comercial');
+    }
+    if (route.includes('/precios/') || route.includes('/gran-capacidad/') || route.includes('/a-medida/')) {
+      for (const anchor of anchors) {
+        assert.doesNotMatch(anchor, /\bdata-note=/, route + ': no incluir instrucciones operativas en observaciones del cliente');
+      }
+    }
+  }
+  assert.match(modalSource, /trigger instanceof HTMLAnchorElement && trigger\.matches\('\[data-contact-cta\], \[data-contact-measures\]'\)/);
+  assert.match(modalSource, /event\.preventDefault\(\)/);
+});
+
+test('El layout conserva un solo main por ficha y landing comercial', () => {
+  const routes = [
+    '/depositos/vertical-base-plana/',
+    '/depositos/horizontal-con-cunas/',
+    '/depositos/horizontal-enterrable/',
+    '/depositos/vertical-con-patas/',
+    '/depositos/tipo-vaso/',
+    '/depositos/cuadrados-rectangulares/',
+    '/depositos/precios/',
+    '/depositos/gran-capacidad/',
+    '/depositos/a-medida/',
+  ];
+  for (const route of routes) {
+    const html = compiledHtml(route);
+    const mains = [...html.matchAll(/<main(?:\s|>)/gi)];
+    assert.equal(mains.length, 1, route + ': exactamente un landmark main');
+    assert.match(html, /<main\b[^>]*id=["']main-content["']/, route + ': enlace Saltar al contenido');
+    assert.match(html, /href=["']#main-content["']/, route + ': enlace accesible a contenido');
+  }
+});
