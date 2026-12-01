@@ -125,7 +125,7 @@ try {
   ]) {
     const next = await newQaPage({ analytics: false, mobile });
     await next.page.goto(base + route + '?utm_source=qa_secreta_no_compartir', { waitUntil: 'load' });
-    assert.equal(await next.page.locator('main.purchase-page h1').count(), 1, 'Una cabecera comercial única en ' + route);
+    assert.equal(await next.page.locator('.purchase-page h1').count(), 1, 'Una cabecera comercial única en ' + route);
     const first = next.page.locator('.purchase-hero .open-quote-trigger');
     await first.click();
     assert.equal(await next.page.locator('#quoteModal').getAttribute('aria-hidden'), 'false', 'CTA principal funcional en ' + route);
@@ -139,8 +139,8 @@ try {
     assert.equal(await next.page.locator('#quoteModal').getAttribute('aria-hidden'), 'false');
     assert.match(await next.page.locator('#quoteReference').inputValue(), new RegExp(capacity.replace('.', '\\.') + ' litros'),
       'La opción comercial debe precargar ' + capacity + ' L');
-    assert.match(await next.page.locator('#quoteContext').inputValue(), new RegExp(capacity.replace('.', '\\.') + ' L'),
-      'El formulario conserva el contexto automático de ' + capacity + ' L');
+    assert.equal(await next.page.locator('#quoteContext').inputValue(), '',
+      'No se deben adjuntar instrucciones internas de comprobación en landings comerciales');
     assert.equal(await next.page.locator('#quoteDetails').inputValue(), '',
       'El textarea no debe autocompletarse con instrucciones de la ficha');
     assert.equal(next.submitted.length, 0, 'La apertura del formulario nunca envía una solicitud');
@@ -291,6 +291,35 @@ try {
   assert.equal(separator.submitted.length, 0);
   await separator.context.close();
   console.log('PASS: separador correctamente clasificado, sin envío.');
+  // QA con JavaScript desactivado: la ruta de contacto sigue disponible.
+  // Sin envíos de formularios ni llamadas a servicios externos.
+  const noJsContext = await browser.newContext({ javaScriptEnabled: false, viewport: { width: 390, height: 844 } });
+  await noJsContext.route('**/*', route => {
+    const url = new URL(route.request().url());
+    return url.origin === base ? route.continue() : route.abort();
+  });
+  const noJsPage = await noJsContext.newPage();
+  for (const route of [
+    '/depositos/',
+    '/depositos/precios/',
+    '/depositos/gran-capacidad/',
+    '/depositos/a-medida/',
+    '/depositos/vertical-base-plana/10000-litros/',
+  ]) {
+    await noJsPage.goto(base + route, { waitUntil: 'domcontentloaded' });
+    const first = noJsPage.locator('a.open-quote-trigger[data-contact-cta]').first();
+    assert.ok(await first.count(), 'El CTA no es enlace HTML con JavaScript apagado: ' + route);
+    // Comprobar navegación HTML mediante teclado con JavaScript desactivado.
+    // La interacción táctil con la barra fija se verifica aparte, sin forzar clics.
+    await first.focus();
+    await first.press('Enter');
+    await noJsPage.waitForURL('**/contacto/?producto=*', { timeout: 8000 });
+    const destination = new URL(noJsPage.url());
+    assert.equal(destination.pathname, '/contacto/', 'Destino de contacto sin JS: ' + route);
+    assert.ok(destination.searchParams.get('producto'), 'Se conserva el producto sin JS: ' + route);
+  }
+  await noJsContext.close();
+  console.log('PASS: cinco CTA SEO se activan con teclado sin JavaScript y conservan producto.');
 } finally {
   await browser.close();
 }
