@@ -1,0 +1,81 @@
+---
+/**
+ * Estimador informativo de captación de lluvia de cubierta.
+ * No usa datos meteorológicos por defecto ni propone tamaños de depósito.
+ * Progresive enhancement: ejemplo 500 m² × 20 mm × 80 % = 8.000 litros visible sin JS.
+ */
+---
+<section class="rain-estimator" data-rain-estimator aria-labelledby="rain-estimator-title">
+  <span class="rain-estimator__eyebrow">CÁLCULO ORIENTATIVO · SIN REGISTRO</span>
+  <h3 id="rain-estimator-title">¿Cuánta lluvia podrías recoger de una cubierta?</h3>
+  <p>Introduce la superficie que vierte a canalones y una lluvia concreta de tu zona. El porcentaje de aprovechamiento representa una <strong>hipótesis editable</strong>, no una eficiencia garantizada.</p>
+  <div class="rain-estimator__fields">
+    <label>Superficie captadora (m²)
+      <input data-rain-area type="number" inputmode="decimal" min="1" max="200000" step="1" value="500" aria-describedby="rain-estimator-tip" />
+    </label>
+    <label>Lluvia del periodo (mm)
+      <input data-rain-rainfall type="number" inputmode="decimal" min="0.1" max="1000" step="0.1" value="20" aria-describedby="rain-estimator-tip" />
+    </label>
+    <label>Aprovechamiento supuesto (%)
+      <input data-rain-factor type="number" inputmode="decimal" min="1" max="100" step="1" value="80" aria-describedby="rain-estimator-tip" />
+    </label>
+  </div>
+  <div class="rain-estimator__result">
+    <span>Agua aprovechable aproximada de ese episodio</span>
+    <output data-rain-output aria-live="polite">8.000 litros</output>
+    <small>Ejemplo inicial: 500 m² × 20 mm × 0,80 = 8.000 L. Antes de pérdidas serían 10.000 L.</small>
+  </div>
+  <p class="rain-estimator__caution" id="rain-estimator-tip">1 mm de lluvia sobre 1 m² equivale a 1 litro teórico. La estimación no determina el tamaño ideal de depósito: faltan el calendario de lluvia y consumo, filtración, primeras aguas, desbordamientos y proyecto. No se garantiza calidad potable ni disponibilidad de un modelo concreto.</p>
+  <div class="rain-estimator__actions">
+    <a href="/depositos/vertical-base-plana/" class="rain-estimator__link">Comparar depósitos PRFV <span aria-hidden="true">↗</span></a>
+    <a href="/contacto/?producto=Dep%C3%B3sito%20para%20recoger%20agua%20de%20lluvia" class="rain-estimator__cta open-quote-trigger" data-contact-cta data-product="Depósito para recoger agua de lluvia">Pedir presupuesto del depósito</a>
+  </div>
+</section>
+<script>
+  document.querySelectorAll<HTMLElement>('[data-rain-estimator]').forEach(root => {
+    const area = root.querySelector<HTMLInputElement>('[data-rain-area]');
+    const rain = root.querySelector<HTMLInputElement>('[data-rain-rainfall]');
+    const factor = root.querySelector<HTMLInputElement>('[data-rain-factor]');
+    const output = root.querySelector<HTMLOutputElement>('[data-rain-output]');
+    if (!area || !rain || !factor || !output) return;
+    const nf = new Intl.NumberFormat('es-ES', { maximumFractionDigits: 0 });
+    const calculate = () => {
+      if (!area.value || !rain.value || !factor.value) {
+        output.textContent = 'Completa los tres datos';
+        return;
+      }
+      const m2 = Number(area.value);
+      const mm = Number(rain.value);
+      const pct = Number(factor.value);
+      if (!Number.isFinite(m2) || !Number.isFinite(mm) || !Number.isFinite(pct)
+          || m2 < 1 || m2 > 200000 || mm < 0.1 || mm > 1000 || pct < 1 || pct > 100) {
+        output.textContent = 'Revisa los valores introducidos';
+        return;
+      }
+      const litres = m2 * mm * pct / 100;
+      output.textContent = nf.format(Math.round(litres)) + ' litros';
+    };
+    [area, rain, factor].forEach(field => field.addEventListener('input', calculate));
+    calculate();
+  });
+</script>
+<style>
+  .rain-estimator{max-width:640px;margin:26px 0 18px;padding:24px;border:1px solid #d6e5f1;border-radius:10px;background:#f7fbff}
+  .rain-estimator__eyebrow{display:block;color:#01488e;font:700 11px/1.5 var(--font-display);letter-spacing:.07em}
+  .rain-estimator h3{margin:8px 0 10px;color:#002d59;font:700 clamp(19px,2vw,24px)/1.3 var(--font-display)}
+  .rain-estimator p,.rain-estimator label{color:#42586e;font:400 14px/1.65 var(--font-body)}
+  .rain-estimator__fields{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px;margin:20px 0}
+  .rain-estimator label{display:block;font-weight:600}
+  .rain-estimator input{width:100%;margin-top:7px;min-height:44px;padding:9px 10px;border:1px solid #9db8d0;border-radius:6px;color:#002d59;background:#fff;font:500 16px/1.4 var(--font-body)}
+  .rain-estimator input:focus-visible,.rain-estimator a:focus-visible{outline:3px solid #75b2e8;outline-offset:2px}
+  .rain-estimator__result{border-top:1px solid #d6e5f1;border-bottom:1px solid #d6e5f1;padding:16px 0;display:grid;gap:4px}
+  .rain-estimator__result span{font:600 12px/1.5 var(--font-body);color:#516a81}
+  .rain-estimator__result output{display:block;font:700 clamp(24px,3vw,30px)/1.3 var(--font-display);color:#002d59}
+  .rain-estimator__result small{font:400 12px/1.5 var(--font-body);color:#526a80}
+  .rain-estimator .rain-estimator__caution{margin:15px 0;color:#526a80;font-size:12px}
+  .rain-estimator__actions{display:flex;flex-wrap:wrap;align-items:center;gap:16px}
+  .rain-estimator__link{color:#01488e;font:700 13px/1.5 var(--font-body);text-decoration:underline}
+  .rain-estimator__cta{display:inline-flex;align-items:center;min-height:44px;padding:10px 15px;border-radius:6px;background:#01488e;color:white;font:700 13px/1.5 var(--font-body);text-decoration:none}
+  .rain-estimator__cta:hover{background:#002d59;color:#fff}
+  @media(max-width:640px){.rain-estimator{padding:18px}.rain-estimator__fields{grid-template-columns:1fr;gap:12px}.rain-estimator__cta{width:100%;justify-content:center}}
+</style>
