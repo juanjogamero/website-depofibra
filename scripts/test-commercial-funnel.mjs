@@ -168,13 +168,15 @@ test('Las capacidades prioritarias permiten identificar la geometría orientativ
   ];
   for (const [route, geometries] of cases) {
     const html = compiledHtml(route);
-    const buttons = [...html.matchAll(/<button\b[^>]*class=["'][^"']*cap-measure-cta[^"']*["'][^>]*>/g)].map(m => m[0]);
+    const buttons = [...html.matchAll(/<a\b[^>]*class=["'][^"']*cap-measure-cta[^"']*["'][^>]*>/g)].map(m => m[0]);
     assert.equal(buttons.length, geometries.length, route + ' debe tener consulta por cada geometría documentada');
     for (const [diameter, secondCota] of geometries) {
       const found = buttons.find(button => button.includes('Diámetro de ficha: ' + diameter + ' mm')
         && button.includes('Segunda cota de ficha: ' + secondCota + ' mm'));
       assert.ok(found, route + ': no llega la combinación de cotas ' + diameter + ' / ' + secondCota + ' ; botones=' + JSON.stringify(buttons));
       assert.match(found, /open-quote-trigger/);
+      assert.match(found, /href=["']\/contacto\/\?producto=/, route + ': enlace de contacto real sin JS');
+      assert.match(found, /data-contact-measures/, route + ': abre modal con JS');
       assert.match(found, /NO altura total verificada/);
     }
   }
