@@ -551,7 +551,7 @@ try {
 
   // Puerta comercial superior: presupuesto directo en landings y acceso real a calculadora.
   const heroCases = [
-    { route: '/depositos/para-invernaderos/', parent: '/depositos/', product: 'Reserva de agua para invernadero' },
+    { route: '/depositos/para-invernaderos/', parent: '/depositos/', product: 'Depósito de agua para invernadero', category: 'Depósito' },
     { route: '/fosas-septicas/para-casas-de-campo/', parent: '/fosas-septicas/', product: 'Fosa para vivienda rural' },
   ];
   for (const testCase of heroCases) {
