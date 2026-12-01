@@ -23,25 +23,40 @@ interface Props {
   eyebrow: string;
   description: string;
   breadcrumb: string;
+  breadcrumbParent?: { href: string; label: string };
+  introAction?: { label: string; href: string; quoteProduct?: string };
   items: CatalogItem[];
   note: string;
   countLabel?: string;
   squarePhotos?: boolean;
   containPhotos?: boolean;
 }
-const { title, eyebrow, description, breadcrumb, items, note, countLabel = 'modelos', squarePhotos = false, containPhotos = false } = Astro.props;
+const { title, eyebrow, description, breadcrumb, breadcrumbParent, introAction, items, note, countLabel = 'modelos', squarePhotos = false, containPhotos = false } = Astro.props;
 ---
 <div class:list={["pc-catalog", { "pc-catalog--square-photos": squarePhotos, "pc-catalog--contain-photos": containPhotos }]}>
   <header class="pc-intro">
     <div class="container">
       <nav class="pc-breadcrumb" aria-label="Migas de pan">
-        <a href="/">Inicio</a><span aria-hidden="true">/</span><span aria-current="page">{breadcrumb}</span>
+        <a href="/">Inicio</a><span aria-hidden="true">/</span>
+        {breadcrumbParent && <><a href={breadcrumbParent.href}>{breadcrumbParent.label}</a><span aria-hidden="true">/</span></>}
+        <span aria-current="page">{breadcrumb}</span>
       </nav>
       <span class="pc-eyebrow">{eyebrow}</span>
       <div class="pc-intro__heading">
         <h1>{title}</h1>
         <p>{description}</p>
       </div>
+      {introAction && (
+        <div class="pc-intro__actions">
+          {introAction.quoteProduct ? (
+            <a href={introAction.href} class="pc-intro__action open-quote-trigger"
+               data-contact-cta data-product={introAction.quoteProduct}>{introAction.label}<span aria-hidden="true">↗</span></a>
+          ) : (
+            <a href={introAction.href} class="pc-intro__action">{introAction.label}<span aria-hidden="true">↘</span></a>
+          )}
+          <a class="pc-intro__secondary" href="#catalogo">Ver opciones <span aria-hidden="true">↓</span></a>
+        </div>
+      )}
     </div>
   </header>
 
@@ -98,6 +113,12 @@ const { title, eyebrow, description, breadcrumb, items, note, countLabel = 'mode
   .pc-intro__heading{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(16px,4vw,66px);align-items:end;margin-top:9px}
   .pc-intro h1{margin:0;max-width:830px;font:800 clamp(2.05rem,4.2vw,3.6rem)/1.05 var(--font-display);letter-spacing:-.055em;color:var(--color-dark);text-wrap:balance}
   .pc-intro p{margin:0 0 4px;color:var(--color-gray-600);font:400 clamp(14px,1.15vw,16px)/1.65 var(--font-body);max-width:560px}
+  .pc-intro__actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:18px}
+  .pc-intro__action{display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:44px;padding:10px 18px;border-radius:7px;background:#01488e;color:#fff;text-decoration:none;font:700 13px/1.35 var(--font-display)}
+  .pc-intro__action:hover{background:#002d59;color:#fff}
+  .pc-intro__secondary{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:9px 13px;color:#01488e;font:700 13px/1.35 var(--font-display);text-decoration:underline;text-underline-offset:3px}
+  .pc-intro__action:focus-visible,.pc-intro__secondary:focus-visible,.pc-breadcrumb a:focus-visible{outline:3px solid #75b2e8;outline-offset:3px}
+  @media(max-width:480px){.pc-intro__actions{align-items:stretch}.pc-intro__action{flex:1 1 190px}.pc-intro__secondary{flex:0 0 auto}}
   .pc-products{padding:0 0 clamp(44px,5vw,68px)}
   .pc-products__heading{border-top:1px solid var(--color-gray-200);padding:17px 0 19px;display:flex;align-items:baseline;gap:14px;flex-wrap:wrap}
   .pc-products__heading h2{margin:0;color:var(--color-dark);font:800 clamp(17px,1.7vw,22px)/1.2 var(--font-display);letter-spacing:-.03em}
