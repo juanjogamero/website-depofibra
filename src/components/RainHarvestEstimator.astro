@@ -9,6 +9,10 @@
   <span class="rain-estimator__eyebrow">CÁLCULO ORIENTATIVO · SIN REGISTRO</span>
   <h3 id="rain-estimator-title">¿Cuánta lluvia podrías recoger de una cubierta?</h3>
   <p>Introduce la superficie que vierte a canalones y una lluvia concreta de tu zona. El porcentaje de aprovechamiento representa una <strong>hipótesis editable</strong>, no una eficiencia garantizada.</p>
+  <noscript>
+    <p class="rain-estimator__caution">Este es un ejemplo fijo de cálculo. Para introducir tus propios datos y actualizar el resultado, necesitas JavaScript activado. Puedes consultar los depósitos y pedir presupuesto sin activarlo.</p>
+    <style is:inline>[data-rain-estimator] .rain-estimator__fields{display:none!important}</style>
+  </noscript>
   <div class="rain-estimator__fields">
     <label>Superficie captadora (m²)
       <input data-rain-area type="number" inputmode="decimal" min="1" max="200000" step="1" value="500" aria-describedby="rain-estimator-tip" />
