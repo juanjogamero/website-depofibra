@@ -1,0 +1,80 @@
+---
+/**
+ * Investigación SEO/GEO: necesidad específica de reserva para invernaderos.
+ * Propósito comercial: elegir un depósito PRFV, no ofertar instalaciones completas.
+ * Datos por modelo, precio y rutas deben verificarse antes de una oferta.
+ */
+import CategoryInterior from '../../../components/CategoryInterior.astro';
+
+const page = {
+  nav: 'depositos',
+  title: 'Depósitos de agua para invernaderos',
+  seoTitle: 'Depósitos de agua para invernaderos y riego | Depofibra',
+  canonicalPath: '/depositos/para-invernaderos/',
+  breadcrumb: 'Depósitos para invernaderos',
+  eyebrow: 'CULTIVO BAJO PLÁSTICO · RESERVA PARA RIEGO',
+  description: 'Depósitos de poliéster PRFV para reserva de agua en invernaderos. Compara verticales y horizontales, capacidad, accesos y transporte. Pide presupuesto.',
+  intro: 'Si gestionas un invernadero y necesitas almacenar agua entre aportaciones o turnos de riego, podemos estudiar depósitos de poliéster reforzado con fibra de vidrio (PRFV) de distintos formatos. Depofibra comercializa productos de fabricantes externos: no instala por defecto bombas, filtros ni equipos de fertirrigación. Para elegir una referencia útil hay que conocer el consumo del cultivo, cuándo llega el agua, dónde se instalará el depósito y el código postal de entrega.',
+  items: [
+    {
+      id: 'vertical-invernadero',
+      href: '/depositos/vertical-base-plana/',
+      name: 'Depósito vertical de base plana',
+      subtitle: 'Reserva fija en superficie',
+      image: '/images/depositos/vertical-base-plana/deposito-poliester-vertical-base-plana-blanco-escala-frontal.webp',
+      mediaCaption: 'Fotografía representativa de la familia; no corresponde a una instalación concreta',
+      tags: ['superficie', 'vertical'],
+      specification: 'VERTICAL · BASE PLANA',
+      quoteProduct: 'Depósito vertical de base plana para reserva de riego en invernadero',
+      detail: 'Compara el volumen con la autonomía que necesitas y revisa diámetro, altura exterior, base de apoyo y posición de conexiones. Existen fichas de 5.000, 10.000, 15.000, 20.000 y 30.000 litros como referencias de consulta, no como única gama disponible.'
+    },
+    {
+      id: 'horizontal-invernadero',
+      href: '/depositos/horizontal-con-cunas/',
+      name: 'Depósito horizontal con cunas',
+      subtitle: 'Superficie y altura limitada',
+      image: '/images/depositos/horizontal-con-cunas/deposito-poliester-horizontal-con-cunas-verde-vista-perspectiva.webp',
+      mediaCaption: 'Fotografía de referencia de depósito horizontal con apoyos',
+      tags: ['superficie', 'horizontal'],
+      specification: 'HORIZONTAL · CON APOYOS',
+      quoteProduct: 'Depósito horizontal con cunas para reserva de riego en invernadero',
+      detail: 'Puede estudiarse cuando hay espacio longitudinal y no conviene una unidad vertical alta. Se verifican longitud, cunas, acceso del transporte, bocas y base de apoyo para el modelo elegido.'
+    },
+    {
+      id: 'enterrable-invernadero',
+      href: '/depositos/horizontal-enterrable/',
+      name: 'Aljibe o depósito horizontal enterrable',
+      subtitle: 'Solo referencia apta para enterramiento',
+      image: '/images/depositos/horizontal-enterrable/deposito-poliester-horizontal-enterrable-gris-registro-lateral.webp',
+      mediaCaption: 'Fotografía representativa de familia enterrable; requiere proyecto de instalación',
+      tags: ['enterrable', 'horizontal'],
+      specification: 'ENTERRABLE · BAJO PROYECTO',
+      quoteProduct: 'Aljibe de poliéster enterrable para invernadero',
+      detail: 'Si el terreno no permite ocupar superficie, se estudia una referencia específicamente enterrable, revisando nivel freático, cargas, accesos y condiciones del fabricante. No se puede enterrar un depósito de superficie por defecto.'
+    }
+  ],
+  note: 'La elección depende del modelo, del agua y de la logística. No se incluyen por defecto proyecto hidráulico, fertirrigación, tratamiento, filtrado, bombas, tuberías ni montaje. Las fotos son representativas. El transporte estándar no incluye descarga.',
+  guideTitle: 'Cómo calcular la reserva de agua de tu invernadero',
+  guideDescription: 'Esta página se centra en el almacenamiento que necesita una explotación, no en la programación agronómica de riego. La capacidad no se decide por una cifra universal de litros por hectárea.',
+  guideRows: [
+    { title: 'Consumo entre dos aportaciones de agua', detail: 'Anota cuántos litros consume realmente la instalación o cada sector, cuándo se puede reponer agua y cuánto dura el intervalo más desfavorable. Calcula la autonomía con tu técnico de riego y un margen justificado, sin confundir la capacidad nominal con el volumen útil.' },
+    { title: 'Origen y tipo de agua que almacenarás', detail: 'Indica si llega de una comunidad de regantes, pozo u otra fuente autorizada. La compatibilidad con el líquido, su calidad, tratamiento y necesidades de limpieza se comprobarán para cada referencia. No se garantiza aptitud para fertilizantes concentrados ni agua de consumo.' },
+    { title: 'Espacio disponible y configuración', detail: 'Mide altura, anchura de portones, superficie libre y distancia hasta las tomas de riego. Un vertical de base plana y un horizontal con cunas tienen necesidades diferentes de apoyo y acceso.' },
+    { title: 'Volúmenes y alternativas', detail: 'El catálogo general abarca 100 a 60.000 litros según familia y modelo. Para una explotación concreta puedes comparar 5.000, 10.000, 15.000, 20.000 o 30.000 litros y estudiar otras referencias. Varias unidades requieren un proyecto de conexión y comparación económica real.' },
+    { title: 'Transporte, descarga y presupuesto', detail: 'El diámetro exterior y el destino pueden condicionar el porte; el transporte estándar no incluye descarga. Facilita código postal, accesos, medios disponibles y volumen aproximado para estudiar la viabilidad antes de cotizar.' }
+  ],
+  faqs: [
+    { question: '¿Qué depósito necesito para un invernadero de una hectárea?', answer: 'La superficie sola no permite decidir los litros. Importan el cultivo, el consumo real, el caudal disponible y los días u horas entre reposiciones. Con esos datos se estudia el volumen y después el depósito que puede entregarse e instalarse.' },
+    { question: '¿Es mejor un depósito vertical u horizontal?', answer: 'Depende del espacio y de la altura libre. Un vertical de base plana exige una base adecuada y comprobar el diámetro y la altura; un horizontal con cunas exige longitud y apoyos específicos. Compara las cotas del modelo real.' },
+    { question: '¿Puedo almacenar agua con fertilizante mezclado?', answer: 'No debe suponerse. Antes de ofertar una referencia hay que conocer qué sustancias, concentraciones y temperaturas estarán en contacto con el depósito y comprobar documentalmente la compatibilidad con fabricante y materiales.' },
+    { question: '¿Podéis presupuestar 20.000 o 30.000 litros?', answer: 'Existen fichas de estas capacidades dentro de determinadas familias. Se debe confirmar referencia, dimensiones, usos, portes y posibilidades reales de suministro antes de ofrecer un precio.' },
+    { question: '¿Incluís bomba, filtros y sistema de riego?', answer: 'No se consideran incluidos por defecto. Depofibra comercializa depósitos de fabricantes externos; cualquier accesorio o servicio adicional solo se incluye si queda expresamente confirmado en el presupuesto.' },
+    { question: '¿Qué datos envío para pedir precio?', answer: 'Basta con indicar capacidad aproximada o consumo entre turnos, uso del agua, municipio/código postal y si hay obstáculos para el transporte o la descarga. Las conexiones y otros detalles se concretan al elegir la referencia.' }
+  ]
+};
+---
+<CategoryInterior {...page}>
+  <p slot="related-destinations" class="body-lg">
+    Compara también los <a href="/depositos/para-riego/">depósitos para riego agrícola</a> y, si ya conoces el volumen, las fichas de <a href="/depositos/vertical-base-plana/5000-litros/">5.000</a>, <a href="/depositos/vertical-base-plana/10000-litros/">10.000</a>, <a href="/depositos/vertical-base-plana/15000-litros/">15.000</a>, <a href="/depositos/vertical-base-plana/20000-litros/">20.000</a> y <a href="/depositos/vertical-base-plana/30000-litros/">30.000 litros</a>. Para una reserva mayor, estudia las <a href="/depositos/gran-capacidad/">alternativas de gran capacidad</a>. Son referencias orientativas y no sustituyen la comprobación de la ficha vigente y de los costes de entrega.
+  </p>
+</CategoryInterior>
