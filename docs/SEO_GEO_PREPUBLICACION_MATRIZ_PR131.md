@@ -42,3 +42,17 @@ PR única candidata: https://github.com/juanjogamero/website-depofibra/pull/131,
 **Drive:** en turnos precedentes y al comienzo de esta continuación, el conector de Google Drive devuelve `403 PERMISSION_DENIED` en la escritura. Sincronizar la presente matriz y el estado de CI al registro maestro, manual SEO, radar externo, índice y panel T-110 cuando vuelva el permiso; verificar lectura. Este fichero permite continuidad, no suple un registro maestro actualizado.
 
 **Decisión editorial RECOMENDADA, aún NO aprobada:** priorizar mejoras de capacidad, lluvia e invernaderos con prueba comercial; retener la página de fosa rural como candidata técnica hasta comprobar documentos y posible servicio por modelo. Sin publicidad pagada, compras ni contacto preventivo con proveedor sin petición de Dirección.
+
+
+## 6. Cabeceras comerciales y SEO de navegación (01/12/2026)
+
+**Resultado técnico en DRAFT #131, no publicado**. Se añaden `introAction` y `breadcrumbParent` opcionales a CategoryInterior/CategoryCatalog, sin alterar la cabecera de las demás categorías. Se aplican solo a /depositos/para-invernaderos/, /fosas-septicas/para-casas-de-campo/ y /depositos/agua-de-lluvia/. Las dos primeras ofrecen CTA visible en el primer tramo de lectura (modal activo; fallback sin JS a Contacto, con producto precargado). El de invernadero se clasifica expresamente como «Depósito», no «Otra consulta»; el de fosa como «Fosa séptica». El acceso de lluvia desciende a la calculadora existente `#calculadora-lluvia`, con margen de scroll para cabecera fija. En las tres se muestra la miga padre para volver a la categoría comercial.
+
+Los datos estructurados `BreadcrumbList` reproducen exclusivamente los niveles visibles Inicio → categoría → página y sus URLs canónicas; no inventan producto, precio, disponibilidad ni certificaciones. Fuente externa normativa SEO: https://developers.google.com/search/docs/appearance/structured-data/breadcrumb?hl=es (criterios Google Search Central, consultados 01/12/2026). Los datos estructurados no garantizan resultados enriquecidos.
+
+**Pruebas verificadas en commit de código `c115880f3d219ca07d897a1335275020300c4cb2`:**
+- GitHub Actions `Verificar SEO sin publicar` run **46653817855 COMPLETED SUCCESS**.
+- GitHub Actions `QA navegador de solicitudes de presupuesto (sin envíos)` run **46653817852 COMPLETED SUCCESS**. Prueba producto y categoría del formulario en JS ON, navegación a Contacto con JS OFF, enlace a la calculadora, miga padre, tres elementos estructurados y sin envíos comerciales. Capturas QA generadas para 390 y 1366 px, sin modificaciones públicas.
+- Artefacto de cinco capturas `depofibra-qa-nichos-responsive`, ID **15492186132**, retención 7 días; revisadas capturas y CTA visible en invernaderos/fosas móvil y escritorio. Capturas Chromium emulado; teléfono físico sigue pendiente.
+
+**Estado comercial sin cambios:** NO se ha validado oferta actual, precio, porte, descarga o margen por referencia; fosas necesitan ficha y documentación de conformidad por SKU y condiciones aplicables a vertido. No se crean campañas ni operaciones CRM. PR#131 DRAFT, main y depofibra.com sin modificación; gate REG-0183 sigue vigente hasta revisión 16/12/2026 10:00 Europa/Madrid y aprobación expresa. El intento de actualizar registro maestro Drive en esta fase devuelve otra vez `403 PERMISSION_DENIED`; sincronización pendiente y no se declara realizada.
