@@ -509,7 +509,7 @@ try {
     const first = noJsPage.locator('a.pc-product__quote').first();
     assert.equal(await first.count(), 1, 'CTA de tarjeta debe ser un enlace sin JS en ' + route);
     const target = await first.getAttribute('href');
-    assert.match(target || '', /^\\/contacto\\/\\?producto=/, 'Fallback de contacto por producto en ' + route);
+    assert.ok((target || '').startsWith('/contacto/?producto='), 'Fallback de contacto por producto en ' + route);
     assert.equal(await first.getAttribute('data-contact-cta'), '', 'Marca de fallback explícita');
     const expectedProduct = new URL(target, base).searchParams.get('producto');
     await first.click();
