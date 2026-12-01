@@ -58,7 +58,7 @@ const waHref = waNumber ? `https://wa.me/${waNumber}?text=${encodeURIComponent(w
             <div><span>Instalación</span><strong>En superficie</strong></div>
           </div>
           <div class="cap-actions">
-            <button class="cap-btn cap-btn--primary open-quote-trigger" type="button" data-product={`Depósito vertical de base plana de ${formatNumber(landing.liters)} litros`} data-note={`Capacidad solicitada: ${formatNumber(landing.liters)} litros (${landing.cubicMeters} m³). Indica uso previsto, localidad y código postal para estudiar el transporte.`}>Pedir presupuesto de {formatNumber(landing.liters)} L <span aria-hidden="true">↗</span></button>
+            <a class="cap-btn cap-btn--primary open-quote-trigger" href={contactHref} data-contact-cta data-product={`Depósito vertical de base plana de ${formatNumber(landing.liters)} litros`} data-note={`Capacidad solicitada: ${formatNumber(landing.liters)} litros (${landing.cubicMeters} m³). Indica uso previsto, localidad y código postal para estudiar el transporte.`}>Pedir presupuesto de {formatNumber(landing.liters)} L <span aria-hidden="true">↗</span></a>
             <a class="cap-btn cap-btn--secondary" href={waHref} target={waNumber ? '_blank' : undefined} rel={waNumber ? 'noopener noreferrer' : undefined}>Consultar por WhatsApp <span aria-hidden="true">↗</span></a>
           </div>
           <p class="cap-small">Presupuesto sujeto a modelo, uso y lugar de entrega. Transporte estándar sin descarga incluida.</p>
