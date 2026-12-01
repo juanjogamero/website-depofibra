@@ -466,6 +466,7 @@ try {
     console.log('PASS: /depositos/ capacidades antes de catálogo y link real 5.000 L a ' + width + ' px.');
   }
 
+  {
   // Gate de lanzamiento parcial A+B: URL de lluvia existente, sin páginas nuevas.
   const rainQa = await newQaPage({ analytics: false, mobile: true, consentChosen: true });
   await rainQa.page.goto(base + '/depositos/agua-de-lluvia/', { waitUntil: 'load' });
@@ -528,6 +529,8 @@ try {
   assert.equal(new URL(noJsPage.url()).searchParams.get('producto'), fallbackProduct);
   await noJsContext.close();
   console.log('PASS: CTA de catálogo con y sin JavaScript y barra móvil no obstructiva.');
+
+  }
 
 } finally {
   await browser.close();
