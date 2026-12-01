@@ -578,6 +578,23 @@ try {
     assert.equal(await qaHero.page.locator('#quoteProduct').inputValue(), testCase.category,
       'El CTA no debe clasificarse como Otra consulta');
     assert.equal(await qaHero.page.locator('#quoteDetails').inputValue(), '', 'Observaciones del visitante vacías');
+    assert.equal(await qaHero.page.locator('#quoteMore').evaluate(el => el.open), true,
+      'Mostrar preguntas opcionales sin bloquear la solicitud');
+    const prompt = await qaHero.page.locator('label[for="quoteDetails"]').textContent();
+    assert.match(prompt, testCase.category === 'Depósito' ? /consumo entre turnos/ : /Ocupación de la vivienda/,
+      'Orientar a una consulta técnicamente útil según necesidad');
+    const quoteInput = qaHero.page.locator('#quoteDetails');
+    assert.notEqual(await quoteInput.getAttribute('required'), '', 'El detalle no debe convertirse en obligatorio');
+    assert.equal(await qaHero.page.locator('#quotePostal').getAttribute('required'), null,
+      'No elevar barreras añadiendo obligaciones de CP');
+    // La orientación aparece como placeholder, nunca como declaración escrita por el cliente.
+    assert.equal(await quoteInput.inputValue(), '');
+    await quoteInput.fill('QA ficticia: detalle escrito voluntariamente por cliente de prueba');
+    await qaHero.page.keyboard.press('Escape');
+    await qaHero.page.locator('.pc-intro__actions .pc-intro__action').click();
+    assert.equal(await quoteInput.inputValue(), 'QA ficticia: detalle escrito voluntariamente por cliente de prueba',
+      'Cambiar/cerrar el modal no debe borrar información del visitante');
+    await quoteInput.fill('');
     assert.equal(qaHero.submitted.length, 0, 'No envía presupuesto sin completar formulario');
     await qaHero.context.close();
 
@@ -616,6 +633,15 @@ try {
   });
   assert.equal(await jump.page.locator('#calculadora-lluvia [data-rain-output]').count(), 1);
   assert.equal(jump.submitted.length, 0, 'El salto al estimador no envía datos');
+  const rainOffer = jump.page.locator('#calculadora-lluvia a[data-contact-cta]');
+  assert.equal(await rainOffer.count(), 1);
+  await rainOffer.click();
+  assert.equal(await jump.page.locator('#quoteMore').evaluate(el => el.open), true,
+    'La consulta de pluviales pide opcionalmente los datos útiles');
+  assert.match(await jump.page.locator('label[for="quoteDetails"]').textContent(), /origen de la lluvia/);
+  assert.equal(await jump.page.locator('#quoteDetails').inputValue(), '',
+    'Los valores de la calculadora no se copian al formulario sin intervención del visitante');
+  assert.equal(jump.submitted.length, 0);
   await jump.context.close();
   console.log('PASS: acceso visible al estimador de lluvia y regreso a categoría principal.');
 
