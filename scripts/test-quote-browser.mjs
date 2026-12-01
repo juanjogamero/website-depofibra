@@ -549,6 +549,60 @@ try {
     console.log('PASS: CTA con JS abre modal y mantiene contexto comercial limpio en ' + route);
   }
 
+  // Puerta comercial superior: presupuesto directo en landings y acceso real a calculadora.
+  const heroCases = [
+    { route: '/depositos/para-invernaderos/', parent: '/depositos/', product: 'Reserva de agua para invernadero' },
+    { route: '/fosas-septicas/para-casas-de-campo/', parent: '/fosas-septicas/', product: 'Fosa para vivienda rural' },
+  ];
+  for (const testCase of heroCases) {
+    const qaHero = await newQaPage({ mobile: true, consentChosen: true });
+    await qaHero.page.goto(base + testCase.route, { waitUntil: 'load' });
+    assert.equal(await qaHero.page.locator('.pc-breadcrumb a[href="' + testCase.parent + '"]').count(), 1,
+      'Debe poder volver a la categoría principal');
+    const hero = qaHero.page.locator('.pc-intro__actions .pc-intro__action');
+    assert.equal(await hero.count(), 1, 'CTA comercial visible en cabecera de ' + testCase.route);
+    assert.equal(await hero.getAttribute('data-product'), testCase.product);
+    assert.equal(await hero.getAttribute('data-note'), null, 'No introducir notas no solicitadas');
+    await hero.click();
+    assert.equal(await qaHero.page.locator('#quoteModal').getAttribute('aria-hidden'), 'false',
+      'CTA de cabecera debe abrir el formulario');
+    assert.equal(await qaHero.page.locator('#quoteReference').inputValue(), testCase.product);
+    assert.equal(await qaHero.page.locator('#quoteDetails').inputValue(), '', 'Observaciones del visitante vacías');
+    assert.equal(qaHero.submitted.length, 0, 'No envía presupuesto sin completar formulario');
+    await qaHero.context.close();
+
+    const noJs = await browser.newContext({ viewport: { width: 390, height: 844 }, javaScriptEnabled: false });
+    await noJs.route('**/*', req => {
+      const url = new URL(req.request().url());
+      return url.origin === base ? req.continue() : req.abort();
+    });
+    const page = await noJs.newPage();
+    await page.goto(base + testCase.route, { waitUntil: 'domcontentloaded' });
+    const fallback = page.locator('.pc-intro__actions .pc-intro__action');
+    await fallback.click();
+    await page.waitForURL('**/contacto/?producto=*', { timeout: 8000 });
+    assert.equal(new URL(page.url()).searchParams.get('producto'), testCase.product,
+      'Sin JS el CTA superior conserva el producto');
+    await noJs.close();
+    console.log('PASS: CTA cabecera + vuelta a categoría con y sin JS ' + testCase.route);
+  }
+  const jump = await newQaPage({ mobile: true, consentChosen: true });
+  await jump.page.goto(base + '/depositos/agua-de-lluvia/', { waitUntil: 'load' });
+  assert.equal(await jump.page.locator('.pc-breadcrumb a[href="/depositos/"]').count(), 1);
+  const jumpLink = jump.page.locator('.pc-intro__actions .pc-intro__action');
+  assert.equal(await jumpLink.getAttribute('href'), '#calculadora-lluvia');
+  await jumpLink.click();
+  await jump.page.waitForFunction(() => {
+    const item = document.getElementById('calculadora-lluvia');
+    if (!item) return false;
+    const rect = item.getBoundingClientRect();
+    return location.hash === '#calculadora-lluvia' && rect.top < innerHeight && rect.bottom > 0;
+  });
+  assert.equal(await jump.page.locator('#calculadora-lluvia [data-rain-output]').count(), 1);
+  assert.equal(jump.submitted.length, 0, 'El salto al estimador no envía datos');
+  await jump.context.close();
+  console.log('PASS: acceso visible al estimador de lluvia y regreso a categoría principal.');
+
   // Evidencia visual privada de la versión integrada: capturas de navegador
   // sin datos reales y con todas las peticiones a terceros bloqueadas.
   await mkdir('qa-artifacts', { recursive: true });
