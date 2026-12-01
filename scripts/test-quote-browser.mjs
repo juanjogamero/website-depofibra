@@ -407,6 +407,15 @@ try {
           && capacities.getBoundingClientRect().bottom <= families.getBoundingClientRect().top + 2,
         h1Count: document.querySelectorAll('h1').length,
         sectionCount: document.querySelectorAll('#por-capacidad').length,
+        familyCards: families?.querySelectorAll('article.pc-product').length || 0,
+        featuredBadges: families?.querySelectorAll('.pc-product__featured').length || 0,
+        structuredFamilyCount: Array.from(document.querySelectorAll('script[type="application/ld+json"]'))
+          .map(script => {
+            try { return JSON.parse(script.textContent || '{}'); } catch { return null; }
+          })
+          .find(item => item?.['@type'] === 'CollectionPage'
+            && item?.mainEntity?.['@type'] === 'ItemList')
+          ?.mainEntity?.itemListElement?.length || 0,
         linkCount: links.length,
         firstHref: links[0]?.getAttribute('href'),
         firstMinHeight: links[0] ? getComputedStyle(links[0]).minHeight : null,
@@ -418,6 +427,9 @@ try {
       width + ' px: capacidades deben seguir a intro y preceder visualmente al catálogo: ' + JSON.stringify(check));
     assert.equal(check.h1Count, 1, width + ' px: H1 único');
     assert.equal(check.sectionCount, 1, width + ' px: selector único');
+    assert.equal(check.familyCards, 6, width + ' px: seis familias intactas');
+    assert.equal(check.structuredFamilyCount, 6, width + ' px: ItemList conserva seis familias');
+    assert.equal(check.featuredBadges, 0, width + ' px: no mostrar Más consultado sin evidencia');
     assert.equal(check.linkCount, 6, width + ' px: cinco fichas + familia completa');
     assert.equal(check.firstHref, '/depositos/vertical-base-plana/5000-litros/');
     assert.equal(check.firstMinHeight, '44px', width + ' px: superficie táctil de 44px');
