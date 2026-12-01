@@ -1099,10 +1099,10 @@ for (const [route, heading, productHref] of nicheLandings) {
   const file = targetFile(route);
   if (!file) { errors.push('Piloto SEO: no se genera ' + route); continue; }
   const html = content(file);
-  if (!html.includes(heading) || !/<h1\\b/i.test(html)) errors.push('Piloto SEO: falta H1 propio en ' + route);
+  if (!html.includes(heading) || !/<h1\b/i.test(html)) errors.push('Piloto SEO: falta H1 propio en ' + route);
   if (!html.includes('https://depofibra.com' + route)) errors.push('Piloto SEO: falta URL canónica en ' + route);
   if (!html.includes('href="' + productHref + '"')) errors.push('Piloto SEO: falta enlace a familia en ' + route);
-  if (!html.includes('fabricantes externos') || !html.includes('no incluye descarga')) {
+  if (!html.includes('fabricantes externos') || !/no incluye descarg/i.test(html)) {
     errors.push('Piloto SEO: faltan límites comerciales/descarga en ' + route);
   }
   if (!html.includes('open-quote-trigger') || !html.includes('data-product=')) {
