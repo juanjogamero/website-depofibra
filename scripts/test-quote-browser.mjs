@@ -128,6 +128,45 @@ try {
     await next.context.close();
     console.log('PASS: ' + route + ' CTA principal y ' + capacity + ' L con origen limpio (' + (mobile ? 'móvil' : 'escritorio') + ').');
   }
+  // SEO P1: las consultas de cotas son accesibles con JS y con enlace real sin JS.
+  // Los valores históricos solo son contexto de solicitud; nunca ficha confirmada.
+  for (const liters of [5000, 10000, 15000]) {
+    const route = '/depositos/vertical-base-plana/' + liters + '-litros/';
+    const current = await newQaPage({ mobile: true });
+    await current.page.goto(base + route, { waitUntil: 'domcontentloaded' });
+    const dimensions = current.page.locator('a.cap-measure-cta.open-quote-trigger').first();
+    assert.equal(await dimensions.count(), 1, 'Enlace de consulta de cota en ' + route);
+    const href = await dimensions.getAttribute('href');
+    assert.ok(href?.startsWith('/contacto/?producto='), 'Destino alternativo real para ' + route);
+    assert.equal(await dimensions.getAttribute('data-contact-measures'), '',
+      'Marcar explícitamente los enlaces de consulta de cotas');
+    assert.equal(await current.page.locator('.cap-price-guide a[href="/depositos/precios/"]').count(), 1,
+      'La comparación de precios debe enlazar a la página comercial ya existente');
+    await dimensions.click();
+    assert.equal(await current.page.locator('#quoteModal').getAttribute('aria-hidden'), 'false',
+      'Al activar el enlace se abre el formulario sin navegación');
+    assert.match(await current.page.locator('#quoteReference').inputValue(), new RegExp(
+      liters.toLocaleString('es-ES').replace('.', '\\.') + ' litros'));
+    assert.match(await current.page.locator('#quoteDetails').inputValue(), /orientativa/i,
+      'No presentar las dimensiones históricas como confirmadas');
+    assert.equal(current.submitted.length, 0, 'No hay correos enviados por las pruebas');
+    await current.context.close();
+
+    const off = await browser.newContext({ viewport: { width: 1280, height: 900 }, javaScriptEnabled: false });
+    await off.route('**/*', req => {
+      const url = new URL(req.request().url());
+      return url.origin === base ? req.continue() : req.abort();
+    });
+    const tab = await off.newPage();
+    await tab.goto(base + route, { waitUntil: 'domcontentloaded' });
+    await tab.locator('a.cap-measure-cta').first().click();
+    await tab.waitForURL('**/contacto/?producto=*', { timeout: 8000 });
+    assert.ok(new URL(tab.url()).searchParams.get('capacidad')?.includes(String(liters) + ' litros'),
+      'Con JavaScript inactivo, contacto debe conservar la capacidad solicitada');
+    await off.close();
+    console.log('PASS: SEO P1 y consulta accesible de cotas ' + liters + ' L, sin envíos.');
+  }
+
 } finally {
   await browser.close();
 }
