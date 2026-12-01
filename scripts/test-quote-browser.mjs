@@ -557,6 +557,18 @@ try {
     await evidence.page.setViewportSize({ width, height: width < 769 ? 844 : 900 });
     for (const route of ['/depositos/para-invernaderos/', '/fosas-septicas/para-casas-de-campo/']) {
       await evidence.page.goto(base + route, { waitUntil: 'load' });
+      const photos = await evidence.page.locator('.pc-product__photo img').evaluateAll(async images => {
+        await Promise.all(images.slice(0, 2).map(image => image.decode().catch(() => null)));
+        return images.slice(0, 2).map(image => ({
+          src: image.getAttribute('src'),
+          complete: image.complete,
+          width: image.naturalWidth,
+          height: image.naturalHeight,
+        }));
+      });
+      assert.equal(photos.length, 2, width + ' px: dos imágenes principales presentes ' + route);
+      assert.ok(photos.every(photo => photo.complete && photo.width > 0 && photo.height > 0),
+        width + ' px: las imágenes de familias deben decodificarse y verse, no solo existir: ' + JSON.stringify(photos));
       const overflow = await evidence.page.evaluate(() => ({
         viewport: window.innerWidth,
         total: document.documentElement.scrollWidth,
