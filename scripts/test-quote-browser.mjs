@@ -567,6 +567,8 @@ try {
     assert.equal(await qaHero.page.locator('#quoteModal').getAttribute('aria-hidden'), 'false',
       'CTA de cabecera debe abrir el formulario');
     assert.equal(await qaHero.page.locator('#quoteReference').inputValue(), testCase.product);
+    assert.equal(await qaHero.page.locator('#quoteProduct').inputValue(), testCase.category,
+      'El CTA no debe clasificarse como Otra consulta');
     assert.equal(await qaHero.page.locator('#quoteDetails').inputValue(), '', 'Observaciones del visitante vacías');
     assert.equal(qaHero.submitted.length, 0, 'No envía presupuesto sin completar formulario');
     await qaHero.context.close();
