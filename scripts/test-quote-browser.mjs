@@ -320,6 +320,71 @@ try {
   }
   await noJsContext.close();
   console.log('PASS: cinco CTA SEO se activan con teclado sin JavaScript y conservan producto.');
+
+  // QA TACTIL REAL EN CHROMIUM: simula toque de dedo sin forzar clic ni
+  // ejecutar analítica o envíos. No sustituye una revisión en dispositivo físico.
+  const touchRoutes = [
+    '/depositos/',
+    '/depositos/precios/',
+    '/depositos/gran-capacidad/',
+    '/depositos/a-medida/',
+    '/depositos/vertical-base-plana/10000-litros/',
+  ];
+  for (const width of [360, 390]) {
+    const height = width === 360 ? 780 : 844;
+    for (const jsEnabled of [false, true]) {
+      const touchContext = await browser.newContext({
+        isMobile: true,
+        hasTouch: true,
+        deviceScaleFactor: 1,
+        javaScriptEnabled: jsEnabled,
+        reducedMotion: 'reduce',
+        viewport: { width, height }
+      });
+      // Sin peticiones externas, ni siquiera a FormSubmit simulado.
+      await touchContext.route('**/*', route => {
+        const url = new URL(route.request().url());
+        return url.origin === base ? route.continue() : route.abort();
+      });
+      const touchPage = await touchContext.newPage();
+      for (const route of touchRoutes) {
+        await touchPage.goto(base + route, { waitUntil: 'domcontentloaded' });
+        const cta = touchPage.locator('a.open-quote-trigger[data-contact-cta]').first();
+        assert.equal(await cta.count(), 1, 'CTA táctil con enlace HTML: ' + route);
+        // Scroll instantáneo para que la barra móvil fija no tape el CTA;
+        // NO se usa force:true y la comprobación hit-test es previa al toque.
+        const area = await cta.evaluate(el => {
+          el.scrollIntoView({ block: 'center', inline: 'nearest', behavior: 'instant' });
+          const r = el.getBoundingClientRect();
+          return { x: r.x + r.width / 2, y: r.y + r.height / 2, w: r.width, h: r.height };
+        });
+        assert.ok(area.w >= 40 && area.h >= 32, width + ' px: tamaño táctil insuficiente en ' + route);
+        assert.ok(area.y >= 0 && area.y < height, width + ' px: CTA fuera de pantalla en ' + route);
+        const hit = await touchPage.evaluate(({x,y}) => {
+          const element = document.elementFromPoint(x,y);
+          const a = element?.closest('a');
+          return { linkHref: a?.getAttribute('href') || null, nodeName: element?.tagName || null };
+        }, area);
+        assert.equal(hit.linkHref, await cta.getAttribute('href'),
+          width + ' px: un elemento intercepta el toque en ' + route + ' (' + JSON.stringify(hit) + ')');
+        await touchPage.touchscreen.tap(area.x, area.y);
+        if (jsEnabled) {
+          await touchPage.waitForFunction(() => document.getElementById('quoteModal')?.getAttribute('aria-hidden') === 'false',
+            null, { timeout: 5000 });
+          assert.equal(new URL(touchPage.url()).pathname, route, 'El toque debe abrir el modal, no navegar: ' + route);
+          assert.match(await touchPage.locator('#quoteReference').inputValue(), /[Dd]epósito/,
+            route + ': la referencia del producto se conserva');
+          await touchPage.locator('#quoteCloseBtn').click();
+        } else {
+          await touchPage.waitForURL(url => url.pathname === '/contacto/' && !!url.searchParams.get('producto'),
+            { timeout: 8000 });
+          assert.ok(new URL(touchPage.url()).searchParams.get('producto'), route + ': conserva producto sin JS');
+        }
+      }
+      await touchContext.close();
+      console.log('PASS: cinco rutas, toque real emulado ' + width + 'px, JavaScript ' + (jsEnabled ? 'ON' : 'OFF') + ', cero envíos.');
+    }
+  }
 } finally {
   await browser.close();
 }
