@@ -1090,6 +1090,46 @@ for (const [route, commercialText] of commercialGuideBridges) {
     errors.push('SEO guías comerciales: conservar contacto y CTA en ' + route);
   }
 }
+// SEO/GEO: las fichas de 5/10/15 mil son fichas informativas de consulta,
+// no ofertas con PVP, stock o dimensión de fabricante todavía sin verificar.
+for (const liters of [5000, 10000, 15000]) {
+  const pagePath = '/depositos/vertical-base-plana/' + liters + '-litros/';
+  const file = targetFile(pagePath);
+  if (!file) { errors.push('SEO P1: falta landing ' + pagePath); continue; }
+  const html = content(file);
+  const canonicalUrl = 'https://depofibra.com' + pagePath;
+  const nodes = jsonLdNodes(file);
+  const crumb = nodes.find(node => node['@type'] === 'BreadcrumbList');
+  const webpage = nodes.find(node => node['@type'] === 'WebPage' && node.url === canonicalUrl);
+  const trail = crumb?.itemListElement ?? [];
+  if (crumb?.['@id'] !== canonicalUrl + '#breadcrumb' ||
+      trail.length !== 4 || trail[3]?.item !== canonicalUrl) {
+    errors.push('SEO P1: breadcrumb estructurado inconsistente ' + pagePath);
+  }
+  if (!webpage || webpage['@id'] !== canonicalUrl + '#webpage' ||
+      webpage.breadcrumb?.['@id'] !== canonicalUrl + '#breadcrumb' ||
+      webpage.isPartOf?.['@id'] !== 'https://depofibra.com/#website' ||
+      webpage.publisher?.['@id'] !== 'https://depofibra.com/#organization') {
+    errors.push('SEO/GEO P1: ficha sin entidad y origen canónico consistente ' + pagePath);
+  }
+  if (JSON.stringify(nodes).includes('demo.depofibra.com')) {
+    errors.push('SEO/GEO P1: no insertar dominio de pruebas en JSON-LD ' + pagePath);
+  }
+  if (!html.includes('href="/depositos/precios/"') ||
+      !html.includes('href="/depositos/vertical-base-plana/"')) {
+    errors.push('SEO P1: falta enlace a precios y familia comercial ' + pagePath);
+  }
+  if (!html.includes('class="cap-measure-cta open-quote-trigger"') ||
+      !html.includes('data-contact-measures') ||
+      !html.includes('href="/contacto/?producto=')) {
+    errors.push('CRO P1: cotas no consultables como enlace real ' + pagePath);
+  }
+  if (nodes.some(node => node['@type'] === 'Product' || node['@type'] === 'Offer' ||
+      (node.offers && JSON.stringify(node.offers).includes('InStock')))) {
+    errors.push('SEO P1: oferta/producto no acreditado en datos estructurados ' + pagePath);
+  }
+}
+
 const counts = `${htmlFiles.length} HTML, ${checkedLinks} enlaces internos, ${checkedFragments} anclas, ${checkedMediaAssets} referencias de imágenes locales, ${checkedSitemapUrls} URLs del sitemap`;
 if (errors.length) {
   console.error(`ERROR en la auditoría de enlaces (${counts}):\n` + errors.map(e => ' - ' + e).join('\n'));
