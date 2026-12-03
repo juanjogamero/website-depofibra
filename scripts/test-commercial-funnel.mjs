@@ -346,3 +346,22 @@ test('Selector de capacidades precede al catálogo de familias, sin duplicados n
   assert.match(html, /"@type":"ItemList"/, 'Datos estructurados conservados');
   assert.equal((html.match(/<main(?:\s|>)/gi) || []).length, 1, 'Una región main');
 });
+
+
+test('Las fichas por capacidad enlazan las guías comerciales sin sustituir el CTA', () => {
+  for (const liters of [5000, 10000, 15000, 20000, 30000]) {
+    const route = '/depositos/vertical-base-plana/' + liters + '-litros/';
+    const html = compiledHtml(route);
+    const reading = html.match(/<div\b[^>]*class=["'][^"']*\bcap-reading\b[^"']*["'][^>]*>([\s\S]*?)<\/div>/i);
+    assert.ok(reading, route + ': bloque de lectura comercial');
+    assert.equal((reading[1].match(/href=["']\/depositos\/precios\/["']/g) || []).length, 1, route);
+    assert.equal((reading[1].match(/href=["']\/depositos\/gran-capacidad\/["']/g) || []).length, liters >= 20000 ? 1 : 0, route);
+    assert.ok([...html.matchAll(/<a\b[^>]*>/gi)].some(m => /data-contact-cta/.test(m[0]) && /href=["']\/contacto\/\?producto=/.test(m[0])), route + ': conserva CTA directo');
+  }
+  const made = compiledHtml('/depositos/a-medida/');
+  assert.match(made, /<a\b[^>]*href=["']\/depositos\/precios\/["'][^>]*>qué determina el precio de un depósito de poliéster<\/a>/i);
+  const prices = compiledHtml('/depositos/precios/');
+  assert.match(prices, /Elige una capacidad y solicita un presupuesto para tu instalación/);
+  assert.match(prices, /El transporte estándar no incluye descarga/);
+  assert.match(prices, /validez del presupuesto/);
+});

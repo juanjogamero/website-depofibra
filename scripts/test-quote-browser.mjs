@@ -8,6 +8,7 @@
  * node scripts/test-quote-browser.mjs
  */
 import assert from 'node:assert/strict';
+import { execFileSync } from 'node:child_process';
 import { chromium } from 'playwright';
 
 const base = 'http://127.0.0.1:4321';
@@ -465,6 +466,77 @@ try {
     await categoryQa.context.close();
     console.log('PASS: /depositos/ capacidades antes de catálogo y link real 5.000 L a ' + width + ' px.');
   }
+
+  // QA de enlaces comerciales del laboratorio #134. No modifica ni envía datos.
+  // Se comprueban los destinos y el CTA directo en HTML servido por Astro.
+  for (const width of [360, 1280]) {
+    const linkQa = await newQaPage({ mobile: width === 360, consentChosen: true });
+    try {
+      await linkQa.page.setViewportSize({ width, height: width === 360 ? 800 : 900 });
+      const prices = '/depositos/precios/';
+      const large = '/depositos/gran-capacidad/';
+      const custom = '/depositos/a-medida/';
+      const visit = async route => {
+        const response = await linkQa.page.goto(base + route, { waitUntil: 'domcontentloaded' });
+        assert.ok(response?.ok(), 'HTTP correcto: ' + route);
+        assert.equal(new URL(linkQa.page.url()).pathname, route, 'Destino esperado: ' + route);
+      };
+      const follow = async (selector, destination) => {
+        const link = linkQa.page.locator(selector);
+        assert.equal(await link.count(), 1, 'Enlace único: ' + selector);
+        assert.ok(await link.isVisible(), 'Enlace visible: ' + selector);
+        const responsePromise = linkQa.page.waitForResponse(response =>
+          response.request().isNavigationRequest()
+          && new URL(response.url()).origin === base
+          && new URL(response.url()).pathname === destination);
+        await link.click();
+        const response = await responsePromise;
+        assert.ok(response.ok(), 'HTTP correcto al pulsar: ' + destination);
+        await linkQa.page.waitForURL(url => url.origin === base && url.pathname === destination);
+      };
+      for (const liters of [5000, 10000, 15000, 20000, 30000]) {
+        const route = '/depositos/vertical-base-plana/' + liters + '-litros/';
+        const priceSelector = '.cap-reading a[href="' + prices + '"]';
+        const largeSelector = '.cap-reading a[href="' + large + '"]';
+        await visit(route);
+        const cta = linkQa.page.locator('.cap-btn--primary[data-contact-cta]');
+        assert.equal(await cta.count(), 1, route + ': CTA directo conservado');
+        assert.match(await cta.getAttribute('href') || '', /^\/contacto\/\?producto=/);
+        assert.equal(await linkQa.page.locator(largeSelector).count(), liters >= 20000 ? 1 : 0);
+        await follow(priceSelector, prices);
+        if (liters >= 20000) {
+          await visit(route);
+          await follow(largeSelector, large);
+        }
+      }
+      await visit(custom);
+      await follow('.made-end a[href="' + prices + '"]', prices);
+      const content = await linkQa.page.locator('main').innerText();
+      assert.match(content, /Elige una capacidad y solicita un presupuesto para tu instalación/);
+      assert.match(content, /El transporte estándar no incluye descarga/);
+      assert.match(content, /validez del presupuesto/);
+      assert.equal(await linkQa.page.locator('h1').count(), 1);
+      assert.equal(linkQa.submitted.length, 0, 'Los enlaces comerciales no generan envíos');
+      console.log('PASS: ocho enlaces comerciales y CTA conservado a ' + width + ' px; cero envíos.');
+    } finally {
+      await linkQa.context.close();
+    }
+  }
+
 } finally {
   await browser.close();
 }
+
+// Laboratorio #134: repetir la cobertura SEO de #129 sobre el mismo dist
+// que acaba de superar Chromium. Solo lecturas locales, sin despliegue.
+for (const [command, args] of [
+  ['python3', ['scripts/check-ar-models.py']],
+  ['python3', ['scripts/check-vaso-models.py']],
+  [process.execPath, ['--test', 'scripts/test-google-handoff.mjs']],
+  [process.execPath, ['scripts/check-internal-links.mjs']],
+  [process.execPath, ['--test', 'scripts/test-commercial-funnel.mjs']],
+]) {
+  console.log('QA SEO laboratorio: ' + command + ' ' + args.join(' '));
+  execFileSync(command, args, { stdio: 'inherit' });
+}
+console.log('PASS: verificación SEO local y contrato comercial del laboratorio.');
