@@ -136,6 +136,10 @@ const waHref = waNumber ? `https://wa.me/${waNumber}?text=${encodeURIComponent(w
         </div>
         <div class="cap-reading">
           <h3>Te puede ayudar</h3>
+          <a href="/depositos/precios/">Cómo se calcula el precio de un depósito <span aria-hidden="true">↗</span></a>
+          {landing.liters >= 20000 && (
+            <a href="/depositos/gran-capacidad/">Compara depósitos de gran capacidad <span aria-hidden="true">↗</span></a>
+          )}
           <a href="/depositos/para-riego/">Depósitos de poliéster para riego: formatos y uso <span aria-hidden="true">↗</span></a>
           {[5000,10000,15000].includes(landing.liters) && (
             <>
