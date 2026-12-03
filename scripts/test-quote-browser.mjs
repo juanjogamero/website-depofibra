@@ -8,6 +8,7 @@
  * node scripts/test-quote-browser.mjs
  */
 import assert from 'node:assert/strict';
+import { execFileSync } from 'node:child_process';
 import { chromium } from 'playwright';
 
 const base = 'http://127.0.0.1:4321';
@@ -525,3 +526,17 @@ try {
 } finally {
   await browser.close();
 }
+
+// Laboratorio #134: repetir la cobertura SEO de #129 sobre el mismo dist
+// que acaba de superar Chromium. Solo lecturas locales, sin despliegue.
+for (const [command, args] of [
+  ['python3', ['scripts/check-ar-models.py']],
+  ['python3', ['scripts/check-vaso-models.py']],
+  [process.execPath, ['--test', 'scripts/test-google-handoff.mjs']],
+  [process.execPath, ['scripts/check-internal-links.mjs']],
+  [process.execPath, ['--test', 'scripts/test-commercial-funnel.mjs']],
+]) {
+  console.log('QA SEO laboratorio: ' + command + ' ' + args.join(' '));
+  execFileSync(command, args, { stdio: 'inherit' });
+}
+console.log('PASS: verificación SEO local y contrato comercial del laboratorio.');
