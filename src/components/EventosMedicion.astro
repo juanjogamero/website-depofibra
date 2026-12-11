@@ -1,0 +1,50 @@
+---
+/**
+ * Eventos de medición de Depofibra, sin información personal.
+ * Solo llegan a Tag Manager si el contenedor ya está cargado, es decir,
+ * si el visitante aceptó las estadísticas en el aviso de cookies.
+ * Los clics indican intención, no clientes potenciales confirmados.
+ */
+---
+<script is:inline>
+  (function () {
+    var CONTENEDOR = 'GTM-KQQZDF6P';
+    function activo() {
+      return !!(window.google_tag_manager && window.google_tag_manager[CONTENEDOR]);
+    }
+    function enviar(nombre) {
+      if (!activo()) return;
+      window.dataLayer = window.dataLayer || [];
+      window.dataLayer.push({ event: nombre });
+    }
+    // Para la página de solicitud enviada: espera hasta 5 segundos a que el contenedor esté cargado.
+    window.depofibraEventoConfirmado = function (nombre) {
+      var intentos = 0;
+      var t = setInterval(function () {
+        intentos++;
+        if (activo()) { clearInterval(t); enviar(nombre); }
+        else if (intentos >= 10) { clearInterval(t); }
+      }, 500);
+    };
+    document.addEventListener('click', function (event) {
+      if (!activo()) return;
+      var target = event.target;
+      if (!(target instanceof Element)) return;
+      var a = target.closest('a[href]');
+      if (a) {
+        var url = a.getAttribute('href') || '';
+        if (/^tel:/i.test(url)) enviar('contact_phone');
+        else if (/whatsapp\.com|wa\.me/i.test(url)) enviar('contact_whatsapp');
+      }
+      if (target.closest('.open-quote-trigger')) enviar('quote_form_open');
+    }, true);
+    document.addEventListener('submit', function (event) {
+      if (!activo()) return;
+      var form = event.target;
+      if (form instanceof HTMLFormElement && form.checkValidity() &&
+          (form.id === 'quoteForm' || /formsubmit\.co/.test(form.action))) {
+        enviar('quote_form_submit_attempt');
+      }
+    }, true);
+  })();
+</script>

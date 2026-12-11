@@ -12,7 +12,7 @@ import path from 'node:path';
 const root = process.cwd();
 const read = file => readFileSync(path.resolve(root, file), 'utf8');
 const modalSource = read('src/components/QuoteModal.astro');
-const consentSource = read('src/components/CookieConsent.astro');
+const eventosSource = read('src/components/EventosMedicion.astro');
 const thanksSource = read('src/pages/solicitud-enviada/index.astro');
 
 // Cobertura de conversión: todas las URLs comerciales prioritarias deben
@@ -131,30 +131,28 @@ test('La página de gracias no contabiliza visitas directas como consultas acept
   const used = thanksSource.indexOf(marker);
   const consumed = thanksSource.indexOf("sessionStorage.removeItem('depofibra-form-success-v1')");
   const success = thanksSource.indexOf('if (accepted) {');
-  const event = thanksSource.indexOf("event: 'quote_form_provider_accepted'");
+  const event = thanksSource.indexOf("'quote_form_provider_accepted'");
   assert.ok(used >= 0 && consumed > used && success > consumed && event > success);
-  assert.match(thanksSource, /pref\.analytics !== true\) return/);
-  assert.match(thanksSource, /pref\?\.version !== 'depofibra-cookies-v2-ga4-consent'/);
+  assert.match(thanksSource, /depofibraEventoConfirmado\?\.\('quote_form_provider_accepted'\)/);
+  assert.ok(!thanksSource.includes('depofibra-cookie-preferences'), 'La página de gracias no debe depender del aviso antiguo');
 });
 
-test('Eventos de intención separados de aceptación y respetando la elección analítica', () => {
-  assert.match(consentSource, /const initial = currentChoice\(\);[\s\S]*if \(initial\.analytics\) enableMeasurement\(\)/);
-  assert.match(consentSource, /if \(analytics\) enableMeasurement\(\)/);
-  assert.match(consentSource, /function pushEvent\(name: string\) \{\s*if \(!gtmLoaded\) return;/);
+test('Eventos de intención separados de aceptación y solo con el contenedor cargado', () => {
+  assert.match(eventosSource, /google_tag_manager\[CONTENEDOR\]/);
+  assert.match(eventosSource, /function enviar\(nombre\) \{\s*if \(!activo\(\)\) return;/);
   for (const name of ['contact_phone','contact_whatsapp','quote_form_open','quote_form_submit_attempt']) {
-    assert.ok(consentSource.includes("pushEvent('" + name + "')"), 'Falta evento: ' + name);
+    assert.ok(eventosSource.includes("enviar('" + name + "')"), 'Falta evento: ' + name);
   }
-  assert.ok(!consentSource.includes("pushEvent('quote_form_provider_accepted')"),
+  assert.ok(!eventosSource.includes("enviar('quote_form_provider_accepted')"),
     'El éxito del proveedor no debe atribuirse a un simple click/submit');
-  assert.match(consentSource, /dataLayer\?\.push\(\{event:name\}\)/);
-  assert.match(consentSource, /gtm\.js\?id=GTM-/);
+  assert.match(eventosSource, /dataLayer\.push\(\{ event: nombre \}\)/);
 });
 
 test('No hay nombres, teléfono, correos ni contenido del formulario en payload de medición', () => {
-  const allowed = [...consentSource.matchAll(/dataLayer\?\.push\(([^)]*)\)/g)].map(m => m[1]);
-  assert.deepEqual(allowed, ['{event:name}']);
-  assert.match(thanksSource, /layer\.push\(\{event: 'quote_form_provider_accepted'\}\)/);
-  assert.ok(!consentSource.includes('formData.forEach('));
+  const allowed = [...eventosSource.matchAll(/dataLayer\.push\(([^)]*)\)/g)].map(m => m[1]);
+  assert.deepEqual(allowed, ['{ event: nombre }']);
+  assert.match(thanksSource, /depofibraEventoConfirmado\?\.\('quote_form_provider_accepted'\)/);
+  assert.ok(!eventosSource.includes('formData.forEach('));
 });
 
 
