@@ -11,18 +11,16 @@ import assert from 'node:assert/strict';
 import { chromium } from 'playwright';
 
 const base = 'http://127.0.0.1:4321';
-const cookieKey = 'depofibra-cookie-preferences';
-const cookieVersion = 'depofibra-cookies-v2-ga4-consent';
 const browser = await chromium.launch({ headless: true, args: ['--no-sandbox'] });
 
 async function newQaPage({ analytics = false, mobile = false } = {}) {
   const context = await browser.newContext({ viewport: mobile ? { width: 390, height: 844 } : { width: 1280, height: 900 } });
   if (analytics) {
-    await context.addInitScript(({ key, version }) => {
-      try {
-        localStorage.setItem(key, JSON.stringify({ version, necessary: true, analytics: true, savedAt: '2026-11-25T00:00:00.000Z' }));
-      } catch {}
-    }, { key: cookieKey, version: cookieVersion });
+    // Simula que el aviso de la plataforma ya cargó el contenedor de Tag Manager
+    // (el visitante aceptó las estadísticas). No se contacta con ningún servidor real.
+    await context.addInitScript(() => {
+      window.google_tag_manager = { 'GTM-KQQZDF6P': {} };
+    });
   }
   let providerResult = false;
   const submitted = [];
