@@ -7,7 +7,6 @@ import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import MobileNav from '../components/MobileNav.astro';
 import QuoteModal from '../components/QuoteModal.astro';
-import CookieConsent from '../components/CookieConsent.astro';
 
 interface Props {
   title: string;
@@ -44,6 +43,8 @@ const robotsContent = isPreview ? 'noindex, nofollow, noarchive' : indexable ? '
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <!-- Aviso de cookies: tiene que ser el primer script de la cabecera -->
+  <script is:inline src="https://cdn.okisweb.com/a/408a8b10-a146-4839-8fd9-3b394b7d46fb.js"></script>
   <title>{fullTitle}</title>
   <meta name="description" content={description} />
   <meta name="robots" content={robotsContent} />
@@ -103,7 +104,6 @@ const robotsContent = isPreview ? 'noindex, nofollow, noarchive' : indexable ? '
   <Footer />
   <MobileNav activeNav={activeNav} />
   <QuoteModal />
-  <CookieConsent />
 
   <slot name="scripts" />
 </body>
