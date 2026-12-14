@@ -46,11 +46,13 @@ const description = 'Información sobre la solicitud de presupuesto desde el for
   let accepted = false;
   let submittedFrom = '';
   try {
-    accepted = sessionStorage.getItem('depofibra-form-success-v1') === '1';
-    if (accepted) submittedFrom = sessionStorage.getItem('depofibra-form-origin-path-v1') || '';
+    const markerPresent = sessionStorage.getItem('depofibra-form-success-v1') === '1';
+    if (markerPresent) submittedFrom = sessionStorage.getItem('depofibra-form-origin-path-v1') || '';
     sessionStorage.removeItem('depofibra-form-success-v1');
+    // No confirmar ni medir si no se ha consumido el marcador de una sola visita.
+    accepted = markerPresent && sessionStorage.getItem('depofibra-form-success-v1') === null;
     sessionStorage.removeItem('depofibra-form-origin-path-v1');
-  } catch { /* En navegadores sin storage se mostrara el texto neutro */ }
+  } catch { /* Sin consumo comprobado se conserva el texto neutro; el origen es auxiliar. */ }
   if (accepted) {
     const heading = document.getElementById('confirmationTitle');
     const paragraph = document.getElementById('confirmationMessage');
