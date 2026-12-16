@@ -11,8 +11,10 @@ const measures = verticalFlatBaseDimensions.filter(row => row.liters === landing
 const otherLandings = capacityLandings.filter(item => item.slug !== landing.slug);
 const pathname = `/depositos/vertical-base-plana/${landing.slug}/`;
 const canonical = `https://depofibra.com${pathname}`;
-const schemaOrigin = Astro.site?.origin ?? 'https://demo.depofibra.com';
-const url = new URL(pathname, schemaOrigin).href;
+// El destino canónico de estas fichas comerciales es el dominio público de Depofibra.
+// La URL de la demo puede variar por entorno, pero no se debe trasladar a JSON-LD.
+const schemaOrigin = 'https://depofibra.com';
+const url = canonical;
 const hasProductImage = Boolean(landing.image && landing.imageAlt);
 const imageUrl = landing.image ? new URL(landing.image, schemaOrigin).href : undefined;
 const contactHref = `/contacto/?producto=${encodeURIComponent('Depósito vertical de base plana')}&capacidad=${encodeURIComponent(String(landing.liters) + ' litros')}`;
@@ -25,14 +27,17 @@ const waHref = waNumber ? `https://wa.me/${waNumber}?text=${encodeURIComponent(w
     <script type="application/ld+json" set:html={JSON.stringify({
       '@context': 'https://schema.org',
       '@graph': [
-        { '@type': 'BreadcrumbList', itemListElement: [
+        { '@type': 'BreadcrumbList', '@id': `${canonical}#breadcrumb`, itemListElement: [
           { '@type': 'ListItem', position: 1, name: 'Inicio', item: new URL('/', schemaOrigin).href },
           { '@type': 'ListItem', position: 2, name: 'Depósitos de poliéster', item: new URL('/depositos/', schemaOrigin).href },
           { '@type': 'ListItem', position: 3, name: 'Vertical de base plana', item: new URL('/depositos/vertical-base-plana/', schemaOrigin).href },
           { '@type': 'ListItem', position: 4, name: `${formatNumber(landing.liters)} litros`, item: url },
         ] },
-        { '@type': 'WebPage', '@id': url, url, name: landing.h1, inLanguage: 'es-ES',
+        { '@type': 'WebPage', '@id': `${canonical}#webpage`, url, name: landing.h1, inLanguage: 'es-ES',
           description: landing.metaDescription,
+          breadcrumb: { '@id': `${canonical}#breadcrumb` },
+          isPartOf: { '@id': 'https://depofibra.com/#website' },
+          publisher: { '@id': 'https://depofibra.com/#organization' },
           ...(hasProductImage ? { primaryImageOfPage: { '@type': 'ImageObject', url: imageUrl } } : {}) },
       ],
     })} />
@@ -62,6 +67,7 @@ const waHref = waNumber ? `https://wa.me/${waNumber}?text=${encodeURIComponent(w
             <a class="cap-btn cap-btn--secondary" href={waHref} target={waNumber ? '_blank' : undefined} rel={waNumber ? 'noopener noreferrer' : undefined}>Consultar por WhatsApp <span aria-hidden="true">↗</span></a>
           </div>
           <p class="cap-small">Presupuesto sujeto a modelo, uso y lugar de entrega. Transporte estándar sin descarga incluida.</p>
+          <p class="cap-price-guide">¿Estás comparando ofertas? Consulta <a href="/depositos/precios/">qué influye en el precio de los depósitos de poliéster</a>: formato, conexiones, transporte y condiciones de descarga. Sin un modelo y destino confirmados no hay un precio final verificable.</p>
         </div>
         {hasProductImage && (
           <figure class="cap-hero__photo">
@@ -87,13 +93,14 @@ const waHref = waNumber ? `https://wa.me/${waNumber}?text=${encodeURIComponent(w
                 <td>{formatNumber(measure.diameterMm)} mm</td>
                 <td>
                   <span>{formatNumber(measure.longitudinalMm)} mm</span>
-                  <button
-                    type="button"
+                  <a
+                    href={contactHref}
                     class="cap-measure-cta open-quote-trigger"
+                    data-contact-measures
                     data-product={`Depósito vertical de base plana de ${formatNumber(landing.liters)} litros`}
                     data-note={`Configuración orientativa a estudiar: ${formatNumber(measure.liters)} litros. Diámetro de ficha: ${formatNumber(measure.diameterMm)} mm. Segunda cota de ficha: ${formatNumber(measure.longitudinalMm)} mm (NO altura total verificada). Confirmar modelo, dimensiones reales, uso y transporte según destino.`}
                     aria-label={`Consultar cotas orientativas de ${formatNumber(measure.liters)} litros, diámetro ${formatNumber(measure.diameterMm)} milímetros y segunda cota ${formatNumber(measure.longitudinalMm)} milímetros`}
-                  >Consultar estas cotas <span aria-hidden="true">↗</span></button>
+                  >Consultar estas cotas <span aria-hidden="true">↗</span></a>
                 </td>
               </tr>
             ))}</tbody>
@@ -178,6 +185,9 @@ const waHref = waNumber ? `https://wa.me/${waNumber}?text=${encodeURIComponent(w
   .cap-section__heading h2,.cap-bottom h2{font:800 clamp(1.6rem,2.7vw,2.35rem)/1.15 var(--font-display);letter-spacing:-.04em;color:#111d30;margin:12px 0 17px}
   .cap-section__heading p,.cap-bottom p{font:400 14px/1.8 var(--font-body);color:#536477;margin:0 0 12px}
   .cap-measures{min-width:0}.cap-measures table{border-collapse:collapse;width:100%;font:600 13px/1.5 var(--font-body);color:#203a55;text-align:left}.cap-measures th,.cap-measures td{padding:14px 12px;border-bottom:1px solid #e1e9f0;text-align:left}.cap-measures thead{background:#eaf2fb}.cap-measures tbody th{font-weight:800}.cap-measures p{margin-top:14px;color:#708196;font:400 12px/1.7 var(--font-body)}
+  .cap-price-guide{margin-top:10px;max-width:65ch;color:#536477;font:400 12px/1.65 var(--font-body)}
+  .cap-price-guide a{color:var(--color-primary);text-decoration:underline;text-underline-offset:3px;font-weight:650}
+  .cap-price-guide a:focus-visible{outline:2px solid var(--color-primary);outline-offset:3px;border-radius:2px}
   .cap-measure-cta{display:block;margin-top:6px;padding:4px 0;border:0;background:transparent;color:var(--color-primary);font:750 11px/1.5 var(--font-body);text-align:left;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
   .cap-measure-cta:hover{color:var(--color-primary-dark)}
   .cap-measure-cta:focus-visible{outline:2px solid var(--color-primary);outline-offset:3px;border-radius:3px}
