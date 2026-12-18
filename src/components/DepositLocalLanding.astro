@@ -9,6 +9,8 @@ const canonical = `https://depofibra.com/depositos/${landing.slug}/`;
 const heroPhoto = landing.heroImage.src;
 const heroAlt = landing.heroImage.alt;
 const regionNote = landing.quoteContext;
+// Enlace HTML permanente para que el presupuesto siga accesible sin JavaScript.
+const contactHref = `/contacto/?producto=${encodeURIComponent(`Depósito de poliéster para ${landing.province}`)}`;
 const isSevilla = landing.slug === 'sevilla';
 const isGranjasArea = landing.slug === 'segovia' || landing.slug === 'huesca';
 const applicationHref = isGranjasArea ? '/depositos/para-granjas/' : '/depositos/para-riego/';
@@ -55,7 +57,7 @@ const applicationExplanation = isGranjasArea
           <p class="dl-range">Depósitos de <strong>100 a 60.000 litros</strong> según familia y modelo. Consúltanos la capacidad que necesitas.</p>
           <p class="dl-disclaimer">{isSevilla ? "Depofibra atiende desde Casariche, en la provincia de Sevilla, y comercializa depósitos de fabricantes externos. No anunciamos fábrica, almacén, visita comercial o transporte propios; cada suministro se confirma según modelo y destino." : `Depofibra comercializa depósitos de fabricantes externos desde Casariche (Sevilla). No tenemos fábrica ni sede en ${landing.province}; las condiciones de suministro se confirman según modelo y dirección de entrega.`}</p>
           <div class="dl-actions">
-            <button type="button" class="btn btn--primary open-quote-trigger" data-product="Depósito" data-note={regionNote}>Solicitar presupuesto</button>
+            <a href={contactHref} class="btn btn--primary open-quote-trigger" data-contact-cta data-product="Depósito" data-note={regionNote}>Solicitar presupuesto</a>
             <a class="dl-text-link" href={landing.heroImage.productHref}>{landing.heroImage.productLabel} <span aria-hidden="true">↗</span></a>
           </div>
         </div>
@@ -144,7 +146,7 @@ const applicationExplanation = isGranjasArea
             <li>Instalación en superficie o necesidad de modelo enterrable.</li>
             <li>Conexiones y medios previstos para la descarga.</li>
           </ul>
-          <button type="button" class="btn btn--primary open-quote-trigger" data-product="Depósito" data-note={regionNote}>Consultar transporte y presupuesto</button>
+          <a href={contactHref} class="btn btn--primary open-quote-trigger" data-contact-cta data-product="Depósito" data-note={regionNote}>Consultar transporte y presupuesto</a>
         </div>
       </div>
     </section>
