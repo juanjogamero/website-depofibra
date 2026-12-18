@@ -61,16 +61,26 @@ for (const [alias, destination] of legacyRedirects) {
   if (canonicals.length !== 1 || canonicals[0] !== canonical) {
     failures.push(alias + ': canonical incorrecta o repetida; esperada ' + canonical);
   }
-  if (!/<meta\b[^>]*http-equiv=["']refresh["'][^>]*content=["']0;\s*url=([^"']+)["']/i.test(html)) {
-    failures.push(alias + ': falta redirección HTML inmediata');
-  } else if (!html.includes('0; url=' + destination)) {
-    failures.push(alias + ': meta refresh no lleva a ' + destination);
+  const head = html.replace(/<!--[\s\S]*?-->/g,'').match(/<head\b[^>]*>([\s\S]*?)<\/head\s*>/i)?.[1] ?? '';
+  const onlyMarkup = head.replace(/<script\b[^>]*>[\s\S]*?<\/script\s*>/gi,'');
+  const attr = (tag,name) => [...tag.matchAll(/\s([\w:-]+)\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s"'=<>]+))/g)]
+    .filter(x=>x[1].toLowerCase()===name).map(x=>x[2]??x[3]??x[4]);
+  const metas = [...onlyMarkup.matchAll(/<meta\b(?:[^"'<>]|"[^"]*"|'[^']*')*>/gi)].map(x=>x[0])
+    .filter(x=>attr(x,'http-equiv').some(v=>v.toLowerCase()==='refresh'));
+  if(metas.length!==1 || attr(metas[0],'http-equiv').length!==1 || attr(metas[0],'content').length!==1 ||
+     attr(metas[0],'content')[0].match(/^\s*0\s*;\s*url\s*=\s*(\S+)\s*$/i)?.[1]!==destination){
+    failures.push(alias+': meta refresh no coincide con '+destination);
   }
-  if (!html.includes('location.replace') || !html.includes('window.location.search') || !html.includes('window.location.hash')) {
-    failures.push(alias + ': pérdida de parámetros o fragmentos en redirección JS');
+  const scripts=[...head.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script\s*>/gi)]
+    .filter(x=>!/\ssrc\s*=/i.test(x[1]) && /\blocation\s*\.\s*replace\s*\(/.test(x[2]));
+  const generated = scripts.length===1 && scripts[0][2].match(/^\s*(?:(?:\(\s*function\s*\(\s*\)\s*)?\{\s*)?const\s+destination\s*=\s*(["'])(\/[a-zA-Z0-9/_-]*)\1\s*;\s*window\s*\.\s*location\s*\.\s*replace\s*\(\s*destination\s*\+\s*window\s*\.\s*location\s*\.\s*search\s*\+\s*window\s*\.\s*location\s*\.\s*hash\s*\)\s*;\s*(?:\}\s*(?:\)\s*\(\s*\)\s*;?\s*)?)?$/);
+  if(!generated || generated[2]!==destination){
+    failures.push(alias+': JS no conserva destino, búsqueda y fragmento esperados');
   }
-  if (!html.includes('href="' + destination + '"')) {
-    failures.push(alias + ': falta enlace accesible de continuidad');
+  const linkHtml=html.replace(/<!--[\s\S]*?-->/g,'').replace(/<script\b[^>]*>[\s\S]*?<\/script\s*>/gi,'');
+  if(![...linkHtml.matchAll(/<a\b(?:[^"'<>]|"[^"]*"|'[^']*')*>/gi)]
+    .some(x=>attr(x[0],'href').length===1 && attr(x[0],'href')[0]===destination)){
+    failures.push(alias+': falta enlace accesible de continuidad');
   }
   if (html.includes('product:price:amount')) {
     failures.push(alias + ': no insertar precio ficticio en la página de redirección');
