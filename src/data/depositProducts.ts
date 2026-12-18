@@ -165,7 +165,7 @@ export const depositFamilies: DepositFamily[] = [
     name:'Depósito vertical con patas',
     shortName:'Vertical con patas',
     eyebrow:'Depósitos · Instalación elevada',
-    intro:'Formato vertical con apoyos elevados, para estudiar configuraciones que necesitan una altura o posición de salida concreta.',
+    intro:'Depósitos verticales de poliéster (PRFV) con patas para estudiar configuraciones elevadas según el uso, la altura y la posición de salida. El soporte, las dimensiones exteriores y la estabilidad se comprueban para cada referencia antes de presupuestar.',
     installation:'Superficie · Estructura elevada',geometry:'Vertical · Con patas',application:'Configuración según necesidad',
     quoteProduct:'Depósito vertical con patas',
     gallery:[
@@ -173,7 +173,7 @@ export const depositFamilies: DepositFamily[] = [
       {src:'/images/depositos/vertical-con-patas/deposito-poliester-vertical-con-patas-verde-con-cubierta-solar.webp',alt:'Depósito vertical verde con patas bajo una cubierta con paneles solares',kind:'Fotografía de referencia'},
       {src:'/images/depositos/vertical-con-patas/deposito-poliester-vertical-con-patas-verde-lateral-con-cubierta.webp',alt:'Vista lateral de depósito vertical verde elevado sobre apoyos metálicos',kind:'Fotografía de referencia'},
     ],
-    titleSeo:'Depósitos verticales con patas | Depofibra',
+    titleSeo:'Depósitos de poliéster verticales con patas | Depofibra',
     metaDescription:'Consulta depósitos verticales de poliéster con patas. Configuraciones elevadas, apoyo, instalación y presupuesto según necesidades.',
     highlights:[
       {title:'Altura de instalación',text:'La altura y el tipo de soporte se estudian según las necesidades del proyecto.'},
@@ -183,6 +183,7 @@ export const depositFamilies: DepositFamily[] = [
     description:[
       'Los depósitos verticales con patas son una variante de instalación que puede resultar útil cuando la salida del líquido debe situarse a una altura determinada o el proyecto requiere una estructura de apoyo.',
       'No todas las configuraciones usan los mismos soportes ni alcanzan las mismas alturas. Los detalles de la estructura, la capacidad y las conexiones se verifican con el proveedor para cada referencia.',
+      'Frente a un depósito vertical de base plana, el formato con patas introduce un sistema de apoyo elevado que puede condicionar la altura total, la posición de la salida y la instalación. Ninguno es mejor por definición. Para estudiar una referencia, indica el uso, los litros aproximados, la altura libre, la base disponible y el código postal de entrega.',
     ],
     installationPoints:[
       {title:'Base y estructura',text:'Comprobar el soporte necesario y la estabilidad del conjunto.'},
