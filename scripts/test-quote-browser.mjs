@@ -502,6 +502,28 @@ try {
     assert.equal(formQa.submitted.length, 1, 'Solo una solicitud ficticia interceptada');
     await formQa.context.close();
     console.log('PASS: formulario de cuatro campos, WhatsApp directo y error en campo oculto (' + (mobile ? 'móvil' : 'escritorio') + ').');
+  // Calculadora de litros: cálculo real, CTA que abre el modal con la nota, cero envíos.
+  for (const mobile of [true, false]) {
+    const calcQa = await newQaPage({ mobile });
+    await calcQa.page.goto(base + '/blog/calcular-capacidad-deposito-agua-riego/', { waitUntil: 'domcontentloaded' });
+    await calcQa.page.locator('#calcLitrosDia').fill('1500');
+    await calcQa.page.locator('#calcDias').fill('7');
+    await calcQa.page.locator('#calcMargen').selectOption('10');
+    const figure = (await calcQa.page.locator('.calc__figure strong').innerText()).replace(/\s|\u00a0/g, '');
+    assert.equal(figure, '11.550litros', 'Resultado = 1.500 × 7 × 1,10');
+    assert.match(await calcQa.page.locator('.calc__hint').innerText(), /5\.000 L.*10\.000 L.*15\.000 L/);
+    await calcQa.page.locator('#calcLitrosDia').fill('3000');
+    assert.match(await calcQa.page.locator('.calc__hint').innerText(), /gran capacidad/, 'Más de 15.000 L deriva a gran capacidad');
+    await calcQa.page.locator('#calcLitrosDia').fill('-5');
+    assert.match(await calcQa.page.locator('.calc__error').innerText(), /Revisa los datos/);
+    await calcQa.page.locator('#calcLitrosDia').fill('1500');
+    await calcQa.page.locator('.calc__cta').click();
+    await calcQa.page.locator('#quoteName').waitFor({ state: 'visible', timeout: 8000 });
+    assert.match(await calcQa.page.locator('#quoteDetails').inputValue(), /11\.550 L/, 'La nota lleva la reserva calculada');
+    assert.equal(await calcQa.page.locator('#quoteProduct').inputValue(), 'Depósito');
+    assert.equal(calcQa.submitted.length, 0, 'Calcular y abrir el modal no envía nada');
+    await calcQa.context.close();
+    console.log('PASS: calculadora de litros, CTA con nota y cero envíos (' + (mobile ? 'móvil' : 'escritorio') + ').');
   }
 } finally {
   await browser.close();

@@ -1,6 +1,7 @@
 ---
 import Layout from '../../layouts/Layout.astro';
 import BlogCard from '../../components/BlogCard.astro';
+import CalculadoraLitros from '../../components/CalculadoraLitros.astro';
 import {blogArticles, type BlogArticle} from '../../data/blogArticles';
 import {blogPhotos} from '../../data/blogPhotos';
 export function getStaticPaths() {
@@ -26,6 +27,7 @@ const recentGuides = [...blogArticles]
 const sameFamily = recentGuides.filter(item => familyOf(item.category) === familyOf(article.category));
 const otherFamilies = recentGuides.filter(item => familyOf(item.category) !== familyOf(article.category));
 const others = [...sameFamily, ...otherFamilies].slice(0, 3);
+const showCalculator = article.slug === 'calcular-capacidad-deposito-agua-riego';
 let headingIndex=0;
 const contents:{id:string;title:string}[]=[];
 const articleHtml=article.html.replace(/<h2>([\s\S]*?)<\/h2>/g, (_match,contentsHtml:string)=>{
@@ -71,7 +73,15 @@ const articleHtml=article.html.replace(/<h2>([\s\S]*?)<\/h2>/g, (_match,contents
         )}
       </figure>
       <div class="ba-layout">
-        <article class="ba-prose" set:html={articleHtml}/>
+        {showCalculator ? (
+          <article class="ba-prose">
+            <Fragment set:html={articleHtml.slice(0, articleHtml.indexOf('<section>'))}/>
+            <CalculadoraLitros />
+            <Fragment set:html={articleHtml.slice(articleHtml.indexOf('<section>'))}/>
+          </article>
+        ) : (
+          <article class="ba-prose" set:html={articleHtml}/>
+        )}
         <aside class="ba-aside" aria-label="Navegación y productos relacionados">
           <nav class="ba-toc" aria-label="Apartados del artículo">
             <span class="ba-aside__eyebrow">EN ESTA GUÍA</span>

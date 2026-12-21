@@ -366,4 +366,16 @@ test('Formulario: cuatro campos visibles, opcionales en desplegable y WhatsApp d
   assert.match(modalSource, /href=\{whatsappContactHref\}[^>]*rel="noopener noreferrer"/);
   assert.match(modalSource, /href="tel:\+34642129233"/);
   assert.match(modalSource, /form\?\.addEventListener\('invalid'[\s\S]*?wrapper\.open = true/);
+test('Calculadora de litros: aritmética del visitante, sin precios ni consumos inventados', () => {
+  const calc = read('src/components/CalculadoraLitros.astro');
+  const article = read('src/pages/blog/[slug].astro');
+  assert.match(article, /showCalculator = article\.slug === 'calcular-capacidad-deposito-agua-riego'/);
+  assert.doesNotMatch(calc, /€|euros?\b|precio de|desde \d/i, 'La calculadora no publica precios');
+  assert.doesNotMatch(calc, /olivo|cítric|tomate|huerta|frutal|hectárea/i, 'No inventa consumos por cultivo');
+  assert.match(calc, /base \* \(100 \+ m\)/, 'Resultado = litros/día × días × (100 + margen) / 100, sin error de coma flotante');
+  assert.match(calc, /no garantiza X litros útiles/);
+  assert.match(calc, /openQuoteModalFromCalculator/);
+  assert.match(modalSource, /openQuoteModalFromCalculator/);
+  assert.ok(!/\b(fetch|XMLHttpRequest|sendBeacon|dataLayer)\b/.test(calc.slice(calc.indexOf('<script>'), calc.indexOf('</script>'))),
+    'La calculadora no envía datos ni toca analítica');
 });
