@@ -502,6 +502,8 @@ try {
     assert.equal(formQa.submitted.length, 1, 'Solo una solicitud ficticia interceptada');
     await formQa.context.close();
     console.log('PASS: formulario de cuatro campos, WhatsApp directo y error en campo oculto (' + (mobile ? 'móvil' : 'escritorio') + ').');
+  }
+
   // Calculadora de litros: cálculo real, CTA que abre el modal con la nota, cero envíos.
   for (const mobile of [true, false]) {
     const calcQa = await newQaPage({ mobile });
@@ -519,7 +521,8 @@ try {
     await calcQa.page.locator('#calcLitrosDia').fill('1500');
     await calcQa.page.locator('.calc__cta').click();
     await calcQa.page.locator('#quoteName').waitFor({ state: 'visible', timeout: 8000 });
-    assert.match(await calcQa.page.locator('#quoteDetails').inputValue(), /11\.550 L/, 'La nota lleva la reserva calculada');
+    assert.match(await calcQa.page.locator('#quoteContext').inputValue(), /11\.550 L/, 'La nota lleva la reserva calculada');
+    assert.match(await calcQa.page.locator('#quoteSelectionText').innerText(), /11\.550 L/, 'El visitante ve la reserva calculada');
     assert.equal(await calcQa.page.locator('#quoteProduct').inputValue(), 'Depósito');
     assert.equal(calcQa.submitted.length, 0, 'Calcular y abrir el modal no envía nada');
     await calcQa.context.close();

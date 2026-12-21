@@ -366,6 +366,8 @@ test('Formulario: cuatro campos visibles, opcionales en desplegable y WhatsApp d
   assert.match(modalSource, /href=\{whatsappContactHref\}[^>]*rel="noopener noreferrer"/);
   assert.match(modalSource, /href="tel:\+34642129233"/);
   assert.match(modalSource, /form\?\.addEventListener\('invalid'[\s\S]*?wrapper\.open = true/);
+});
+
 test('Calculadora de litros: aritmética del visitante, sin precios ni consumos inventados', () => {
   const calc = read('src/components/CalculadoraLitros.astro');
   const article = read('src/pages/blog/[slug].astro');

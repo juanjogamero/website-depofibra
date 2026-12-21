@@ -67,14 +67,14 @@
       '<p class="calc__figure"><strong>' + fmtTotal + ' litros</strong><span>de reserva orientativa</span></p>' +
       '<p class="calc__detail">' + fmt.format(l) + ' L/día × ' + fmt.format(d) + ' días' + (m ? ' + ' + m + ' % de margen' : '') + '.</p>' +
       '<p class="calc__hint">' + hint + '</p>' +
-      '<a class="calc__cta open-quote-trigger" href="/contacto/" data-contact-cta data-product="Depósito" data-note="Calculadora de la guía de riego: reserva orientativa de ' + fmtTotal + ' L (' + fmt.format(l) + ' L/día × ' + fmt.format(d) + ' días' + (m ? ' + ' + m + ' % de margen' : '') + '). Confirmar uso, modelo, accesos y transporte.">Consultar un depósito para esta reserva ↗</a>';
+      '<a class="calc__cta open-quote-trigger" href="/contacto/" data-contact-cta data-product="Depósito" data-summary="Reserva calculada: ' + fmtTotal + ' L" data-note="Calculadora de la guía de riego: reserva orientativa de ' + fmtTotal + ' L (' + fmt.format(l) + ' L/día × ' + fmt.format(d) + ' días' + (m ? ' + ' + m + ' % de margen' : '') + '). Confirmar uso, modelo, accesos y transporte.">Consultar un depósito para esta reserva ↗</a>';
     // Los CTA creados después de la carga no tienen el gestor de apertura del modal: se enlaza aquí.
     const cta = out.querySelector<HTMLElement>('.calc__cta');
     cta?.addEventListener('click', (event) => {
       const open = (window as any).openQuoteModalFromCalculator;
       if (typeof open === 'function') {
         event.preventDefault();
-        open(cta.dataset.product, cta.dataset.note);
+        open(cta.dataset.product, cta.dataset.note, cta.dataset.summary);
       }
     });
   }
