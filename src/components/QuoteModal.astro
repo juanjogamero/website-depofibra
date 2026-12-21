@@ -25,16 +25,23 @@ import { whatsappContactHref } from '../data/whatsappContact';
       <small>Medidas orientativas de ficha: el fabricante debe confirmar el modelo y sus dimensiones exteriores.</small>
     </div>
 
-    <!-- Alternativa directa al formulario: una llamada telefónica. -->
-    <div class="quote-call" aria-label="Llamar sin rellenar el formulario">
+    <!-- Alternativas directas al formulario: llamada o WhatsApp. -->
+    <div class="quote-call" aria-label="Contactar sin rellenar el formulario">
       <div class="quote-call__intro">¿Prefieres hablar directamente con nosotros?</div>
-      <a class="quote-call__link" href="tel:+34642129233" aria-label="Llamar ahora a Depofibra al 642 129 233">
-        <span class="quote-call__icon" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
-        </span>
-        <span class="quote-call__text"><strong>Llamar ahora · 642 129 233</strong><small>Abre la llamada, sin rellenar el formulario</small></span>
-        <span class="quote-call__arrow" aria-hidden="true">↗</span>
-      </a>
+      <div class="quote-call__row">
+        <a class="quote-call__link" href="tel:+34642129233" aria-label="Llamar ahora a Depofibra al 642 129 233">
+          <span class="quote-call__icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          </span>
+          <span class="quote-call__text"><strong>Llamar</strong><small>642 129 233</small></span>
+        </a>
+        <a class="quote-call__link" href={whatsappContactHref} target="_blank" rel="noopener noreferrer" aria-label="Escribir por WhatsApp a Depofibra (se abre en otra pestaña)">
+          <span class="quote-call__icon quote-call__icon--wa" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.4 8.4 0 0 1-12.4 7.4L3 20.5l1.7-5.4A8.4 8.4 0 1 1 21 11.5z"/></svg>
+          </span>
+          <span class="quote-call__text"><strong>WhatsApp</strong><small>Sin rellenar nada</small></span>
+        </a>
+      </div>
       <div class="quote-call__divider"><span>O envía tu consulta por escrito</span></div>
     </div>
 
@@ -64,14 +71,6 @@ import { whatsappContactHref } from '../data/whatsappContact';
           <input class="form-input" type="tel" id="quotePhone" name="Teléfono" placeholder="Tu teléfono de contacto" autocomplete="tel" inputmode="tel" maxlength="24" required />
         </div>
         <div class="form-group">
-          <label class="form-label" for="quoteEmail">Correo electrónico (opcional)</label>
-          <input class="form-input" type="email" id="quoteEmail" name="email" placeholder="tu@correo.com" autocomplete="email" maxlength="150" />
-        </div>
-        <div class="form-group">
-          <label class="form-label" for="quotePostal">Código postal (opcional)</label>
-          <input class="form-input" type="text" id="quotePostal" name="Código postal" placeholder="Ej.: 41580" inputmode="numeric" autocomplete="postal-code" maxlength="12" />
-        </div>
-        <div class="form-group">
           <label class="form-label" for="quoteProduct">¿Qué necesitas? *</label>
           <select class="form-select" id="quoteProduct" name="Producto" required>
             <option value="" disabled selected>Selecciona una opción</option>
@@ -85,9 +84,19 @@ import { whatsappContactHref } from '../data/whatsappContact';
       </div>
 
       <details class="quote-more">
-        <summary>¿Quieres añadir algún detalle? <span aria-hidden="true">+</span></summary>
+        <summary>Añadir litros, uso, código postal o correo (opcional) <span aria-hidden="true">+</span></summary>
+        <div class="quote-more__grid">
+          <div class="form-group">
+            <label class="form-label" for="quotePostal">Código postal (para estudiar el transporte)</label>
+            <input class="form-input" type="text" id="quotePostal" name="Código postal" placeholder="Ej.: 41580" inputmode="numeric" autocomplete="postal-code" maxlength="12" />
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="quoteEmail">Correo electrónico</label>
+            <input class="form-input" type="email" id="quoteEmail" name="email" placeholder="tu@correo.com" autocomplete="email" maxlength="150" />
+          </div>
+        </div>
         <div class="form-group">
-          <label class="form-label" for="quoteDetails">Capacidad, medidas o información útil (opcional)</label>
+          <label class="form-label" for="quoteDetails">Capacidad, medidas o información útil</label>
           <textarea class="form-input" id="quoteDetails" name="Detalles de la solicitud" rows="2" maxlength="600" placeholder="Por ejemplo, depósito de 10.000 litros para riego..."></textarea>
         </div>
       </details>
@@ -135,6 +144,8 @@ import { whatsappContactHref } from '../data/whatsappContact';
   .quote-more[open] summary span{transform:rotate(45deg)}
   .quote-more .form-group{padding-top:12px}
   .quote-more textarea{resize:vertical;min-height:74px}
+  .quote-more__grid{display:grid;grid-template-columns:1fr 1fr;gap:13px}
+  .quote-more__grid .form-group{min-width:0;margin-bottom:0}
   .quote-privacy{font:400 11px/1.6 var(--font-body);color:var(--color-gray-500);margin:16px 0}
   .quote-privacy a{color:var(--color-primary);text-decoration:underline;text-underline-offset:2px}
   .quote-submit{min-height:50px;justify-content:center;margin:0}
@@ -148,12 +159,14 @@ import { whatsappContactHref } from '../data/whatsappContact';
   /* Llamada directa: alternativa visible al formulario, también en móvil. */
   .quote-call{margin:16px 0 18px}
   .quote-call__intro{color:var(--color-primary-dark);font:800 12px/1.4 var(--font-display);margin:0 0 9px}
+  .quote-call__row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
   .quote-call__link{display:flex;align-items:center;gap:12px;min-height:70px;padding:12px 14px;border:1px solid #9fc3e0;border-radius:14px;background:#edf5fc;color:#002d59;text-decoration:none;transition:background .2s ease,border-color .2s ease,transform .2s ease}
   .quote-call__link:hover{background:#e3f0fb;border-color:#01488e;transform:translateY(-1px)}
   .quote-call__link:focus-visible{outline:3px solid #78b7f4;outline-offset:2px}
   .quote-call__icon{display:grid;place-items:center;flex:0 0 42px;width:42px;height:42px;border-radius:50%;background:#01488e;color:#fff}
   .quote-call__icon svg{width:21px;height:21px}
   .quote-call__text{flex:1;display:grid;gap:3px;min-width:0}
+  .quote-call__icon--wa{background:#0a7a4a}
   .quote-call__text strong{font:800 13px/1.25 var(--font-display);letter-spacing:-.015em}
   .quote-call__text small{font:500 11px/1.35 var(--font-body);color:#536d85}
   .quote-call__arrow{font:800 17px/1 var(--font-display);color:#01488e;flex:none}
@@ -171,7 +184,8 @@ import { whatsappContactHref } from '../data/whatsappContact';
     .quote-desc{margin-bottom:11px;line-height:1.45}
     .quote-call{margin:10px 0 12px}
     .quote-call__intro{margin-bottom:5px}
-    .quote-call__link{min-height:60px;padding:9px 12px}
+    .quote-call__link{min-height:56px;padding:8px 10px;gap:9px}
+    .quote-call__icon{flex-basis:36px;width:36px;height:36px}
     .quote-call__divider{margin-top:9px}
     .quote-fields{gap:8px 12px}
     .quote-fields .form-label{margin-bottom:5px}
@@ -181,7 +195,7 @@ import { whatsappContactHref } from '../data/whatsappContact';
     .quote-submit{min-height:47px}
     .quote-method{margin-top:7px}
   }
-  @media(max-width:530px){.quote-overlay{padding:8px}.quote-card{padding:24px 18px;border-radius:20px}.quote-fields{grid-template-columns:1fr;gap:10px}.quote-desc{margin-bottom:15px}.quote-title{margin-bottom:8px}.quote-fields .form-input,.quote-fields .form-select{min-height:44px}.quote-more{margin-top:12px}}
+  @media(max-width:530px){.quote-overlay{padding:8px}.quote-card{padding:24px 18px;border-radius:20px}.quote-fields{grid-template-columns:1fr;gap:10px}.quote-more__grid{grid-template-columns:1fr;gap:0}.quote-desc{margin-bottom:15px}.quote-title{margin-bottom:8px}.quote-fields .form-input,.quote-fields .form-select{min-height:44px}.quote-more{margin-top:12px}}
   @media(prefers-reduced-motion:reduce){.quote-overlay,.quote-card,.quote-more summary span{transition:none}}
 </style>
 
@@ -300,6 +314,14 @@ import { whatsappContactHref } from '../data/whatsappContact';
   // FormSubmit admite la modalidad AJAX documentada para evitar sacar al usuario
   // de la web. Solo una respuesta JSON de exito habilita la pagina de gracias.
   // Los datos personales NO se envian a Google Analytics ni al dataLayer.
+  // Un campo opcional inválido dentro del desplegable cerrado no puede recibir el foco:
+  // se abre el desplegable para que el visitante vea y corrija el error.
+  form?.addEventListener('invalid', (event) => {
+    const field = event.target as HTMLElement;
+    const wrapper = field.closest('details');
+    if (wrapper && !wrapper.open) wrapper.open = true;
+  }, true);
+
   form?.addEventListener('submit', async (event) => {
     event.preventDefault();
     if (isSubmitting || !form) return;

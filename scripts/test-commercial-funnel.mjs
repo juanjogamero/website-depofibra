@@ -346,3 +346,24 @@ test('Selector de capacidades precede al catálogo de familias, sin duplicados n
   assert.match(html, /"@type":"ItemList"/, 'Datos estructurados conservados');
   assert.equal((html.match(/<main(?:\s|>)/gi) || []).length, 1, 'Una región main');
 });
+
+test('Formulario: cuatro campos visibles, opcionales en desplegable y WhatsApp directo', () => {
+  const form = modalSource.slice(modalSource.indexOf('<form id="quoteForm"'), modalSource.indexOf('</form>'));
+  const visible = form.slice(0, form.indexOf('<details class="quote-more">'));
+  const more = form.slice(form.indexOf('<details class="quote-more">'));
+  for (const id of ['quoteName', 'quoteLocation', 'quotePhone', 'quoteProduct']) {
+    assert.ok(visible.includes('id="' + id + '"'), 'Campo principal visible: ' + id);
+  }
+  for (const id of ['quoteEmail', 'quotePostal', 'quoteDetails']) {
+    assert.ok(!visible.includes('id="' + id + '"') && more.includes('id="' + id + '"'), 'Campo opcional dentro del desplegable: ' + id);
+  }
+  assert.equal((visible.match(/ required/g) || []).length, 4, 'Siguen siendo cuatro campos obligatorios');
+  assert.ok(!/id="quote(Email|Postal)"[^>]*required/.test(form), 'Correo y código postal siguen siendo opcionales');
+  // Mismos nombres de campo que recibe el buzón: no cambia el contrato del proveedor.
+  for (const name of ['name="email"', 'name="Código postal"', 'name="Detalles de la solicitud"']) {
+    assert.ok(form.includes(name), 'Se conserva ' + name);
+  }
+  assert.match(modalSource, /href=\{whatsappContactHref\}[^>]*rel="noopener noreferrer"/);
+  assert.match(modalSource, /href="tel:\+34642129233"/);
+  assert.match(modalSource, /form\?\.addEventListener\('invalid'[\s\S]*?wrapper\.open = true/);
+});
