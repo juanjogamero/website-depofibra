@@ -44,10 +44,15 @@ const description = 'Información sobre la solicitud de presupuesto desde el for
   // Unicamente la respuesta AJAX positiva del formulario de ESTA web coloca
   // el marcador de una sola visita. La URL publica por si sola NO confirma nada.
   let accepted = false;
+  let submittedFrom = '';
   try {
-    accepted = sessionStorage.getItem('depofibra-form-success-v1') === '1';
+    const markerPresent = sessionStorage.getItem('depofibra-form-success-v1') === '1';
+    if (markerPresent) submittedFrom = sessionStorage.getItem('depofibra-form-origin-path-v1') || '';
     sessionStorage.removeItem('depofibra-form-success-v1');
-  } catch { /* En navegadores sin storage se mostrara el texto neutro */ }
+    // No confirmar ni medir si no se ha consumido el marcador de una sola visita.
+    accepted = markerPresent && sessionStorage.getItem('depofibra-form-success-v1') === null;
+    sessionStorage.removeItem('depofibra-form-origin-path-v1');
+  } catch { /* Sin consumo comprobado se conserva el texto neutro; el origen es auxiliar. */ }
   if (accepted) {
     const heading = document.getElementById('confirmationTitle');
     const paragraph = document.getElementById('confirmationMessage');
@@ -58,7 +63,11 @@ const description = 'Información sobre la solicitud de presupuesto desde el for
     // si el visitante aceptó las estadísticas (contenedor cargado por el aviso).
     // La landing por URL directa nunca produce este evento.
     const announceAccepted = () => {
-      (window as any).depofibraEventoConfirmado?.('quote_form_provider_accepted');
+      // Solo rutas estáticas limpias: sin query, hash ni datos personales.
+      const safeSource = /^\/(?:[a-z0-9-]+\/)*$/.test(submittedFrom) && submittedFrom.length <= 140
+        ? submittedFrom : '';
+      (window as any).depofibraEventoConfirmado?.('quote_form_provider_accepted',
+        safeSource ? {source_page_path: safeSource} : undefined);
     };
     if (document.readyState === 'complete') announceAccepted();
     else window.addEventListener('load', announceAccepted, {once: true});

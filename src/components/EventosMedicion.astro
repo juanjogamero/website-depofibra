@@ -12,17 +12,22 @@
     function activo() {
       return !!(window.google_tag_manager && window.google_tag_manager[CONTENEDOR]);
     }
-    function enviar(nombre) {
+    function enviar(nombre, datos) {
       if (!activo()) return;
       window.dataLayer = window.dataLayer || [];
-      window.dataLayer.push({ event: nombre });
+      var evento = { event: nombre };
+      // Datos opcionales sin información personal (p. ej. ruta de origen saneada).
+      if (datos && typeof datos === 'object') {
+        for (var k in datos) if (Object.prototype.hasOwnProperty.call(datos, k)) evento[k] = datos[k];
+      }
+      window.dataLayer.push(evento);
     }
     // Para la página de solicitud enviada: espera hasta 5 segundos a que el contenedor esté cargado.
-    window.depofibraEventoConfirmado = function (nombre) {
+    window.depofibraEventoConfirmado = function (nombre, datos) {
       var intentos = 0;
       var t = setInterval(function () {
         intentos++;
-        if (activo()) { clearInterval(t); enviar(nombre); }
+        if (activo()) { clearInterval(t); enviar(nombre, datos); }
         else if (intentos >= 10) { clearInterval(t); }
       }, 500);
     };

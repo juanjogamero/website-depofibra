@@ -45,6 +45,9 @@ const { title, eyebrow, description, breadcrumb, items, note, countLabel = 'mode
     </div>
   </header>
 
+  <!-- Acceso opcional por capacidades en la categoría de depósitos. Otras categorías siguen intactas. -->
+  <slot name="before-products" />
+
   <section class="pc-products" id="catalogo" aria-labelledby="pc-product-title">
     <div class="container">
       <div class="pc-products__heading">
