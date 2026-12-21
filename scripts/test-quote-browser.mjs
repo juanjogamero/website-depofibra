@@ -468,6 +468,41 @@ try {
     await categoryQa.context.close();
     console.log('PASS: /depositos/ capacidades antes de catálogo y link real 5.000 L a ' + width + ' px.');
   }
+
+  // Formulario de cuatro campos: solo lo imprescindible a la vista, WhatsApp directo,
+  // y un error en un campo opcional oculto abre el desplegable. Cero envíos reales.
+  for (const mobile of [true, false]) {
+    const formQa = await newQaPage({ mobile });
+    await formQa.page.goto(base + '/depositos/vertical-base-plana/10000-litros/', { waitUntil: 'domcontentloaded' });
+    await formQa.page.locator('.cap-btn--primary.open-quote-trigger').first().click();
+    await formQa.page.locator('#quoteName').waitFor({ state: 'visible', timeout: 8000 });
+    const visibleControls = await formQa.page.locator('#quoteForm input:visible:not([type=hidden]):not([name=_honey]), #quoteForm select:visible').evaluateAll(els => els.map(e => e.id));
+    assert.deepEqual(visibleControls, ['quoteName', 'quoteLocation', 'quotePhone', 'quoteProduct'], 'Solo cuatro campos a la vista');
+    assert.equal(await formQa.page.locator('.quote-more').evaluate(d => d.open), false);
+    const wa = formQa.page.locator('#quoteModal .quote-call a[href^="https://wa.me/"]');
+    assert.equal(await wa.count(), 1);
+    assert.equal(await wa.getAttribute('target'), '_blank');
+    assert.ok((await formQa.page.locator('#quoteModal .quote-call a[href^="tel:"]').count()) === 1);
+    // Correo inválido dentro del desplegable cerrado: se abre y recibe el foco, sin enviar.
+    await formQa.page.locator('.quote-more summary').click();
+    await formQa.page.locator('#quoteEmail').fill('esto-no-es-un-correo');
+    await formQa.page.locator('.quote-more summary').click();
+    await formQa.page.locator('#quoteName').fill('QA Formulario');
+    await formQa.page.locator('#quoteLocation').fill('Casariche');
+    await formQa.page.locator('#quotePhone').fill('000000000');
+    await formQa.page.locator('#quoteSubmit').click();
+    assert.equal(await formQa.page.locator('.quote-more').evaluate(d => d.open), true, 'El error abre el desplegable');
+    assert.equal(await formQa.page.evaluate(() => document.activeElement?.id), 'quoteEmail');
+    assert.equal(formQa.submitted.length, 0, 'Un correo inválido no envía nada');
+    // Con el formulario correcto y sin correo ni código postal, el envío simulado funciona.
+    await formQa.page.locator('#quoteEmail').fill('');
+    formQa.setProviderResult(true);
+    await formQa.page.locator('#quoteSubmit').click();
+    await formQa.page.waitForURL('**/solicitud-enviada/', { timeout: 12000 });
+    assert.equal(formQa.submitted.length, 1, 'Solo una solicitud ficticia interceptada');
+    await formQa.context.close();
+    console.log('PASS: formulario de cuatro campos, WhatsApp directo y error en campo oculto (' + (mobile ? 'móvil' : 'escritorio') + ').');
+  }
 } finally {
   await browser.close();
 }
