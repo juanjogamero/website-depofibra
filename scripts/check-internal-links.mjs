@@ -383,17 +383,17 @@ if (!comparisonPage) {
   }
 }
 const priorityCapacityCommercialChecks = [
-  ['5000-litros', '5.000', 'Depósito de agua de 5.000 litros PRFV, vertical de base plana para riego.'],
-  ['10000-litros', '10.000', 'Depósito vertical de agua de 10.000 litros (10 m³) en poliéster PRFV.'],
-  ['15000-litros', '15.000', 'Depósito de agua de 15.000 litros PRFV vertical de base plana para riego.'],
+  ['5000-litros', '5.000', 'Depósito de agua 5.000 litros para riego | Depofibra', 'Depósito vertical de 5.000 litros en poliéster PRFV para riego.'],
+  ['10000-litros', '10.000', 'Depósito de agua 10.000 litros PRFV | Depofibra', 'Depósito de agua de 10.000 litros (10 m³) en poliéster PRFV, vertical de base plana.'],
+  ['15000-litros', '15.000', 'Depósito de agua 15.000 litros PRFV | Depofibra', 'Depósito de 15.000 litros PRFV de base plana para reserva de agua y riego.'],
 ];
-for (const [slug, liters, desc] of priorityCapacityCommercialChecks) {
+for (const [slug, liters, title, desc] of priorityCapacityCommercialChecks) {
   const route = '/depositos/vertical-base-plana/' + slug + '/';
   const file = targetFile(route);
   if (!file) { errors.push('SEO capacidades prioritarias: falta ficha ' + route); continue; }
   const html = content(file);
   for (const snippet of [
-    desc, 'Pedir presupuesto de ' + liters + ' L',
+    title, desc, 'Pedir presupuesto de ' + liters + ' L',
     'href="/blog/deposito-agua-riego-por-turnos-comunidad-regantes/"',
     'href="/depositos/para-olivar/"',
     'Transporte estándar sin descarga incluida',
