@@ -259,7 +259,8 @@ test('El modal confirma las cotas sin mezclarlas con las observaciones del visit
 
 test('El separador de hidrocarburos no se clasifica como fosa séptica', () => {
   const fosa = read('src/pages/fosas-septicas/index.astro');
-  assert.match(fosa, /"title": "Separadores de hidrocarburos"[\s\S]*?"quoteProduct": "Otra consulta"/);
+  assert.match(fosa, /"title": "Separadores de hidrocarburos"[\s\S]*?"quoteProduct": "Separador de hidrocarburos"/);
+  assert.ok(!/"title": "Separadores de hidrocarburos"[\s\S]{0,400}"quoteProduct": "Fosa séptica"/.test(fosa));
   assert.match(modalSource, /if \(text\.includes\('hidrocarbur'\)\) return 'Otra consulta'/);
 });
 

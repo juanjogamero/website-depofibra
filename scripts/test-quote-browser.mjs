@@ -286,6 +286,9 @@ try {
   await separator.page.goto(base + '/fosas-septicas/', { waitUntil: 'load' });
   await separator.page.locator('.open-quote-trigger[data-note*="separador de hidrocarburos"]').first().click();
   assert.equal(await separator.page.locator('#quoteProduct').inputValue(), 'Otra consulta');
+  // El visitante ve el producto exacto y la referencia lo conserva, sin confundirlo con una fosa.
+  assert.match(await separator.page.locator('#quoteModalDesc').textContent(), /Consulta sobre: Separador de hidrocarburos\./);
+  assert.equal(await separator.page.locator('#quoteReference').inputValue(), 'Separador de hidrocarburos');
   assert.match(await separator.page.locator('#quoteContext').inputValue(), /separador de hidrocarburos/);
   assert.equal(await separator.page.locator('#quoteDetails').inputValue(), '');
   assert.equal(separator.submitted.length, 0);
