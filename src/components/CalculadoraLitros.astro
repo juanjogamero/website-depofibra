@@ -1,0 +1,110 @@
+---
+/**
+ * Calculadora orientativa de reserva de agua. Solo aritmética con los datos del visitante:
+ * litros/día × días de autonomía + margen. No incluye consumos tipo por cultivo, precios,
+ * disponibilidad ni recomendaciones de modelo. El resultado rellena la nota de la solicitud.
+ */
+---
+<section class="calc" id="calculadora-litros" aria-labelledby="calc-title">
+  <span class="calc__kicker">CALCULADORA ORIENTATIVA</span>
+  <h2 id="calc-title" class="calc__title">Calcula la reserva que necesitas</h2>
+  <p class="calc__lead">Introduce tu consumo y los días que quieres cubrir sin reponer agua. Es una operación aritmética: no sustituye mediciones reales ni el estudio de tu instalación.</p>
+  <form class="calc__form" id="calcForm" novalidate>
+    <div class="calc__field">
+      <label for="calcLitrosDia">Consumo medio (litros al día)</label>
+      <input id="calcLitrosDia" type="number" inputmode="numeric" min="1" max="1000000" step="any" placeholder="Ej.: 1500" autocomplete="off" />
+    </div>
+    <div class="calc__field">
+      <label for="calcDias">Días de autonomía</label>
+      <input id="calcDias" type="number" inputmode="numeric" min="1" max="365" step="1" placeholder="Ej.: 7" autocomplete="off" />
+    </div>
+    <div class="calc__field">
+      <label for="calcMargen">Margen de seguridad</label>
+      <select id="calcMargen">
+        <option value="0">Sin margen</option>
+        <option value="10" selected>10 %</option>
+        <option value="20">20 %</option>
+      </select>
+    </div>
+  </form>
+  <div class="calc__result" id="calcResult" role="status" aria-live="polite">
+    <p class="calc__empty">Rellena consumo y días para ver el resultado.</p>
+  </div>
+  <p class="calc__note">Un depósito de X litros nominales no garantiza X litros útiles, y una reserva mayor no aumenta el caudal ni el volumen que te corresponde recibir. Comprueba también espacio, accesos y descarga.</p>
+</section>
+
+<script>
+  const fmt = new Intl.NumberFormat('es-ES');
+  const perDay = document.getElementById('calcLitrosDia') as HTMLInputElement | null;
+  const days = document.getElementById('calcDias') as HTMLInputElement | null;
+  const margin = document.getElementById('calcMargen') as HTMLSelectElement | null;
+  const out = document.getElementById('calcResult');
+  const form = document.getElementById('calcForm');
+
+  function render() {
+    if (!perDay || !days || !margin || !out) return;
+    const l = Number(perDay.value.replace(',', '.'));
+    const d = Number(days.value.replace(',', '.'));
+    const m = Number(margin.value);
+    if (!perDay.value || !days.value) {
+      out.innerHTML = '<p class="calc__empty">Rellena consumo y días para ver el resultado.</p>';
+      return;
+    }
+    if (!(l > 0) || !(d > 0) || l > 1000000 || d > 365) {
+      out.innerHTML = '<p class="calc__error">Revisa los datos: usa números positivos (hasta 365 días).</p>';
+      return;
+    }
+    const base = l * d;
+    const total = Math.ceil(Math.round(base * (100 + m)) / 100);
+    const fmtTotal = fmt.format(total);
+    let hint: string;
+    if (total <= 15000) {
+      hint = 'Puedes comparar las fichas de <a href="/depositos/vertical-base-plana/5000-litros/">5.000 L</a>, <a href="/depositos/vertical-base-plana/10000-litros/">10.000 L</a> y <a href="/depositos/vertical-base-plana/15000-litros/">15.000 L</a> y elegir una capacidad nominal igual o superior al resultado, si el espacio y el acceso lo permiten.';
+    } else {
+      hint = 'Supera los 15.000 L: puede valorarse un único depósito de <a href="/depositos/gran-capacidad/">gran capacidad</a> o varias unidades, según espacio, accesos, conexiones y transporte.';
+    }
+    out.innerHTML =
+      '<p class="calc__figure"><strong>' + fmtTotal + ' litros</strong><span>de reserva orientativa</span></p>' +
+      '<p class="calc__detail">' + fmt.format(l) + ' L/día × ' + fmt.format(d) + ' días' + (m ? ' + ' + m + ' % de margen' : '') + '.</p>' +
+      '<p class="calc__hint">' + hint + '</p>' +
+      '<a class="calc__cta open-quote-trigger" href="/contacto/" data-contact-cta data-product="Depósito" data-summary="Reserva calculada: ' + fmtTotal + ' L" data-note="Calculadora de la guía de riego: reserva orientativa de ' + fmtTotal + ' L (' + fmt.format(l) + ' L/día × ' + fmt.format(d) + ' días' + (m ? ' + ' + m + ' % de margen' : '') + '). Confirmar uso, modelo, accesos y transporte.">Consultar un depósito para esta reserva ↗</a>';
+    // Los CTA creados después de la carga no tienen el gestor de apertura del modal: se enlaza aquí.
+    const cta = out.querySelector<HTMLElement>('.calc__cta');
+    cta?.addEventListener('click', (event) => {
+      const open = (window as any).openQuoteModalFromCalculator;
+      if (typeof open === 'function') {
+        event.preventDefault();
+        open(cta.dataset.product, cta.dataset.note, cta.dataset.summary);
+      }
+    });
+  }
+
+  [perDay, days].forEach(el => el?.addEventListener('input', render));
+  margin?.addEventListener('change', render);
+  form?.addEventListener('submit', event => event.preventDefault());
+</script>
+
+<style>
+  .calc{margin:28px 0 36px;padding:24px;border:1px solid #cfdceb;border-radius:16px;background:#f5f9fd}
+  .calc__kicker{font:800 10px/1.4 var(--font-display);letter-spacing:.12em;color:#01488e}
+  .calc__title{font:800 clamp(20px,2.2vw,26px)/1.25 var(--font-display);letter-spacing:-.035em;color:#002d59;margin:8px 0 8px}
+  .calc__lead{font-size:14px;line-height:1.7;color:#536c85;margin:0 0 16px}
+  .calc__form{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+  .calc__field{display:grid;gap:6px}
+  .calc__field label{font:700 12px var(--font-display);color:#002d59}
+  .calc__field input,.calc__field select{width:100%;min-height:46px;padding:10px 12px;border:1px solid #9fb6cc;border-radius:10px;background:#fff;color:#0f172a;font:500 16px var(--font-body)}
+  .calc__field input:focus-visible,.calc__field select:focus-visible{outline:3px solid #01488e;outline-offset:1px}
+  .calc__result{margin-top:16px;padding:16px 18px;border-radius:12px;background:#fff;border:1px solid #dbe6f1}
+  .calc__result :global(p){margin:0 0 8px}
+  .calc__result :global(.calc__figure){display:flex;flex-wrap:wrap;align-items:baseline;gap:8px;color:#002d59}
+  .calc__result :global(.calc__figure strong){font:800 clamp(26px,4vw,34px)/1.1 var(--font-display);letter-spacing:-.04em}
+  .calc__result :global(.calc__figure span){font-size:13px;color:#536c85}
+  .calc__result :global(.calc__detail){font-size:13px;color:#536c85}
+  .calc__result :global(.calc__hint){font-size:14px;line-height:1.7}
+  .calc__result :global(.calc__empty){color:#64748b;font-size:14px}
+  .calc__result :global(.calc__error){color:#9a1c1c;font-size:14px;font-weight:600}
+  .calc__result :global(.calc__cta){display:inline-flex;align-items:center;min-height:46px;margin-top:6px;padding:12px 18px;border-radius:999px;background:#01488e;color:#fff;text-decoration:none;font:800 13px var(--font-display)}
+  .calc__result :global(.calc__cta:hover){background:#002d59;color:#fff}
+  .calc__note{font-size:12px;line-height:1.6;color:#64748b;margin:12px 0 0}
+  @media(max-width:640px){.calc{padding:18px}.calc__form{grid-template-columns:1fr}}
+</style>

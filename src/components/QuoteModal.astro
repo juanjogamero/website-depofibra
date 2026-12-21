@@ -284,6 +284,9 @@ import { whatsappContactHref } from '../data/whatsappContact';
     previousFocus?.focus();
   }
 
+  // Permite que componentes con CTA creados después de la carga (p. ej. la calculadora de litros) abran el modal.
+  (window as any).openQuoteModalFromCalculator = (product?: string, note?: string, summary?: string) => openQuoteModal(product, note, summary);
+
   document.querySelectorAll<HTMLElement>('.open-quote-trigger').forEach(trigger => {
     trigger.addEventListener('click', event => {
       // Solo los dos enlaces comerciales de las fichas de depósito abren el
