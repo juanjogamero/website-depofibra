@@ -830,8 +830,10 @@ if (!sevillaFosasFile) errors.push('SEO fosas Sevilla: falta la ficha comercial'
 else {
   const html = content(sevillaFosasFile);
   for (const required of [
-    'Fosa séptica en Sevilla: compra y presupuesto',
+    'Fosa séptica en Sevilla: estanca, biológica y oxidación',
     'https://depofibra.com/fosas-septicas/sevilla/',
+    'href="/blog/fosas-septicas-homologadas-marcado-ce-documentacion/"',
+    'href="/blog/fosa-estanca-filtro-biologico-oxidacion-total/"',
     'casa de campo',
     '4 personas',
     'documentación de cada modelo',
