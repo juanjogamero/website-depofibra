@@ -46,7 +46,7 @@ export const depositFamilies: DepositFamily[] = [
       {src:'/images/depositos/vertical-base-plana/deposito-poliester-vertical-base-plana-verdes-conjunto-diferentes-tamanos.webp',alt:'Varios depósitos verticales verdes de distintas alturas colocados en línea',kind:'Fotografía de referencia'},
     ],
     titleSeo: 'Depósitos verticales de poliéster fondo plano | Depofibra',
-    metaDescription:'Depósitos verticales de poliéster PRFV con fondo plano para agua y riego. Consulta capacidades, medidas orientativas y presupuesto según modelo y destino.',
+    metaDescription:'Depósitos verticales de poliéster de 5.000 a 60.000 L con tabla de medidas, para agua y riego, con tapa, rebosadero y medidor. Presupuesto sin compromiso.',
     highlights:[
       {title:'Amplia variedad de capacidades',text:'La tabla orientativa recoge varias capacidades entre 5.000 y 60.000 litros. Se verifican las dimensiones y la posibilidad real de suministro por modelo.'},
       {title:'Medidas y accesos',text:'Comprueba diámetro exterior, altura total, portones y superficie de apoyo antes del pedido.'},
@@ -132,7 +132,7 @@ export const depositFamilies: DepositFamily[] = [
       {src:'/images/depositos/horizontal-enterrable/deposito-poliester-horizontal-enterrable-gris-en-zanja-instalacion.webp',alt:'Depósito horizontal gris colocado en una zanja con boca de acceso superior',kind:'Fotografía de referencia'},
     ],
     titleSeo:'Aljibes prefabricados de poliéster para enterrar | Depofibra',
-    metaDescription:'Aljibe prefabricado de poliéster (PRFV) para enterrar. Compara medidas, cargas del terreno, accesos y conexiones antes de pedir presupuesto.',
+    metaDescription:'Aljibes de poliéster para enterrar: el agua se mantiene fresca y la parcela queda libre. Compara medidas por capacidad y pide presupuesto sin compromiso.',
     highlights:[
       {title:'Uso enterrado',text:'La elección debe partir de un modelo diseñado expresamente para enterramiento.'},
       {title:'Terreno y cargas',text:'Condiciones del suelo y profundidad requieren verificación técnica.'},
