@@ -42,8 +42,9 @@ interface Props {
   guideRows: GuideRow[];
   faqs: FAQ[];
   feature?: Feature;
+  alternates?: { hreflang: string; path: string }[];
 }
-const {nav,title,eyebrow,description,seoTitle,canonicalPath,breadcrumb,localLink,intro,items,note,guideTitle,guideDescription,guideRows,faqs,feature}=Astro.props;
+const {nav,title,eyebrow,description,seoTitle,canonicalPath,breadcrumb,localLink,intro,items,note,guideTitle,guideDescription,guideRows,faqs,feature,alternates}=Astro.props;
 const path = canonicalPath ?? (nav === 'depositos' ? '/depositos/' : nav === 'piscinas' ? '/piscinas/' : nav === 'fosas' ? '/fosas-septicas/' : '/cubas-cisternas/');
 const crumbs = breadcrumb ?? (nav === 'depositos' ? 'Depósitos' : nav === 'piscinas' ? 'Piscinas' : nav === 'fosas' ? 'Fosas sépticas' : 'Cubas y cisternas');
 const categoryShort = nav === 'depositos' ? 'tipos de depósito' : nav === 'piscinas' ? 'modelos de referencia' : nav === 'fosas' ? 'sistemas' : 'configuraciones';
@@ -87,7 +88,7 @@ const catalogItems = items.map(item => ({
   quoteNote: item.quoteNote ?? item.name,
 }));
 ---
-<Layout title={seoTitle ?? `${title} | Depofibra`} description={description} canonical={`https://depofibra.com${path}`} ogImage={socialImage} ogImageAlt={socialImageAlt} activeNav={activeNav}>
+<Layout title={seoTitle ?? `${title} | Depofibra`} description={description} canonical={`https://depofibra.com${path}`} ogImage={socialImage} ogImageAlt={socialImageAlt} activeNav={activeNav} alternates={alternates}>
   <Fragment slot="head">
     <script type="application/ld+json" set:html={JSON.stringify({
       '@context':'https://schema.org', '@type':'CollectionPage', name:title,

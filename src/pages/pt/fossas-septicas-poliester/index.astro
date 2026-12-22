@@ -1,0 +1,136 @@
+---
+/**
+ * Página em português (Portugal) para fossas sépticas PRFV.
+ * Não afirma homologações, licenças nem desempenho de nenhum modelo.
+ */
+import Layout from '../../../layouts/Layout.astro';
+import { whatsappNumber } from '../../../data/whatsappContact';
+
+const path = '/pt/fossas-septicas-poliester/';
+const canonical = `https://depofibra.com${path}`;
+const waText = 'Olá, estou a ver as fossas sépticas de poliéster na depofibra.com e quero um orçamento. A minha localidade em Portugal é: ';
+const waHref = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(waText)}`;
+const mailHref = `mailto:depofibra21@gmail.com?subject=${encodeURIComponent('Orçamento de fossa séptica de poliéster (Portugal)')}`;
+const borba = 'https://www.cm-borba.pt/wp-content/uploads/2023/01/Utilizacao-de-fossas-seticas-individuais.pdf';
+const rows = [2, 4, 6, 8, 10].map(p => ({ p, v: p * 400, q: p * 200 }));
+const fmt = (n: number) => new Intl.NumberFormat('pt-PT').format(n);
+
+const faqs = [
+  { q: 'Que tamanho de fossa séptica preciso para uma casa de 4 pessoas?', a: 'Como ponto de partida, cerca de 1.500 a 2.000 litros úteis para uma habitação de 4 pessoas com uso permanente. O tamanho final depende do uso (permanente ou de fim de semana) e da tabela do fabricante para cada modelo.' },
+  { q: 'Preciso de licença para instalar uma fossa séptica?', a: 'Em geral, sim. É preciso comprovar junto da Câmara Municipal que não há rede pública de saneamento disponível e, quando há descarga, obter o parecer e a licença da Agência Portuguesa do Ambiente. Confirme os passos na sua Câmara.' },
+  { q: 'Qual a diferença entre fossa estanque e fossa com filtro biológico?', a: 'A estanque só armazena e é esvaziada por limpa-fossas; a fossa com filtro biológico trata a água antes da descarga, normalmente sem eletricidade. A oxidação total areja a água com um equipamento elétrico.' },
+  { q: 'De quanto em quanto tempo se limpa a fossa?', a: 'A estanque esvazia-se quando enche; as fossas com tratamento, segundo regras municipais como as de Borba, devem ser limpas no máximo a cada 2 anos, pela Câmara ou entidade autorizada.' },
+  { q: 'Entregam fossas sépticas em Portugal?', a: 'Sim, estudamos pedidos com destino em Portugal continental. O transporte é orçamentado conforme o modelo e a localidade; a descarga não está incluída no transporte normal.' },
+  { q: 'A Depofibra fabrica as fossas?', a: 'Não. A Depofibra comercializa fossas de poliéster reforçado com fibra de vidro (PRFV) de fabricantes externos e confirma modelo e documentação em cada orçamento.' },
+];
+
+const structuredData = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    { '@type': 'WebPage', '@id': canonical, url: canonical, name: 'Fossas sépticas de poliéster para Portugal', inLanguage: 'pt-PT', isPartOf: { '@id': 'https://depofibra.com/#website' }, about: { '@id': 'https://depofibra.com/#organization' } },
+    { '@type': 'FAQPage', mainEntity: faqs.map(f => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) },
+  ],
+};
+---
+<Layout
+  title="Fossas sépticas de poliéster para Portugal | Depofibra"
+  description="Fossas sépticas de poliéster para casas de campo em Portugal: estanque, filtro biológico ou oxidação total. Ajudamos a escolher o tamanho. Orçamento grátis."
+  canonical={canonical}
+  lang="pt"
+  alternates={[
+    { hreflang: 'pt-PT', path },
+    { hreflang: 'es-ES', path: '/fosas-septicas/' },
+    { hreflang: 'x-default', path: '/fosas-septicas/' },
+  ]}
+  ogImage="/images/productos/categoria-fosas.jpg"
+  ogImageAlt="Equipamentos de saneamento de referência"
+  activeNav="fosas"
+>
+  <Fragment slot="head">
+    <script type="application/ld+json" set:html={JSON.stringify(structuredData)} />
+  </Fragment>
+  <article class="pt-page">
+    <header class="pt-hero">
+      <div class="pt-wrap pt-hero__grid">
+        <div>
+          <p class="pt-eyebrow">PORTUGAL · FOSSAS SÉPTICAS PRFV</p>
+          <h1>Fossas sépticas de poliéster para Portugal</h1>
+          <p class="pt-lead">Para uma casa de campo de 4 pessoas, uma fossa séptica de cerca de 1.500 a 2.000 litros úteis é o ponto de partida habitual. Se não puder haver descarga, a solução é uma fossa estanque esvaziada por limpa-fossas. Ajudamos a escolher entre fossa estanque, fossa com filtro biológico e oxidação total, e orçamentamos o transporte até à sua localidade.</p>
+          <div class="pt-actions">
+            <a class="pt-btn pt-btn--wa" href={waHref} target="_blank" rel="noopener">Pedir orçamento por WhatsApp</a>
+            <a class="pt-btn" href={mailHref}>Pedir orçamento por e-mail</a>
+          </div>
+          <p class="pt-note">A Depofibra comercializa fossas de fabricantes externos a partir de Casariche (Sevilha, Espanha). Modelo, documentação e transporte confirmam-se em cada orçamento.</p>
+        </div>
+        <img src="/images/productos/categoria-fosas.jpg" alt="Equipamentos de saneamento de referência; fotografia representativa da família" width="900" height="900" fetchpriority="high" />
+      </div>
+    </header>
+
+    <section class="pt-wrap pt-section">
+      <h2>Três tipos de fossa</h2>
+      <div class="pt-cols">
+        <div><h3>Fossa estanque</h3><p>Armazena sem descarregar e é esvaziada por limpa-fossas. O tamanho decide a frequência: 4 pessoas produzem cerca de 800 litros por dia, por isso uma estanque de 10.000 litros enche em cerca de 12 dias.</p></div>
+        <div><h3>Fossa com filtro biológico</h3><p>Decanta os sólidos e trata a água num leito onde atuam as bactérias, normalmente sem eletricidade. A opção habitual em habitações isoladas com descarga licenciada.</p></div>
+        <div><h3>Oxidação total</h3><p>Areja a água com um equipamento elétrico para obter uma água de saída de melhor qualidade, com mais manutenção e consumo elétrico.</p></div>
+      </div>
+    </section>
+
+    <section class="pt-wrap pt-section">
+      <h2>Tamanho orientativo por número de pessoas</h2>
+      <p>Cálculo de exemplo com 200 litros de águas residuais por pessoa e dia e cerca de dois dias de retenção. Não substitui a tabela do fabricante.</p>
+      <div class="pt-table">
+        <table>
+          <thead><tr><th scope="col">Pessoas</th><th scope="col">Volume útil orientativo</th><th scope="col">Águas residuais por dia</th></tr></thead>
+          <tbody>{rows.map(r => <tr><th scope="row">{r.p}</th><td>{fmt(r.v)} L</td><td>{fmt(r.q)} L</td></tr>)}</tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="pt-wrap pt-section">
+      <h2>Licenças em Portugal</h2>
+      <p>A fossa individual só é admitida quando não há rede pública de saneamento disponível; em muitos municípios, se a rede estiver a menos de 20 metros do limite da propriedade, a ligação é obrigatória. O processo habitual passa por um documento da Câmara Municipal que comprove a impossibilidade de ligação, o projeto, o parecer da Agência Portuguesa do Ambiente e, havendo descarga, a respetiva licença. As lamas são recolhidas pela Câmara ou por entidade autorizada.</p>
+      <p>Fonte: <a href={borba} target="_blank" rel="noopener noreferrer">Câmara Municipal de Borba — utilização de fossas séticas individuais</a>. As regras concretas variam por município: confirme-as na sua Câmara.</p>
+    </section>
+
+    <section class="pt-wrap pt-section">
+      <h2>Pedido de orçamento</h2>
+      <p>Indique o número de pessoas e o uso da casa, se há licença de descarga ou se a fossa deve ser estanque, o acesso para o camião e a localidade com código postal. Também comercializamos <a href="/pt/reservatorios-agua-poliester/">reservatórios de água em poliéster</a> para casas sem rede. Pode ver as fichas técnicas em <a href="/fosas-septicas/" hreflang="es">espanhol</a>.</p>
+    </section>
+
+    <section class="pt-wrap pt-section">
+      <h2>Perguntas frequentes</h2>
+      {faqs.map(f => <details class="pt-faq"><summary>{f.q}</summary><p>{f.a}</p></details>)}
+      <div class="pt-actions">
+        <a class="pt-btn pt-btn--wa" href={waHref} target="_blank" rel="noopener">Falar por WhatsApp</a>
+      </div>
+    </section>
+  </article>
+</Layout>
+
+<style>
+  .pt-page { color: var(--color-dark); }
+  .pt-wrap { width: min(var(--content-width), 100% - 32px); margin-inline: auto; }
+  .pt-hero { background: var(--color-primary-light); padding: clamp(32px, 6vw, 72px) 0; }
+  .pt-hero__grid { display: grid; grid-template-columns: 1.2fr .8fr; gap: clamp(24px, 4vw, 56px); align-items: center; }
+  .pt-hero img { width: 100%; height: auto; border-radius: var(--radius-lg); }
+  .pt-eyebrow { font: 800 12px/1.4 var(--font-display); letter-spacing: .08em; color: var(--color-primary); margin: 0 0 12px; }
+  .pt-hero h1 { font: 800 clamp(2rem, 4.5vw, 3.2rem)/1.1 var(--font-display); color: var(--color-primary-dark); margin: 0 0 16px; }
+  .pt-lead { font: 400 17px/1.7 var(--font-body); color: var(--color-gray-700); margin: 0; }
+  .pt-note { font: 400 13px/1.6 var(--font-body); color: var(--color-gray-500); margin-top: 16px; }
+  .pt-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px; }
+  .pt-btn { display: inline-flex; align-items: center; padding: 14px 22px; border-radius: var(--radius-pill); border: 1px solid var(--color-primary); color: var(--color-primary); font: 750 14px/1 var(--font-display); text-decoration: none; }
+  .pt-btn--wa { background: var(--color-whatsapp); border-color: var(--color-whatsapp); color: var(--color-white); }
+  .pt-section { padding: clamp(32px, 5vw, 56px) 0; border-bottom: 1px solid var(--color-gray-200); }
+  .pt-section h2 { font: 800 clamp(1.4rem, 3vw, 2rem)/1.2 var(--font-display); color: var(--color-primary-dark); margin: 0 0 16px; }
+  .pt-section p, .pt-list li { font: 400 15px/1.75 var(--font-body); color: var(--color-gray-700); max-width: 75ch; }
+  .pt-cols { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+  .pt-cols h3 { font: 750 16px/1.4 var(--font-display); margin: 0 0 8px; }
+  .pt-table { overflow-x: auto; }
+  .pt-table table { border-collapse: collapse; width: 100%; max-width: 640px; font: 600 14px/1.5 var(--font-body); }
+  .pt-table th, .pt-table td { padding: 10px 12px; border-bottom: 1px solid var(--color-gray-200); text-align: left; }
+  .pt-table thead { background: var(--color-primary-light); }
+  .pt-faq { border-bottom: 1px solid var(--color-gray-200); padding: 14px 0; }
+  .pt-faq summary { cursor: pointer; font: 750 15px/1.5 var(--font-display); }
+  .pt-faq p { margin: 10px 0 0; }
+  @media (max-width: 760px) { .pt-hero__grid, .pt-cols { grid-template-columns: 1fr; } }
+</style>
