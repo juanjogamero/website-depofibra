@@ -1,0 +1,136 @@
+---
+/**
+ * Página SEO comercial: depósitos de agua para casas de campo y viviendas rurales.
+ * No acredita aptitud para consumo humano de ningún modelo sin su documentación.
+ * Diseño existente: CategoryInterior sin CSS nuevo.
+ */
+import CategoryInterior from '../../../components/CategoryInterior.astro';
+
+const page = {
+  "nav": "depositos",
+  "title": "Depósitos de agua para casa de campo y vivienda rural",
+  "seoTitle": "Depósito de agua para casa de campo | Depofibra",
+  "canonicalPath": "/depositos/casa-de-campo/",
+  "breadcrumb": "Depósitos para casa de campo",
+  "eyebrow": "CASAS DE CAMPO, CORTIJOS Y VIVIENDAS SIN RED",
+  "description": "Depósitos de poliéster para casa de campo, cortijo o vivienda rural sin red de agua: cuántos litros necesitas, qué formato elegir y qué pedir si es para beber.",
+  "intro": "Para una casa de campo de 4 personas que quiere 15 días de autonomía, un depósito de unos 8.000 litros es un buen punto de partida: el INE sitúa el consumo de los hogares en 128 litros por persona y día. Depofibra comercializa depósitos de poliéster reforzado con fibra de vidrio (PRFV) de fabricantes externos, verticales, con patas o para enterrar, para casas de campo, cortijos y viviendas sin red o con cortes frecuentes. Te ayudamos a calcular los litros, elegir el formato y organizar la entrega en tu finca.",
+  "items": [
+    {
+      "id": "vertical-casa",
+      "href": "/depositos/vertical-base-plana/",
+      "name": "Depósito vertical de base plana",
+      "subtitle": "Reserva en superficie · de 5.000 a 60.000 L",
+      "image": "/images/depositos/vertical-base-plana/deposito-poliester-vertical-base-plana-blanco-escala-frontal.webp",
+      "mediaCaption": "Fotografía representativa de la familia, no de una vivienda concreta",
+      "tags": [
+        "vertical",
+        "superficie",
+        "reserva"
+      ],
+      "specification": "Vertical · base plana",
+      "quoteProduct": "Depósito vertical de base plana",
+      "quoteNote": "Consulta de depósito para casa de campo; confirmar uso del agua, personas, autonomía, solera y accesos.",
+      "detail": "La opción más habitual junto a la casa: ocupa poca superficie y admite desde 5.000 litros. Necesita una solera plana y resistente; el diámetro, la cota y las tomas se confirman por modelo."
+    },
+    {
+      "id": "patas-casa",
+      "href": "/depositos/vertical-con-patas/",
+      "name": "Depósito vertical con patas",
+      "subtitle": "Elevado · facilita el vaciado por gravedad",
+      "image": "/images/depositos/vertical-con-patas/deposito-poliester-vertical-con-patas-verde-con-estructura-metalica.webp",
+      "mediaCaption": "Imagen orientativa de una configuración con apoyos, no una instalación doméstica",
+      "tags": [
+        "vertical",
+        "elevado",
+        "reserva"
+      ],
+      "specification": "Vertical · con patas",
+      "quoteProduct": "Depósito vertical con patas",
+      "quoteNote": "Consulta de depósito elevado para casa de campo; confirmar estructura, capacidad, presión necesaria y accesos.",
+      "detail": "Al estar elevado ayuda a sacar el agua por gravedad, por ejemplo para riego o limpieza. Para la presión de grifos y duchas suele hacer falta un grupo de presión; la estructura se valida para la instalación real."
+    },
+    {
+      "id": "enterrable-casa",
+      "href": "/depositos/horizontal-enterrable/",
+      "name": "Aljibe horizontal para enterrar",
+      "subtitle": "Bajo tierra · agua más fresca y parcela despejada",
+      "image": "/images/depositos/horizontal-enterrable/deposito-poliester-horizontal-enterrable-gris-registro-lateral.webp",
+      "mediaCaption": "Fotografía de un depósito enterrable de referencia, no de una vivienda concreta",
+      "tags": [
+        "horizontal",
+        "enterrado",
+        "reserva"
+      ],
+      "specification": "Horizontal · enterrable",
+      "quoteProduct": "Depósito horizontal enterrable",
+      "quoteNote": "Consulta de aljibe enterrado para casa de campo; confirmar uso del agua, terreno, nivel freático y accesos.",
+      "detail": "El aljibe de toda la vida, en poliéster: no se ve, protege el agua del sol y del calor y libera el patio. Exige un modelo enterrable, excavación y las instrucciones de instalación del fabricante."
+    }
+  ],
+  "note": "Las imágenes son de familias de referencia. La aptitud para agua de consumo humano, las medidas, las tomas, el precio y la entrega se confirman para cada modelo antes del presupuesto. El transporte estándar no incluye la descarga.",
+  "guideTitle": "Cómo elegir el depósito de agua de una casa de campo",
+  "guideDescription": "Tres preguntas deciden casi todo: cuántas personas viven, cada cuánto puedes reponer agua y para qué la vas a usar. El resto, formato y ubicación, se ajusta a tu parcela.",
+  "guideRows": [
+    {
+      "title": "1. Calcula los litros con tu consumo real",
+      "detail": "Multiplica personas × litros por persona y día × días de autonomía. Con la media de 128 litros que publica el INE, 4 personas y 15 días suman 7.680 litros: un depósito de 8.000 litros. Si también riegas un huerto o tienes animales, súmalo aparte."
+    },
+    {
+      "title": "2. Mira de dónde llega el agua",
+      "detail": "No es lo mismo llenar con camión cisterna que con un pozo de poco caudal o con agua de lluvia. Si dependes de un camión, el depósito debe admitir al menos una carga completa más una reserva; si es un pozo o la lluvia, revisa las guías de agua de pozo y de lluvia."
+    },
+    {
+      "title": "3. Distingue agua para beber y agua para otros usos",
+      "detail": "Si el agua es para consumo humano, el modelo debe contar con documentación que acredite su aptitud y el agua necesita su propio control sanitario. Para riego, limpieza o cisternas del baño, los requisitos son distintos. Dínoslo desde el principio para proponerte la referencia adecuada."
+    },
+    {
+      "title": "4. Elige formato y sitio",
+      "detail": "Vertical si tienes una zona plana junto a la casa; con patas si quieres aprovechar la gravedad; enterrado si prefieres que no se vea y el agua se mantenga más fresca. Deja acceso para el llenado y la limpieza."
+    },
+    {
+      "title": "5. No te olvides del saneamiento",
+      "detail": "Una vivienda sin red de agua suele tampoco tener alcantarillado. Si vas a necesitar una fosa séptica, aprovecha el mismo transporte: consulta qué tamaño necesitas según las personas."
+    },
+    {
+      "title": "6. Prepara la entrega",
+      "detail": "Indica código postal, estado del camino, anchura de portones y si hay medios para descargar. Muchas casas de campo tienen accesos estrechos o de tierra: es mejor saberlo antes. El transporte estándar no incluye la descarga."
+    }
+  ],
+  "localLink": {
+    "href": "/fosas-septicas/",
+    "label": "Fosas sépticas para viviendas sin alcantarillado"
+  },
+  "faqs": [
+    {
+      "question": "¿Qué tamaño de depósito necesito para una casa de campo?",
+      "answer": "Multiplica personas × 128 litros por persona y día (media del INE) × días de autonomía. Para 4 personas y 15 días salen unos 7.700 litros, así que un depósito de 8.000 litros es un buen punto de partida. Si riegas o tienes animales, añade ese consumo."
+    },
+    {
+      "question": "¿Puedo beber el agua de un depósito de poliéster?",
+      "answer": "Solo si el modelo tiene documentación que acredite su aptitud para agua de consumo humano y el agua recibe el tratamiento y control sanitario que corresponda. No todos los depósitos de PRFV sirven para ese uso: lo confirmamos por referencia."
+    },
+    {
+      "question": "¿Es mejor enterrado o en superficie?",
+      "answer": "En superficie es más barato de instalar y fácil de revisar. Enterrado no se ve, protege el agua del sol y del calor y libera espacio, pero necesita un modelo enterrable y excavación."
+    },
+    {
+      "question": "¿Necesito un grupo de presión?",
+      "answer": "Para grifos y duchas, normalmente sí: un depósito en el suelo no da presión por sí solo, y uno elevado aporta poca. El grupo de presión lo dimensiona tu fontanero según la vivienda."
+    },
+    {
+      "question": "¿Cada cuánto hay que limpiar el depósito?",
+      "answer": "Depende del uso del agua y de las indicaciones del fabricante. Si es para consumo humano, sigue el programa de mantenimiento y control que corresponda; elige un modelo con boca de acceso que permita limpiarlo."
+    },
+    {
+      "question": "¿Entregáis en fincas con caminos de tierra?",
+      "answer": "Sí, se estudia cada destino. Indícanos el estado del camino, curvas, portones y medios de descarga para confirmar el transporte. La descarga no está incluida en el transporte estándar."
+    }
+  ]
+};
+---
+<CategoryInterior {...page}>
+  <p slot="related-destinations" class="body-lg">
+    El dato de consumo procede de la <a href="https://ine.es/dyngs/Prensa/es/ESSA2024.htm" target="_blank" rel="noopener noreferrer">Encuesta sobre el suministro y saneamiento del agua del INE (2024)</a>. Si el agua llega de un pozo, revisa <a href="/depositos/agua-de-pozo/">cómo acumular agua de pozo</a>; si la recoges del tejado, la guía de <a href="/depositos/agua-de-lluvia/">depósitos para agua de lluvia</a>. Para agua de consumo, consulta la <a href="/blog/depositos-poliester-agua-potable-documentacion/">documentación que debe tener un depósito para agua potable</a>. Puedes comparar las fichas de <a href="/depositos/vertical-base-plana/5000-litros/">5.000</a>, <a href="/depositos/vertical-base-plana/10000-litros/">10.000</a> y <a href="/depositos/vertical-base-plana/15000-litros/">15.000 litros</a>.
+  </p>
+</CategoryInterior>
