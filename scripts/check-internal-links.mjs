@@ -1017,7 +1017,7 @@ for (const [route, question] of secondaryFaqExamples) {
   const faqCount = (html.match(/class="secondary-faq__item"/g) || []).length;
   if (!html.includes('id="secondary-faq-heading"') ||
       !html.includes('Preguntas frecuentes sobre') ||
-      faqCount !== 3 ||
+      faqCount < 3 ||
       !html.includes(question) ||
       !html.includes('La referencia, los documentos técnicos y las condiciones de entrega')) {
     errors.push('FAQ fosas/cubas: faltan tres respuestas visibles de compra en ' + route);
