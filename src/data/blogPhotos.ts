@@ -6,6 +6,13 @@ export interface BlogPhoto {
   src: string; alt: string; fallback: string; credit: string; creditUrl: string;
 }
 export const blogPhotos: Record<string, BlogPhoto> = {
+  "limpiar-deposito-agua-poliester": {
+    "src": "/images/depositos/tipo-vaso/deposito-poliester-tipo-vaso-blancos-vista-interior.webp",
+    "alt": "Dos depósitos blancos de poliéster, uno tumbado que muestra la superficie interior; fotografía de referencia del catálogo",
+    "fallback": "/images/productos/categoria-depositos.jpg",
+    "credit": "Fotografía de referencia del catálogo",
+    "creditUrl": "https://depofibra.com/depositos/tipo-vaso/"
+  },
   "poliester-vs-plastico-pehd": {
     "src": "/images/depositos/vertical-base-plana/deposito-poliester-vertical-base-plana-blanco-escala-frontal.webp",
     "alt": "Depósito vertical blanco de poliéster reforzado con fibra de vidrio del catálogo, fotografía ilustrativa de PRFV; no se muestra un depósito PEHD",
