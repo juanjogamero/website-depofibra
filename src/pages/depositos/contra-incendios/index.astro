@@ -1,0 +1,136 @@
+---
+/**
+ * Página SEO comercial: depósitos para reserva de agua contra incendios.
+ * No acredita conformidad con RIPCI ni UNE 23500 para ningún modelo concreto.
+ * Diseño existente: CategoryInterior sin CSS nuevo.
+ */
+import CategoryInterior from '../../../components/CategoryInterior.astro';
+
+const page = {
+  "nav": "depositos",
+  "title": "Depósitos de agua contra incendios de poliéster",
+  "seoTitle": "Depósitos de agua contra incendios de poliéster | Depofibra",
+  "canonicalPath": "/depositos/contra-incendios/",
+  "breadcrumb": "Depósitos contra incendios",
+  "eyebrow": "RESERVA DE AGUA CONTRA INCENDIOS · NAVES, INDUSTRIAS Y FINCAS",
+  "description": "Depósitos y aljibes de poliéster PRFV para la reserva de agua contra incendios de naves, industrias y fincas. Te ayudamos con capacidad, formato y entrega.",
+  "intro": "Un depósito de agua contra incendios guarda la reserva que alimenta los equipos de extinción de una nave, una industria, una urbanización o una finca. Depofibra comercializa depósitos y aljibes de poliéster reforzado con fibra de vidrio (PRFV) de fabricantes externos, de superficie o para enterrar, con capacidades de referencia hasta 60.000 litros y combinaciones de varias unidades para reservas mayores. La capacidad la fija el proyecto de protección contra incendios y la instalación la realiza una empresa habilitada: nosotros estudiamos el depósito que encaja en ese proyecto y te lo hacemos llegar.",
+  "items": [
+    {
+      "id": "enterrable-incendios",
+      "href": "/depositos/horizontal-enterrable/",
+      "name": "Aljibe horizontal para enterrar",
+      "subtitle": "Reserva bajo rasante · libera superficie en la parcela",
+      "image": "/images/depositos/horizontal-enterrable/deposito-poliester-horizontal-enterrable-gris-registro-lateral.webp",
+      "mediaCaption": "Fotografía de un depósito enterrable de referencia, no de una instalación contra incendios",
+      "tags": [
+        "horizontal",
+        "enterrado",
+        "reserva"
+      ],
+      "specification": "Horizontal · enterrable",
+      "quoteProduct": "Depósito horizontal enterrable",
+      "quoteNote": "Consulta de depósito para reserva de agua contra incendios enterrada; confirmar proyecto, capacidad útil, conexiones, terreno y destino.",
+      "detail": "Es el formato habitual cuando no se quiere ocupar superficie o la reserva es grande. Debe ser una referencia diseñada para enterrar e instalarse según las instrucciones del fabricante, con estudio del terreno, el nivel freático y las cargas. Las tomas de aspiración y llenado se definen con el proyecto."
+    },
+    {
+      "id": "vertical-incendios",
+      "href": "/depositos/vertical-base-plana/",
+      "name": "Depósito vertical de base plana",
+      "subtitle": "Reserva en superficie · ocupa poca planta",
+      "image": "/images/depositos/vertical-base-plana/deposito-poliester-vertical-base-plana-blanco-escala-frontal.webp",
+      "mediaCaption": "Fotografía representativa de la familia, no de una instalación contra incendios",
+      "tags": [
+        "vertical",
+        "superficie",
+        "reserva"
+      ],
+      "specification": "Vertical · base plana",
+      "quoteProduct": "Depósito vertical de base plana",
+      "quoteNote": "Consulta de depósito vertical para reserva contra incendios; confirmar proyecto, capacidad útil, tomas, solera y accesos.",
+      "detail": "Encaja cuando hay altura libre y una solera adecuada junto a la sala de bombas. Las capacidades de referencia van de 5.000 a 60.000 litros; el diámetro, la cota de ficha y la posición de las tomas se confirman por modelo."
+    },
+    {
+      "id": "horizontal-incendios",
+      "href": "/depositos/horizontal-con-cunas/",
+      "name": "Depósito horizontal con cunas",
+      "subtitle": "Reserva en superficie · menor altura",
+      "image": "/images/depositos/horizontal-con-cunas/deposito-poliester-horizontal-con-cunas-verde-vista-perspectiva.webp",
+      "mediaCaption": "Fotografía de un depósito horizontal de referencia, no de una instalación contra incendios",
+      "tags": [
+        "horizontal",
+        "superficie",
+        "reserva"
+      ],
+      "specification": "Horizontal · con cunas",
+      "quoteProduct": "Depósito horizontal con cunas",
+      "quoteNote": "Consulta de depósito horizontal en superficie para reserva contra incendios; confirmar proyecto, apoyos, tomas y accesos.",
+      "detail": "Útil si la altura disponible es limitada y hay espacio a lo largo. Apoya sobre las cunas previstas por el fabricante; conviene revisar maniobra de descarga, acceso para mantenimiento y conexión con el grupo de bombeo."
+    }
+  ],
+  "note": "Las imágenes son de familias de referencia, no de instalaciones contra incendios. El depósito no sustituye al proyecto ni a la instalación del sistema: la capacidad útil, las conexiones, la documentación del modelo, el precio y la entrega se confirman antes del presupuesto. El transporte estándar no incluye la descarga.",
+  "guideTitle": "Qué necesitas para pedir un depósito contra incendios",
+  "guideDescription": "La pregunta útil no es «cuántos litros caben», sino qué reserva exige tu proyecto y dónde va a ir. Con esos dos datos podemos proponerte formato, capacidad y entrega sin hacerte perder tiempo.",
+  "guideRows": [
+    {
+      "title": "1. Parte del proyecto, no de los litros",
+      "detail": "La reserva la calcula el proyectista a partir del caudal y del tiempo de funcionamiento que exige el riesgo protegido. El sistema está regulado por el Reglamento de instalaciones de protección contra incendios (Real Decreto 513/2017) y la norma UNE 23500 de abastecimiento de agua contra incendios; el depósito es una pieza de ese sistema."
+    },
+    {
+      "title": "2. Decide si va enterrado o en superficie",
+      "detail": "Enterrado libera la parcela y protege el agua del sol, pero exige un modelo enterrable, excavación y estudio del terreno. En superficie es más sencillo de instalar y revisar, y necesita solera, altura o longitud libre según el formato."
+    },
+    {
+      "title": "3. Define tomas de aspiración, llenado y rebosadero",
+      "detail": "Indica posición y diámetro de cada toma según el proyecto y el grupo de bombeo. Las entradas y salidas se estudian con el fabricante para cada referencia; el grupo de bombeo, el cuadro y la red no forman parte del depósito."
+    },
+    {
+      "title": "4. Pide la documentación que necesitará el instalador",
+      "detail": "Ficha técnica con capacidad útil y dimensiones, instrucciones de instalación y los documentos que exija el proyecto. Los confirmamos por modelo antes de la oferta; no se dan por supuestas certificaciones para toda la gama."
+    },
+    {
+      "title": "5. Fincas y viviendas en zona forestal",
+      "detail": "Si la reserva es para autoprotección de una finca o una vivienda rodeada de monte, consulta el plan o la ordenanza de tu comunidad autónoma o ayuntamiento: algunos piden puntos de agua accesibles. Un depósito de superficie con toma accesible suele ser la solución más práctica."
+    },
+    {
+      "title": "6. Prepara la entrega",
+      "detail": "Facilita código postal, accesos del camión y medios de descarga. Las reservas grandes pueden plantearse con varias unidades si el acceso o el espacio lo requieren. El transporte estándar no incluye la descarga."
+    }
+  ],
+  "localLink": {
+    "href": "/blog/depositos-gran-capacidad-20000-60000-litros/",
+    "label": "Guía de depósitos de gran capacidad (20.000–60.000 L)"
+  },
+  "faqs": [
+    {
+      "question": "¿Qué capacidad debe tener un depósito contra incendios?",
+      "answer": "La fija el proyecto: en esencia, el caudal que necesitan los equipos multiplicado por el tiempo que deben funcionar. Por ejemplo, un caudal de 1.000 litros por minuto durante 60 minutos supone 60.000 litros. Es un ejemplo de cálculo, no un requisito: tu proyectista indicará la reserva exigida."
+    },
+    {
+      "question": "¿Se puede usar un depósito de poliéster para la reserva contra incendios?",
+      "answer": "Sí, los depósitos de PRFV se emplean como reserva de agua, también enterrados. El proyecto debe aceptar el modelo concreto y su documentación, que confirmamos con el fabricante antes de la oferta."
+    },
+    {
+      "question": "¿Es mejor enterrado o en superficie?",
+      "answer": "Depende de la parcela. Enterrado no ocupa espacio y protege el agua del sol, pero exige excavación y un modelo enterrable. En superficie la instalación es más sencilla y la revisión más cómoda, si hay espacio y solera."
+    },
+    {
+      "question": "¿Incluís el grupo de bombeo y la instalación?",
+      "answer": "No. Depofibra suministra el depósito. El grupo de bombeo, la red y la puesta en marcha corresponden a una empresa instaladora habilitada, como exige el reglamento."
+    },
+    {
+      "question": "¿Puedo usar el mismo depósito para riego y contra incendios?",
+      "answer": "Solo si el proyecto garantiza que la reserva contra incendios queda siempre disponible, por ejemplo con tomas a distinta altura. No debe darse por hecho: consúltalo con el proyectista."
+    },
+    {
+      "question": "¿Entregáis fuera de Andalucía?",
+      "answer": "Sí, estudiamos solicitudes en distintas zonas de España y Portugal según modelo y logística. El transporte se calcula por destino y la descarga no está incluida en el transporte estándar."
+    }
+  ]
+};
+---
+<CategoryInterior {...page}>
+  <p slot="related-destinations" class="body-lg">
+    La normativa aplicable está en el <a href="https://www.boe.es/eli/es/rd/2017/05/22/513" target="_blank" rel="noopener noreferrer">Real Decreto 513/2017 (BOE)</a> y en la <a href="https://www.en.une.org/salainformaciondocumentos/NP%20Norma%20UNE%20abastecimiento%20agua%20contra%20incendios%20nov-18.pdf" target="_blank" rel="noopener noreferrer">norma UNE 23500 (nota de UNE)</a>. Para comparar formatos, revisa el <a href="/depositos/horizontal-enterrable/">depósito horizontal enterrable</a>, los <a href="/depositos/vertical-base-plana/">verticales de base plana</a> y los <a href="/depositos/horizontal-con-cunas/">horizontales con cunas</a>. Si la reserva supera los 20.000 litros, consulta las opciones de <a href="/depositos/gran-capacidad/">depósitos de gran capacidad</a>.
+  </p>
+</CategoryInterior>
