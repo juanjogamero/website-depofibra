@@ -59,12 +59,13 @@ export const capacityLandings: CapacityLanding[] = [
     titleSeo: 'Depósito de agua 10.000 litros en poliéster | Depofibra',
     metaDescription: 'Depósito vertical de agua de 10.000 litros (10 m³) en poliéster PRFV. Consulta medidas de referencia, conexiones y transporte por destino.',
     h1: 'Depósito de agua de 10.000 litros en poliéster',
-    lead: 'Depósito vertical de poliéster para almacenar 10.000 litros de agua de riego (10 m³) en superficie. Antes de solicitar presupuesto, comprueba el uso previsto, el espacio para instalarlo, las conexiones y las medidas definitivas del modelo.',
+    lead: 'Un depósito vertical de poliéster de 10.000 litros (10 m³) tiene, como referencia, 2.450 mm de diámetro y una cota de ficha de 2.500 mm. Sirve para guardar agua de riego, de pozo o la reserva de una casa de campo: con el consumo medio de un hogar, 128 litros por persona y día según el INE (2024), da para unos 19 días a 4 personas. Antes del presupuesto confirmamos modelo, conexiones y medidas definitivas.',
     image: '/images/depositos/vertical-base-plana/deposito-poliester-vertical-base-plana-blanco-escala-frontal.webp',
     imageAlt: 'Fotografía representativa de un depósito vertical de poliéster blanco con escala, sin atribución a una referencia de 10.000 litros',
     decisionTitle: 'Comprueba dimensiones y necesidades de reserva',
     decisionParagraphs: [
       'El depósito de 10.000 litros es una referencia a estudiar cuando el consumo y la frecuencia de reposición requieren un volumen de 10 m³. No se puede recomendar solo por el tamaño de la finca: conviene conocer el consumo real y la autonomía buscada.',
+      'Si tu cálculo queda entre 8.000 y 12.000 litros, compara las referencias vecinas. La de 8.000 litros tiene 2.050 mm de diámetro, útil si el acceso es estrecho; la de 12.000 litros mantiene los 2.450 mm de diámetro del de 10.000 y sube su cota de ficha a 3.000 mm. Son medidas orientativas que se confirman por modelo.',
       'Para preparar el suministro es importante determinar las entradas y salidas, el uso del agua y el sitio exacto de apoyo. Antes de cerrar el presupuesto verificaremos el modelo, las medidas definitivas y el transporte.',
       'Para 10.000 litros se puede estudiar una configuración con tapadera, rebosadero, medidor de capacidad y anillas de elevación. Depofibra ofrece opciones de color y personalización de conexiones en posición y diámetro, sujetas a confirmación técnica y al presupuesto.'
     ],
@@ -74,6 +75,8 @@ export const capacityLandings: CapacityLanding[] = [
       { title: 'Acceso de entrega', detail: 'Código postal, camino y medios disponibles para descargar con seguridad.' },
     ],
     faqs: [
+      { question: '¿Qué medidas tiene un depósito de 10.000 litros?', answer: 'La referencia vertical de base plana de 10.000 litros tiene 2.450 mm de diámetro y una cota de ficha de 2.500 mm. Esa cota no es la altura total con tapa y accesorios, que se confirma con el modelo antes del pedido.' },
+      { question: '¿Para cuántos días de agua da un depósito de 10.000 litros?', answer: 'Divide 10.000 entre el consumo diario. Con 128 litros por persona y día, la media de los hogares según el INE (2024), 4 personas gastan unos 512 litros al día y el depósito da para unos 19 días. Si también riegas o tienes animales, la autonomía baja.' },
       { question: '¿Qué es importante confirmar en un depósito de 10.000 litros?', answer: 'El modelo concreto, las dimensiones totales, las conexiones incluidas, el uso compatible y la logística hasta el punto de entrega.' },
       { question: '¿Se suministra con las conexiones ya decididas?', answer: 'La configuración de entradas y salidas depende de la referencia y del pedido; hay que concretarla y confirmarla con el proveedor antes de presupuestar.' },
       { question: '¿La entrega incluye la descarga?', answer: 'El transporte estándar no incluye la descarga salvo acuerdo expreso. Los medios adecuados de descarga deben preverse antes de la llegada.' },
