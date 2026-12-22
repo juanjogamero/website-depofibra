@@ -26,8 +26,8 @@ export const secondaryProducts: SecondaryProduct[] = [
     titleSeo: 'Fosa séptica estanca de poliéster | Depofibra',
     metaDescription: 'Fosa séptica estanca para almacenar aguas residuales: características generales, vaciado periódico y datos necesarios para solicitar presupuesto.',
     eyebrow: 'ALMACENAMIENTO SIN VERTIDO',
-    summary: 'Almacenamiento de aguas residuales sin salida de vertido; requiere vaciado periódico.',
-    details: 'Una fosa estanca almacena las aguas residuales para su retirada posterior. Debe estudiarse la capacidad, la frecuencia de vaciado, los accesos para mantenimiento y la documentación de la referencia.',
+    summary: 'Fosa de poliéster PRFV que guarda las aguas residuales sin verter nada al terreno y se vacía con camión cisterna. Es la solución cuando no se autoriza el vertido o el terreno no permite infiltrar.',
+    details: 'Una fosa estanca no depura: almacena las aguas residuales hasta que un gestor autorizado las retira. Por eso su tamaño decide cada cuánto hay que vaciarla. Con 4 personas y unos 200 litros por persona y día entran unos 800 litros diarios: una estanca de 10.000 litros se llenaría en unos 12 días, y una de 20.000 litros en unos 25. En casas de fin de semana el uso baja y los vaciados se espacian. Antes de elegir conviene calcular ese ritmo, prever el acceso del camión cisterna y revisar la documentación de la referencia.',
     selectionNotes: [
       'Uso, ocupación prevista y volumen de acumulación que indique el proyecto.',
       'Gestión y frecuencia prevista de vaciado; acceso para los trabajos de mantenimiento.',
@@ -39,6 +39,8 @@ export const secondaryProducts: SecondaryProduct[] = [
     faqs: [
       { question: "¿Una fosa estanca depura el agua residual?", answer: "No. Su función es almacenar aguas residuales sin vertido hasta su retirada. La capacidad, el mantenimiento y la frecuencia de vaciado se estudian según el uso y las condiciones de la instalación." },
       { question: "¿Qué datos hacen falta para elegir una fosa estanca?", answer: "Uso, ocupación prevista, volumen que indique el proyecto, acceso para mantenimiento y frecuencia de vaciado estimada; además, código postal y condiciones de descarga para estudiar el transporte." },
+      { question: "¿Cada cuánto hay que vaciar una fosa estanca?", answer: "Depende de su capacidad y del agua que entra. Como orientación, 4 personas con uso habitual generan unos 800 litros diarios, así que una estanca de 10.000 litros se llenaría en unas dos semanas. Con más capacidad o menos uso, los vaciados se espacian." },
+      { question: "¿Cuándo conviene una fosa estanca en vez de una con filtro biológico?", answer: "Cuando no se puede verter: no hay autorización, el terreno no infiltra, hay pozos o cauces cerca, o el uso es muy esporádico. Si el vertido está autorizado y la vivienda se usa a diario, una fosa con filtro biológico suele exigir menos vaciados." },
       { question: "¿Incluye excavación o descarga?", answer: "No se consideran incluidas por defecto. El transporte estándar no incluye descarga y cualquier trabajo de excavación o instalación necesitaría confirmación aparte." },
     ],
     quoteProduct: 'Fosa séptica',
@@ -73,8 +75,8 @@ export const secondaryProducts: SecondaryProduct[] = [
     titleSeo: 'Depuradora de oxidación total de poliéster | Depofibra',
     metaDescription: 'Depuradora de oxidación total: tratamiento mediante aireación, mantenimiento y datos de instalación que conviene revisar antes de solicitar presupuesto.',
     eyebrow: 'DEPURACIÓN CON AIREACIÓN',
-    summary: 'Tratamiento biológico mediante aireación, con necesidades de electricidad y mantenimiento.',
-    details: 'La oxidación total necesita equipos de aireación y mantenimiento según fabricante. El dimensionamiento y las condiciones de vertido dependen del uso y de la normativa aplicable al proyecto.',
+    summary: 'Depuradora compacta de poliéster PRFV que trata las aguas residuales inyectando aire para que las bacterias degraden la materia orgánica. Se plantea cuando se exige un agua de salida de más calidad que la de una fosa con filtro biológico.',
+    details: 'Funciona por etapas: una primera cámara retiene los sólidos, en la de aireación un equipo eléctrico (soplante) aporta oxígeno para que las bacterias degraden la materia orgánica, y al final se decanta el fango antes de la salida. Necesita suministro eléctrico continuo, revisión del soplante y retirada periódica de fangos por un gestor autorizado. Se dimensiona por habitantes equivalentes y por el caudal, que cambia mucho si la vivienda se usa de forma estacional. El vertido del agua tratada necesita autorización y la documentación del modelo debe acreditar su rendimiento.',
     selectionNotes: [
       'Habitantes equivalentes y caudal estimados en proyecto, con variación estacional.',
       'Necesidades de aireación, energía, mantenimiento y rendimiento a justificar por la referencia.',
@@ -85,6 +87,8 @@ export const secondaryProducts: SecondaryProduct[] = [
     imageAlt: 'Esquema ilustrativo de depuradora por oxidación total; no representa un equipo certificado concreto',
     faqs: [
       { question: "¿Una depuradora de oxidación total necesita electricidad?", answer: "El tratamiento mediante aireación suele requerir alimentación eléctrica. Los equipos incluidos, el consumo y el mantenimiento se confirman en la ficha de cada referencia." },
+      { question: "¿Qué diferencia hay con una fosa con filtro biológico?", answer: "La fosa con filtro biológico trata el agua sin aporte de aire; la oxidación total la airea con un equipo eléctrico, lo que suele permitir un agua de salida de mejor calidad a cambio de consumo eléctrico y más mantenimiento. La exigencia de vertido de tu caso decide cuál conviene." },
+      { question: "¿Funciona bien en una casa de fin de semana?", answer: "Las bacterias necesitan una entrada de agua regular. Con usos muy esporádicos el rendimiento puede bajar al volver a arrancar; indícalo al pedir presupuesto para estudiar el modelo y el mantenimiento adecuados." },
       { question: "¿Puedo escogerla solo por el número de habitantes?", answer: "No. También deben valorarse caudal y carga de entrada, uso previsto, mantenimiento y requisitos de vertido del proyecto." },
       { question: "¿La compra del equipo autoriza el vertido?", answer: "No. La documentación del equipo no sustituye los permisos, el proyecto ni los controles que correspondan según la instalación y la administración competente." },
     ],
