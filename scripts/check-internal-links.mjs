@@ -450,7 +450,7 @@ for (const [route, snippets] of oliveAndMalagaChecks) {
 // SEO long tail: páginas existentes deben responder a la compra de cisterna suelta
 // y aljibe enterrable, sin fabricar una landing duplicada ni prometer homologaciones.
 for (const [route, required] of [
-  ['/cubas-cisternas/', ['Cubas de agua y cisternas de poliéster PRFV', 'href="/cubas-cisternas/cuba-remolque/"']],
+  ['/cubas-cisternas/', ['Cubas de agua de poliéster de 600 a 12.000 L', 'href="/cubas-cisternas/cuba-remolque/"']],
   ['/cubas-cisternas/cuba-remolque/', ['Cisternas de poliéster para remolques agrícolas', 'únicamente la cisterna', 'href="/blog/cuba-cisterna-poliester-remolque-agricola/"']],
   ['/depositos/horizontal-enterrable/', ['Aljibes prefabricados de poliéster para enterrar', 'href="/depositos/agua-de-lluvia/"', 'href="/depositos/agua-de-pozo/"']],
   ['/blog/cuba-cisterna-poliester-remolque-agricola/', ['href="/cubas-cisternas/cuba-remolque/"']],
@@ -798,7 +798,7 @@ if (!cubaFile) errors.push('SEO cubas: falta categoría canónica');
 else {
   const html = content(cubaFile);
   for (const required of [
-    'Cubas de agua y cisternas de poliéster PRFV',
+    'Cubas de agua de poliéster de 600 a 12.000 L',
     'cuba de agua de poliéster',
     'cuba de poliéster para agua de riego',
     'remolque completo',
