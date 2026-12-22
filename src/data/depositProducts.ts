@@ -200,23 +200,24 @@ export const depositFamilies: DepositFamily[] = [
     name:'Depósito de poliéster tipo vaso',
     shortName:'Tipo vaso',
     eyebrow:'Depósitos · Formatos específicos',
-    intro:'Una familia distinta de los depósitos cerrados habituales, para estudiar geometrías y usos específicos.',
-    installation:'Según modelo',geometry:'Tipo vaso',application:'Usos compatibles por verificar',
+    intro:'Depósitos de poliéster tipo vaso, con tapa, de 110 a 4.000 litros: las capacidades de referencia incluyen 1.030, 2.120, 3.100 y 4.000 litros. Son la opción para reservas pequeñas en casas, huertos, naves o explotaciones, donde un depósito de 5.000 litros sobra. Las medidas de cada capacidad están en la tabla y el uso compatible se confirma por modelo.',
+    installation:'Según modelo',geometry:'Tipo vaso',application:'Agua y usos compatibles por modelo',
     quoteProduct:'Depósito tipo vaso',
     gallery:[
       {src:'/images/depositos/tipo-vaso/deposito-poliester-tipo-vaso-blanco-con-tapa.webp',alt:'Depósito de poliéster tipo vaso blanco con tapa superior circular',kind:'Fotografía de referencia'},
       {src:'/images/depositos/tipo-vaso/deposito-poliester-tipo-vaso-blanco-tronconico-con-tapa.webp',alt:'Depósito tipo vaso blanco de forma troncocónica con tapa',kind:'Fotografía de referencia'},
       {src:'/images/depositos/tipo-vaso/deposito-poliester-tipo-vaso-blancos-vista-interior.webp',alt:'Dos recipientes tipo vaso blancos, uno tumbado para mostrar su interior',kind:'Fotografía de referencia'},
     ],
-    titleSeo:'Depósitos tipo vaso de poliéster | Depofibra',
-    metaDescription:'Depósitos tipo vaso de poliéster. Consulta configuración, capacidad y condiciones de uso antes de pedir presupuesto.',
+    titleSeo:'Depósitos de poliéster de 110 a 4.000 litros | Depofibra',
+    metaDescription:'Depósitos de poliéster tipo vaso con tapa de 110 a 4.000 L, entre ellos de 1.000, 2.000, 3.000 y 4.000 litros. Consulta medidas, uso y transporte.',
     highlights:[
       {title:'Geometría diferente',text:'Su forma se diferencia de las familias verticales y horizontales cerradas.'},
-      {title:'Capacidad por definir',text:'Se estudia según el espacio y la referencia del catálogo aplicable.'},
+      {title:'De 110 a 4.000 litros',text:'Ocho capacidades de referencia con diámetro y alto en la tabla de medidas.'},
       {title:'Uso compatible',text:'Antes de decidir es necesario conocer qué líquido contendrá y cómo se instalará.'},
     ],
     description:[
-      'Los depósitos tipo vaso constituyen una alternativa cuando el proyecto requiere una geometría específica. Su adecuación depende del volumen, la forma y las conexiones solicitadas.',
+      'Los depósitos tipo vaso cubren las capacidades pequeñas que no alcanzan los verticales de base plana, que empiezan en 5.000 litros. Como referencia, el de 1.030 litros mide 1.140 mm de diámetro y 1.280 mm de alto; el de 2.120 litros, 1.600 × 1.250 mm; el de 3.100 litros, 1.770 × 1.630 mm; y el de 4.000 litros, 1.870 × 1.850 mm.',
+      'Por su tamaño caben en patios, cocheras o junto a una nave, y se transportan con más facilidad que un depósito grande. Su adecuación depende del volumen, la forma y las conexiones solicitadas.',
       'En esta familia no conviene suponer que todos los productos comparten medidas, tapa, accesorios o resistencia. La propuesta se prepara con datos de la referencia concreta.',
     ],
     installationPoints:[
@@ -225,9 +226,11 @@ export const depositFamilies: DepositFamily[] = [
       {title:'Accesorios',text:'Consultar entradas, salidas o elementos adicionales antes del presupuesto.'},
     ],
     faqs:[
+      {q:'¿Qué medidas tiene un depósito de poliéster de 1.000 litros?',a:'La referencia tipo vaso de 1.030 litros mide 1.140 mm de diámetro y 1.280 mm de alto de ficha. La altura total con tapa y los accesorios se confirman con el modelo antes del pedido.'},
+      {q:'¿Qué capacidades hay por debajo de 5.000 litros?',a:'En tipo vaso hay referencias de 110, 210, 310, 530, 1.030, 2.120, 3.100 y 4.000 litros. A partir de 5.000 litros se pasa a los depósitos verticales de base plana.'},
       {q:'¿Todos los tipo vaso son iguales?',a:'No. La geometría, capacidad y accesorios dependen del modelo.'},
       {q:'¿Puedo elegir una capacidad concreta?',a:'Sí, puedes indicarnos los litros aproximados que necesitas y se revisará qué referencia encaja.'},
-      {q:'¿Se pueden utilizar para cualquier líquido?',a:'No debe suponerse. La compatibilidad con el contenido se comprueba expresamente.'},
+      {q:'¿Se pueden utilizar para cualquier líquido?',a:'No debe suponerse. La compatibilidad con el contenido se comprueba expresamente; para agua de consumo humano el modelo necesita documentación que acredite su aptitud.'},
     ],
   },
   {

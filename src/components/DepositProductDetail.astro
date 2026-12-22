@@ -229,13 +229,13 @@ const contactHref = `/contacto/?producto=${encodeURIComponent(product.quoteProdu
                       <tr>
                         <th scope="col">Litros</th>
                         <th scope="col">Diámetro<br /><small>mm</small></th>
-                        <th scope="col">{dimensionSheet.mode === 'vertical' ? 'Cota de ficha*' : 'Longitud'}<br /><small>mm</small></th>
+                        <th scope="col">{dimensionSheet.mode === 'vertical' ? 'Cota de ficha*' : dimensionSheet.mode === 'vaso' ? 'Alto de ficha' : 'Longitud'}<br /><small>mm</small></th>
                         {dimensionSheet.mode === 'surface-horizontal' && <th scope="col">Cunas</th>}
                       </tr>
                     </thead>
                     <tbody>
                       {dimensionSheet.rows.map((dimension) => {
-                        const selected = `${product.quoteProduct} — ${formatDimension(dimension.liters)} L · diámetro ${formatDimension(dimension.diameterMm)} mm · ${dimensionSheet.mode === 'vertical' ? 'cota de ficha' : 'longitud'} ${formatDimension(dimension.longitudinalMm)} mm${dimensionSheet.mode === 'surface-horizontal' ? ` · cunas ${dimension.supports}` : ''}`;
+                        const selected = `${product.quoteProduct} — ${formatDimension(dimension.liters)} L · diámetro ${formatDimension(dimension.diameterMm)} mm · ${dimensionSheet.mode === 'vertical' ? 'cota de ficha' : dimensionSheet.mode === 'vaso' ? 'alto de ficha' : 'longitud'} ${formatDimension(dimension.longitudinalMm)} mm${dimensionSheet.mode === 'surface-horizontal' ? ` · cunas ${dimension.supports}` : ''}`;
                         return (
                           <tr>
                             <th scope="row"><button class="product-dimensions__choose" type="button" data-product-variation={selected} aria-pressed="false" title="Seleccionar esta referencia para consultar presupuesto">{formatDimension(dimension.liters)} L</button></th>
@@ -253,6 +253,9 @@ const contactHref = `/contacto/?producto=${encodeURIComponent(product.quoteProdu
                 )}
                 {dimensionSheet.mode === 'surface-horizontal' && (
                   <p class="product-dimensions__disclaimer">El número de cunas procede de la tabla de referencia y puede requerir confirmación de la configuración suministrada.</p>
+                )}
+                {dimensionSheet.mode === 'vaso' && (
+                  <p class="product-dimensions__disclaimer">Diámetro y alto proceden de la tabla de referencia facilitada por Depofibra. Confirma la altura total con tapa, la forma exacta y los accesorios del modelo antes del pedido.</p>
                 )}
                 {dimensionSheet.mode === 'buried-horizontal' && (
                   <p class="product-dimensions__disclaimer">Medidas tomadas por equivalencia de la tabla de horizontales con cunas, según indicación de Depofibra. Esto no significa que un depósito de superficie pueda enterrarse: la referencia enterrable y sus condiciones de instalación deben verificarse expresamente.</p>
