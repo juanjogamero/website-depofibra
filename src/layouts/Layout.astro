@@ -108,5 +108,24 @@ const robotsContent = isPreview ? 'noindex, nofollow, noarchive' : indexable ? '
   <EventosMedicion />
 
   <slot name="scripts" />
+  <script is:inline>
+    // Mensaje de WhatsApp con la página de origen: el cliente no empieza en blanco
+    // y Depofibra sabe qué está mirando. Solo cambia los enlaces con el texto genérico.
+    (function () {
+      try {
+        var generic = 'Hola, quiero consultar un producto de Depofibra.';
+        var h1 = document.querySelector('h1');
+        var topic = (h1 ? h1.textContent : document.title).replace(/\s+/g, ' ').trim().slice(0, 90);
+        if (!topic) return;
+        var text = 'Hola, estoy viendo «' + topic + '» en depofibra.com y quiero presupuesto. Mi localidad es: ';
+        document.querySelectorAll('a[href^="https://wa.me/"]').forEach(function (link) {
+          var url = new URL(link.href);
+          if ((url.searchParams.get('text') || '').indexOf(generic) !== 0) return;
+          url.searchParams.set('text', text);
+          link.href = url.toString();
+        });
+      } catch (error) { /* si falla, se mantiene el mensaje genérico */ }
+    })();
+  </script>
 </body>
 </html>
