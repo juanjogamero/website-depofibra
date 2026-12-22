@@ -47,6 +47,13 @@ Registro de cambios del proyecto web `website-depofibra`.
 
 Aquí se documentarán las modificaciones que todavía no hayan sido verificadas y publicadas.
 
+### IndexNow tras cada publicación (PR en borrador, 22/12/2026)
+
+- `scripts/indexnow.mjs`: antes de desplegar compara el texto visible de cada URL del sitemap con la versión publicada; después de desplegar envía a IndexNow solo las URL nuevas, cambiadas o retiradas.
+- `deploy.yml`: detección en el trabajo de compilación y envío en un trabajo posterior, ambos solo con `DEPOFIBRA_SITE_URL=https://depofibra.com` y sin bloquear la publicación si fallan.
+- Usa la clave ya publicada en `public/f24a39379d8145da9a858950e3503acf.txt`. Sin cambios en páginas, textos ni diseño.
+- Validación: `node --test scripts/test-indexnow.mjs` (4 pruebas, sin red). Pendiente: primera ejecución real en producción y alta en Bing Webmaster Tools.
+
 ## v0.9.4 — 2026-11-13 — Preparada, pendiente de publicación y verificación
 
 **Tipo:** Corrección visual / favicon.

@@ -35,3 +35,5 @@ jobs:
         run: npm run check:links
       - name: Verificar contrato de contacto y eventos sin enviar formularios
         run: node --test scripts/test-commercial-funnel.mjs
+      - name: Comprobar IndexNow sin red
+        run: node --test scripts/test-indexnow.mjs

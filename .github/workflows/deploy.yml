@@ -45,6 +45,26 @@ jobs:
       - name: Comprobar contrato de captación sin envíos reales
         run: node --test scripts/test-commercial-funnel.mjs
 
+      - name: Comprobar IndexNow sin red
+        run: node --test scripts/test-indexnow.mjs
+
+      # Solo en producción: compara cada página compilada con la publicada
+      # ANTES de desplegar y guarda las URL nuevas, cambiadas o retiradas.
+      - name: Detectar páginas cambiadas para IndexNow
+        if: vars.DEPOFIBRA_SITE_URL == 'https://depofibra.com'
+        continue-on-error: true
+        run: node scripts/indexnow.mjs detectar dist https://depofibra.com indexnow-urls.json
+
+      - name: Guardar lista de URL para IndexNow
+        if: vars.DEPOFIBRA_SITE_URL == 'https://depofibra.com'
+        continue-on-error: true
+        uses: actions/upload-artifact@v4
+        with:
+          name: indexnow-urls
+          path: indexnow-urls.json
+          if-no-files-found: ignore
+          retention-days: 7
+
   deploy:
     needs: build
     runs-on: ubuntu-latest
@@ -55,3 +75,22 @@ jobs:
       - name: Publicar en GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v5
+
+  # Avisa a IndexNow (Bing y buscadores asociados) de las URL que han cambiado.
+  # Nunca bloquea ni deshace la publicación: si falla, solo deja un aviso.
+  indexnow:
+    needs: deploy
+    if: vars.DEPOFIBRA_SITE_URL == 'https://depofibra.com'
+    runs-on: ubuntu-latest
+    continue-on-error: true
+    steps:
+      - name: Obtener proyecto
+        uses: actions/checkout@v6
+
+      - name: Recuperar lista de URL cambiadas
+        uses: actions/download-artifact@v4
+        with:
+          name: indexnow-urls
+
+      - name: Enviar URL cambiadas a IndexNow
+        run: node scripts/indexnow.mjs enviar indexnow-urls.json https://depofibra.com
