@@ -131,7 +131,7 @@ const legacyDirectFiles = new Map([
   // Resultados públicos de Google conservan fragmentos de la web antigua
   // sobre fabricación/logística: simplificar el acceso a destinos veraces.
   ['depositos-piscinas-alicante.html', '/'],
-  ['depositos-poliester-jaen.html', '/depositos/'],
+  ['depositos-poliester-jaen.html', '/depositos/jaen/'],
   ['piscinas.html', '/piscinas/'],
   ['sobre-nosotros.html', '/sobre-depofibra/'],
   ['cisternas.html', '/cubas-cisternas/'],
