@@ -1,0 +1,141 @@
+---
+/**
+ * Página em português (Portugal) para reservatórios PRFV.
+ * A Depofibra comercializa produtos de fabricantes externos; não afirma fábrica,
+ * armazém em Portugal, prazos nem transporte incluído.
+ */
+import Layout from '../../../layouts/Layout.astro';
+import { verticalFlatBaseDimensions } from '../../../data/depositDimensions';
+import { whatsappNumber } from '../../../data/whatsappContact';
+
+const path = '/pt/reservatorios-agua-poliester/';
+const canonical = `https://depofibra.com${path}`;
+const fmt = (n: number) => new Intl.NumberFormat('pt-PT').format(n);
+const rows = verticalFlatBaseDimensions.filter((row, index, all) => all.findIndex(r => r.liters === row.liters) === index);
+const waText = 'Olá, estou a ver os reservatórios de poliéster na depofibra.com e quero um orçamento. A minha localidade em Portugal é: ';
+const waHref = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(waText)}`;
+const mailHref = `mailto:depofibra21@gmail.com?subject=${encodeURIComponent('Orçamento de reservatório de poliéster (Portugal)')}`;
+
+const faqs = [
+  { q: 'Entregam reservatórios de poliéster em Portugal?', a: 'Sim, estudamos pedidos com destino em Portugal continental. O transporte é orçamentado conforme o modelo, a localidade e o acesso; a descarga não está incluída no transporte normal, salvo acordo.' },
+  { q: 'Que tamanho de reservatório preciso para regar o olival?', a: 'Depende dos litros por setor de rega e dos dias entre reposições. Multiplique o consumo diário pelos dias de autonomia: por exemplo, 2.000 litros por dia durante 5 dias são 10.000 litros.' },
+  { q: 'Que medidas tem um reservatório de 10.000 litros?', a: 'A referência vertical de base plana de 10.000 litros tem 2.450 mm de diâmetro e uma cota de ficha de 2.500 mm. A altura total com tampa confirma-se com o modelo antes da encomenda.' },
+  { q: 'Os reservatórios servem para água potável?', a: 'Só os modelos com documentação que comprove a aptidão para consumo humano. Indique a utilização ao pedir orçamento para propormos a referência adequada.' },
+  { q: 'A Depofibra fabrica os reservatórios?', a: 'Não. A Depofibra comercializa reservatórios de poliéster reforçado com fibra de vidro (PRFV) de fabricantes externos e confirma com eles modelo, medidas e disponibilidade.' },
+  { q: 'Podem ser enterrados?', a: 'Os verticais de base plana são para instalação à superfície. Para enterrar existem reservatórios horizontais específicos, que devem ser instalados conforme as instruções do fabricante.' },
+];
+
+const structuredData = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    { '@type': 'WebPage', '@id': canonical, url: canonical, name: 'Reservatórios de água em poliéster PRFV para Portugal', inLanguage: 'pt-PT', isPartOf: { '@id': 'https://depofibra.com/#website' }, about: { '@id': 'https://depofibra.com/#organization' } },
+    { '@type': 'FAQPage', mainEntity: faqs.map(f => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) },
+  ],
+};
+---
+<Layout
+  title="Reservatórios de água em poliéster para Portugal | Depofibra"
+  description="Reservatórios de água em poliéster PRFV de 5.000 a 60.000 litros para rega do olival, pecuária e casas de campo em Portugal. Orçamento sem compromisso."
+  canonical={canonical}
+  lang="pt"
+  alternates={[
+    { hreflang: 'pt-PT', path },
+    { hreflang: 'es-ES', path: '/depositos/' },
+    { hreflang: 'x-default', path: '/depositos/' },
+  ]}
+  ogImage="/images/depositos/vertical-base-plana/deposito-poliester-vertical-base-plana-verdes-conjunto-diferentes-tamanos.webp"
+  ogImageAlt="Conjunto de reservatórios verticais verdes de poliéster de diferentes tamanhos"
+  activeNav="depositos"
+>
+  <Fragment slot="head">
+    <script type="application/ld+json" set:html={JSON.stringify(structuredData)} />
+  </Fragment>
+  <article class="pt-page">
+    <header class="pt-hero">
+      <div class="pt-wrap pt-hero__grid">
+        <div>
+          <p class="pt-eyebrow">PORTUGAL · RESERVATÓRIOS PRFV</p>
+          <h1>Reservatórios de água em poliéster para Portugal</h1>
+          <p class="pt-lead">Reservatórios de poliéster reforçado com fibra de vidro (PRFV) de 5.000 a 60.000 litros, verticais, horizontais ou para enterrar. Para a rega do olival e da vinha, explorações pecuárias, casas de campo sem rede e reservas de água em armazéns. Ajudamos a calcular a capacidade e orçamentamos o transporte até à sua localidade.</p>
+          <div class="pt-actions">
+            <a class="pt-btn pt-btn--wa" href={waHref} target="_blank" rel="noopener">Pedir orçamento por WhatsApp</a>
+            <a class="pt-btn" href={mailHref}>Pedir orçamento por e-mail</a>
+          </div>
+          <p class="pt-note">A Depofibra comercializa reservatórios de fabricantes externos a partir de Casariche (Sevilha, Espanha). Modelo, medidas e transporte confirmam-se em cada orçamento.</p>
+        </div>
+        <img src="/images/depositos/vertical-base-plana/deposito-poliester-vertical-base-plana-verdes-conjunto-diferentes-tamanos.webp" alt="Conjunto de reservatórios verticais verdes de poliéster de diferentes tamanhos" width="900" height="900" fetchpriority="high" />
+      </div>
+    </header>
+
+    <section class="pt-wrap pt-section">
+      <h2>Que reservatório escolher</h2>
+      <div class="pt-cols">
+        <div><h3>Vertical de base plana</h3><p>A opção mais comum: ocupa pouca área e vai de 5.000 a 60.000 litros. Precisa de uma base plana e resistente.</p></div>
+        <div><h3>Horizontal com berços</h3><p>Para espaços com pouca altura livre. Apoia-se em berços à superfície e adapta-se a locais compridos.</p></div>
+        <div><h3>Horizontal para enterrar</h3><p>A cisterna tradicional, em poliéster: não se vê, protege a água do sol e liberta o terreno. Exige um modelo próprio para enterrar.</p></div>
+      </div>
+    </section>
+
+    <section class="pt-wrap pt-section">
+      <h2>Medidas dos reservatórios verticais</h2>
+      <p>Medidas de referência fornecidas para a família vertical de base plana. A cota de ficha não é a altura total com tampa e acessórios, que se confirma com o modelo.</p>
+      <div class="pt-table">
+        <table>
+          <thead><tr><th scope="col">Litros</th><th scope="col">Diâmetro (mm)</th><th scope="col">Cota de ficha (mm)</th></tr></thead>
+          <tbody>{rows.map(r => <tr><th scope="row">{fmt(r.liters)}</th><td>{fmt(r.diameterMm)}</td><td>{fmt(r.longitudinalMm)}</td></tr>)}</tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="pt-wrap pt-section">
+      <h2>Como calcular a capacidade</h2>
+      <ul class="pt-list">
+        <li><strong>Rega:</strong> litros por dia de cada setor × dias entre reposições. Com 2.000 litros por dia e 5 dias de autonomia precisa de 10.000 litros.</li>
+        <li><strong>Pecuária:</strong> número de animais × consumo diário × dias de reserva. Use os registos da sua exploração.</li>
+        <li><strong>Casa de campo:</strong> pessoas × consumo diário por pessoa × dias. Se enche com camião-cisterna, o reservatório deve aceitar pelo menos uma carga completa.</li>
+      </ul>
+    </section>
+
+    <section class="pt-wrap pt-section">
+      <h2>Pedido de orçamento e entrega</h2>
+      <p>Indique a localidade e o código postal, os litros, a utilização da água, o estado do caminho e se tem meios para descarregar (grua ou pá). O transporte para Portugal é orçamentado conforme o modelo e o destino; a descarga não está incluída no transporte normal.</p>
+      <p>Também comercializamos <a href="/fosas-septicas/">fossas sépticas</a>, <a href="/cubas-cisternas/">cisternas para reboque</a> e <a href="/piscinas/">piscinas de poliéster</a>. Pode ver todo o catálogo em <a href="/depositos/" hreflang="es">espanhol</a>.</p>
+    </section>
+
+    <section class="pt-wrap pt-section">
+      <h2>Perguntas frequentes</h2>
+      {faqs.map(f => <details class="pt-faq"><summary>{f.q}</summary><p>{f.a}</p></details>)}
+      <div class="pt-actions">
+        <a class="pt-btn pt-btn--wa" href={waHref} target="_blank" rel="noopener">Falar por WhatsApp</a>
+      </div>
+    </section>
+  </article>
+</Layout>
+
+<style>
+  .pt-page { color: var(--color-dark); }
+  .pt-wrap { width: min(var(--content-width), 100% - 32px); margin-inline: auto; }
+  .pt-hero { background: var(--color-primary-light); padding: clamp(32px, 6vw, 72px) 0; }
+  .pt-hero__grid { display: grid; grid-template-columns: 1.2fr .8fr; gap: clamp(24px, 4vw, 56px); align-items: center; }
+  .pt-hero img { width: 100%; height: auto; border-radius: var(--radius-lg); }
+  .pt-eyebrow { font: 800 12px/1.4 var(--font-display); letter-spacing: .08em; color: var(--color-primary); margin: 0 0 12px; }
+  .pt-hero h1 { font: 800 clamp(2rem, 4.5vw, 3.2rem)/1.1 var(--font-display); color: var(--color-primary-dark); margin: 0 0 16px; }
+  .pt-lead { font: 400 17px/1.7 var(--font-body); color: var(--color-gray-700); margin: 0; }
+  .pt-note { font: 400 13px/1.6 var(--font-body); color: var(--color-gray-500); margin-top: 16px; }
+  .pt-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px; }
+  .pt-btn { display: inline-flex; align-items: center; padding: 14px 22px; border-radius: var(--radius-pill); border: 1px solid var(--color-primary); color: var(--color-primary); font: 750 14px/1 var(--font-display); text-decoration: none; }
+  .pt-btn--wa { background: var(--color-whatsapp); border-color: var(--color-whatsapp); color: var(--color-white); }
+  .pt-section { padding: clamp(32px, 5vw, 56px) 0; border-bottom: 1px solid var(--color-gray-200); }
+  .pt-section h2 { font: 800 clamp(1.4rem, 3vw, 2rem)/1.2 var(--font-display); color: var(--color-primary-dark); margin: 0 0 16px; }
+  .pt-section p, .pt-list li { font: 400 15px/1.75 var(--font-body); color: var(--color-gray-700); max-width: 75ch; }
+  .pt-cols { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+  .pt-cols h3 { font: 750 16px/1.4 var(--font-display); margin: 0 0 8px; }
+  .pt-table { overflow-x: auto; }
+  .pt-table table { border-collapse: collapse; width: 100%; max-width: 640px; font: 600 14px/1.5 var(--font-body); }
+  .pt-table th, .pt-table td { padding: 10px 12px; border-bottom: 1px solid var(--color-gray-200); text-align: left; }
+  .pt-table thead { background: var(--color-primary-light); }
+  .pt-faq { border-bottom: 1px solid var(--color-gray-200); padding: 14px 0; }
+  .pt-faq summary { cursor: pointer; font: 750 15px/1.5 var(--font-display); }
+  .pt-faq p { margin: 10px 0 0; }
+  @media (max-width: 760px) { .pt-hero__grid, .pt-cols { grid-template-columns: 1fr; } }
+</style>
