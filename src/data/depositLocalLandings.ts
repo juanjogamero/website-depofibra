@@ -3,7 +3,7 @@
  * No son tiendas/sedes. No se ofrece transporte o aptitud sin confirmación.
  */
 export interface DepositLocalLanding {
-  slug: 'murcia' | 'valencia' | 'sevilla' | 'palencia' | 'soria' | 'huelva' | 'badajoz' | 'segovia' | 'huesca' | 'teruel' | 'cuenca' | 'avila' | 'salamanca' | 'malaga';
+  slug: 'murcia' | 'valencia' | 'sevilla' | 'palencia' | 'soria' | 'huelva' | 'badajoz' | 'segovia' | 'huesca' | 'teruel' | 'cuenca' | 'avila' | 'salamanca' | 'malaga' | 'cordoba' | 'jaen';
   heroImage: { src: string; alt: string; productHref: string; productLabel: string };
   province: string;
   eyebrow: string;
@@ -1065,5 +1065,87 @@ export const depositLocalLandings: DepositLocalLanding[] = [
     "sourceName": "Junta de Andalucía — Sistema de Información Geográfica de Regadíos",
     "sourceUrl": "https://www.juntadeandalucia.es/organismos/agriculturapescaaguaydesarrollorural/areas/infraestructuras-agrarias/regadios/paginas/sig-regadios.html",
     "quoteContext": "Consulta depósito de poliéster para Málaga: capacidad y uso, finca o instalación, origen autorizado del agua, municipio y CP, accesos, modelo y descarga a coordinar."
-  }
+  },
+  {
+    slug: 'cordoba',
+    heroImage: { src: '/images/depositos/horizontal-enterrable/deposito-poliester-horizontal-enterrable-gris-vista-frontal.webp', alt: 'Depósito horizontal enterrable de poliéster gris, vista frontal', productHref: '/depositos/horizontal-enterrable/', productLabel: 'Ver aljibes enterrables' },
+    province: 'Córdoba',
+    eyebrow: 'CÓRDOBA · DEPÓSITOS PARA OLIVAR Y RIEGO',
+    seoTitle: 'Depósitos de poliéster en Córdoba para riego | Depofibra',
+    metaDescription: 'Depósitos de agua de poliéster PRFV en Córdoba para olivar, riego, granjas y casas de campo. Compara capacidades de 5.000 a 60.000 L y pide presupuesto.',
+    h1: 'Depósitos de agua de poliéster en Córdoba',
+    lead: 'Córdoba suma 372.637 hectáreas de olivar según la Junta de Andalucía, y muchas fincas necesitan guardar agua para el riego de apoyo, la cuba de tratamientos o la casa de campo. Depofibra atiende desde Casariche, en el límite con la provincia de Córdoba, y te ayuda a elegir depósito de poliéster PRFV y a cotizar la entrega en tu finca.',
+    regionHeading: 'Reservas de agua para el olivar y las fincas cordobesas',
+    regionParagraphs: [
+      'El olivar ocupa buena parte de la Campiña y la Subbética cordobesas. En riego deficitario, un depósito permite acumular el agua de un pozo de poco caudal o de un turno y repartirla cuando la planta la necesita. La capacidad sale del consumo por sector y de los días entre reposiciones, no del tamaño de la finca.',
+      'Además del riego, en las fincas de Córdoba se consultan depósitos para cortijos y casas sin red, para el agua de las naves y para la reserva de explotaciones ganaderas de la Sierra y Los Pedroches. Cada uso tiene sus propios requisitos de documentación.',
+    ],
+    zoneHeading: 'Situaciones habituales en la provincia',
+    localCases: [
+      { place: 'Puente Genil, Lucena, Cabra y la Subbética', need: 'Olivar en pendiente y caminos estrechos: indica anchura de portones, curvas y si el camión puede llegar al punto de descarga.' },
+      { place: 'Montilla, Baena y la Campiña', need: 'Fincas amplias con pozos de poco caudal: un depósito vertical de 10.000 a 30.000 litros permite acumular para regar por sectores.' },
+      { place: 'Los Pedroches y la Sierra', need: 'Explotaciones ganaderas y casas aisladas: compara reserva para animales y para la vivienda, y revisa los accesos en invierno.' },
+    ],
+    choiceHeading: 'Qué capacidad elegir en Córdoba',
+    capacityNotes: [
+      { liters: 5000, note: '5 m³: casas de campo y pequeñas fincas. Hay dos geometrías de referencia; compara diámetro y altura con el hueco disponible.' },
+      { liters: 10000, note: '10 m³: reserva para riego de apoyo o cortijos con varias personas. Ø 2.450 mm de referencia; confirma cota y conexiones.' },
+      { liters: 15000, note: '15 m³: fincas que acumulan agua de pozo entre turnos. Revisa solera, altura libre y medios de descarga.' },
+    ],
+    logisticsHeading: 'Cómo pedir presupuesto con entrega en Córdoba',
+    logisticsParagraphs: [
+      'Depofibra comercializa depósitos de fabricantes externos y atiende desde Casariche (Sevilla). El modelo, las medidas definitivas y la disponibilidad se confirman en cada solicitud, y el transporte se cotiza con operadores externos según referencia y destino.',
+      'Al estar Casariche junto al límite con Córdoba, muchas consultas de Puente Genil, Lucena o la Subbética se resuelven rápido por WhatsApp. Envía municipio y código postal, capacidad aproximada, uso del agua y una foto del acceso; con eso estudiamos el modelo y el transporte. La descarga no está incluida en el transporte estándar salvo acuerdo expreso.',
+    ],
+    faq: [
+      { question: '¿Entregáis depósitos en Lucena, Puente Genil o la Subbética?', answer: 'Sí, se estudian entregas en toda la provincia. El transporte se cotiza según modelo y destino, y la cercanía con Casariche no supone portes gratuitos ni entrega inmediata.' },
+      { question: '¿Qué depósito necesito para regar el olivar?', answer: 'Depende de los litros por sector y de cada cuánto repones el agua. Consulta la guía de depósitos para olivar y calcula la reserva con tus turnos o el caudal del pozo.' },
+      { question: '¿Depofibra fabrica los depósitos?', answer: 'No. Depofibra comercializa depósitos PRFV de fabricantes externos y confirma con ellos modelo, medidas y disponibilidad antes de la oferta.' },
+      { question: '¿Los depósitos sirven para agua potable?', answer: 'Solo los modelos con documentación que acredite su aptitud para consumo humano. Indica el uso al pedir presupuesto.' },
+    ],
+    sourceName: 'Junta de Andalucía — superficie de olivar por provincia (aforo 2023-2024)',
+    sourceUrl: 'https://juntadeandalucia.es/sites/default/files/inline-files/2023/10/Estimacion_ACEITE_MESA_2023_24.pdf',
+    quoteContext: 'Consulta de depósito PRFV con destino en Córdoba; confirmar capacidad, uso, municipio, accesos, transporte externo y descarga.',
+  },
+  {
+    slug: 'jaen',
+    heroImage: { src: '/images/depositos/horizontal-con-cunas/deposito-poliester-horizontal-con-cunas-blanco-en-transporte.webp', alt: 'Depósito horizontal blanco de poliéster con cunas cargado para su transporte', productHref: '/depositos/horizontal-con-cunas/', productLabel: 'Ver depósitos horizontales' },
+    province: 'Jaén',
+    eyebrow: 'JAÉN · DEPÓSITOS PARA OLIVAR Y RIEGO',
+    seoTitle: 'Depósitos de poliéster en Jaén para olivar | Depofibra',
+    metaDescription: 'Depósitos de agua de poliéster PRFV en Jaén para riego del olivar, fincas y casas de campo. Capacidades de 5.000 a 60.000 L; pide presupuesto con entrega.',
+    h1: 'Depósitos de agua de poliéster en Jaén',
+    lead: 'Jaén es la provincia con más olivar de Andalucía: 588.540 hectáreas según la Junta. En muchas fincas el agua llega por turnos o de pozos de poco caudal, y un depósito de poliéster PRFV permite acumularla para regar cuando toca. Depofibra te ayuda a calcular la capacidad, elegir el formato y cotizar la entrega en tu finca.',
+    regionHeading: 'Agua para el olivar de Jaén: acumular para regar mejor',
+    regionParagraphs: [
+      'Con la expansión del riego por goteo en el olivar jiennense, la reserva de agua se ha vuelto clave en fincas que dependen de turnos de comunidades de regantes o de pozos limitados. El depósito no aumenta el agua disponible, pero permite regar por sectores en el momento adecuado.',
+      'También se consultan depósitos para cortijos y casas de campo sin red, para el agua de naves y almazaras pequeñas y para explotaciones ganaderas de las sierras. La aptitud del depósito depende del uso y se confirma por modelo.',
+    ],
+    zoneHeading: 'Situaciones habituales en la provincia',
+    localCases: [
+      { place: 'Úbeda, Baeza y La Loma', need: 'Fincas grandes con riego por turnos: compara uno o varios depósitos de gran capacidad según el turno y los sectores.' },
+      { place: 'Martos, Alcalá la Real y la Sierra Sur', need: 'Olivar de montaña con caminos estrechos: confirma accesos y medios de descarga antes de elegir el diámetro.' },
+      { place: 'Andújar, Linares y la Campiña', need: 'Fincas y naves en llano: revisa solera, conexiones al cabezal de riego y espacio de maniobra del camión.' },
+    ],
+    choiceHeading: 'Qué capacidad elegir en Jaén',
+    capacityNotes: [
+      { liters: 5000, note: '5 m³: casas de campo y riego de apoyo en parcelas pequeñas. Compara las dos geometrías de referencia.' },
+      { liters: 10000, note: '10 m³: fincas medianas que acumulan agua de pozo. Ø 2.450 mm de referencia; confirma cota y tomas.' },
+      { liters: 15000, note: '15 m³: reserva entre turnos de riego. Para más litros, valora los depósitos de gran capacidad.' },
+    ],
+    logisticsHeading: 'Cómo pedir presupuesto con entrega en Jaén',
+    logisticsParagraphs: [
+      'En fincas de olivar de Jaén lo más delicado suele ser el último tramo: carriles de tierra, cuestas y cortijos con portones estrechos. Antes de elegir entre un depósito vertical, uno horizontal o varios más pequeños, mide el paso más estrecho y piensa dónde se apoyará el camión para descargar.',
+      'Para el presupuesto, cuéntanos el municipio y el código postal, los litros que quieres acumular, si el agua llega por turnos o de pozo, y si dispones de grúa o pala para la descarga, que no va incluida en el transporte estándar. Depofibra comercializa depósitos de fabricantes externos y confirma modelo y medidas en cada solicitud.',
+    ],
+    faq: [
+      { question: '¿Qué tamaño de depósito necesito para regar olivos por turnos?', answer: 'Multiplica el agua que necesitas por sector por los días entre turnos. Revisa la guía de riego por turnos y la página de depósitos para olivar para calcularlo.' },
+      { question: '¿Entregáis en toda la provincia de Jaén?', answer: 'Se estudian entregas en toda la provincia. El transporte se cotiza según modelo, municipio y accesos; la descarga no está incluida en el transporte estándar.' },
+      { question: '¿Sirve un depósito para la cuba de tratamientos del olivar?', answer: 'Un depósito junto a la nave permite tener agua lista para llenar la cuba sin esperar al turno. Si el agua se va a mezclar con productos, la compatibilidad del depósito con esos productos se confirma por modelo.' },
+      { question: '¿Puedo poner varios depósitos en lugar de uno grande?', answer: 'Sí, a veces facilita el transporte y la descarga en fincas con accesos difíciles. Se estudia según el espacio y las conexiones.' },
+    ],
+    sourceName: 'Junta de Andalucía — superficie de olivar por provincia (aforo 2023-2024)',
+    sourceUrl: 'https://juntadeandalucia.es/sites/default/files/inline-files/2023/10/Estimacion_ACEITE_MESA_2023_24.pdf',
+    quoteContext: 'Consulta de depósito PRFV con destino en Jaén; confirmar capacidad, uso, municipio, accesos, transporte externo y descarga.',
+  },
 ];
