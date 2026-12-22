@@ -48,8 +48,8 @@ export const secondaryProducts: SecondaryProduct[] = [
     titleSeo: 'Fosa séptica con filtro biológico de poliéster | Depofibra',
     metaDescription: 'Fosa séptica con filtro biológico PRFV: compara uso, habitantes equivalentes, documentación exigible y transporte antes de solicitar presupuesto.',
     eyebrow: 'TRATAMIENTO BIOLÓGICO',
-    summary: 'Sistema que incorpora tratamiento biológico. La selección depende del proyecto y del vertido.',
-    details: 'El filtro biológico incorpora una etapa de tratamiento distinta del simple almacenamiento. Es necesario conocer los habitantes equivalentes, caudal previsto y condiciones de vertido.',
+    summary: 'Fosa séptica de poliéster PRFV que decanta los sólidos y trata el agua en un filtro donde actúan las bacterias. Es la opción habitual para casas de campo y viviendas aisladas con vertido autorizado.',
+    details: 'Funciona en dos fases: primero las aguas residuales reposan para que los sólidos se depositen en el fondo, y después el agua pasa por un lecho filtrante donde las bacterias degradan parte de la materia orgánica, normalmente sin aporte de aire ni electricidad. A diferencia de la fosa estanca, no hay que vaciarla cada pocas semanas: se retiran los lodos acumulados cuando corresponde, mediante un gestor autorizado. Para elegir el tamaño se parte de los habitantes equivalentes; como orientación, una vivienda de 4 personas suele partir de unos 1.500 a 2.000 litros útiles, que se confirman con la tabla del fabricante. El vertido del agua tratada necesita autorización según el destino.',
     selectionNotes: [
       'Habitantes equivalentes, caudal de diseño y uso estacional o permanente de la instalación.',
       'Destino del efluente y exigencias de vertido indicadas por proyecto y administración.',
@@ -61,6 +61,9 @@ export const secondaryProducts: SecondaryProduct[] = [
     faqs: [
       { question: "¿Es lo mismo una fosa con filtro biológico que una fosa estanca?", answer: "No. La estanca almacena el agua residual sin salida de vertido; una unidad con filtro biológico incorpora una etapa de tratamiento. La elección depende del proyecto, las condiciones del vertido y la referencia concreta." },
       { question: "¿Basta el número de personas para elegir el tamaño?", answer: "No. Los habitantes equivalentes orientan el dimensionamiento, pero también deben revisarse caudal, uso estacional y documentación técnica del equipo." },
+      { question: "¿Qué tamaño de fosa con filtro biológico necesito para una casa de 4 personas?", answer: "Como orientación, una vivienda de 4 personas con uso habitual parte de unos 1.500 a 2.000 litros útiles. El tamaño final depende del uso permanente o de fin de semana y de la tabla del fabricante para el modelo concreto." },
+      { question: "¿Necesita electricidad una fosa con filtro biológico?", answer: "Normalmente no: el filtro trabaja sin aporte de aire. Si se exige un agua de salida de mejor calidad, se plantea una depuradora de oxidación total, que sí necesita un equipo eléctrico de aireación." },
+      { question: "¿Cada cuánto hay que vaciar una fosa con filtro biológico?", answer: "Depende del volumen y del uso. Los lodos que se acumulan en el fondo se retiran periódicamente mediante un gestor autorizado; el fabricante indica el mantenimiento y la revisión del filtro para cada modelo." },
       { question: "¿Todas las fosas con filtro biológico tienen marcado CE?", answer: "No debe afirmarse de forma genérica. Hay que comprobar el modelo, las normas aplicables y la declaración de prestaciones y marcado CE cuando sean exigibles." },
     ],
     quoteProduct: 'Fosa séptica',
