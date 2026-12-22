@@ -95,8 +95,8 @@ export const secondaryProducts: SecondaryProduct[] = [
     titleSeo: 'Cisternas de poliéster para remolques agrícolas | Depofibra',
     metaDescription: 'Cuba de poliéster para remolque agrícola: consulta solo el recipiente PRFV, sin vehículo. Compara medidas, apoyos y entrega según destino.',
     eyebrow: 'APLICACIÓN AGRÍCOLA',
-    summary: 'Si ya tienes un remolque agrícola y buscas solo una cuba de poliéster, podemos estudiar el recipiente de PRFV por separado, según vehículo y fabricante.',
-    details: 'Si quieres sustituir solo la cuba de un remolque agrícola, indica las medidas útiles de largo, ancho y alto, la carga admisible y el líquido previsto. Compara la geometría de la nueva cisterna, sus bocas, apoyos y anclajes con la instalación existente, sin asumir que dos recipientes de igual capacidad son intercambiables. El fabricante debe confirmar el modelo y el profesional de montaje los requisitos de fijación y circulación. Ni el remolque ni la instalación están incluidos por defecto.',
+    summary: 'Cuba de poliéster PRFV para montar en tu remolque agrícola, con capacidades de referencia de 600 a 12.000 litros. Sirve para llevar agua de riego a olivos y frutales jóvenes, al ganado en el campo o a puntos sin red. Suministramos solo el recipiente, adaptado a tu remolque.',
+    details: 'Antes de elegir los litros, calcula el peso: un litro de agua pesa un kilo, así que una cuba de 3.000 litros llena carga unas 3 toneladas más el peso del recipiente, y debe caber en la carga admisible del remolque y del tractor. Pregunta también si el modelo lleva rompeolas, que reducen el golpe del agua al frenar con la cuba a medio llenar. Si quieres sustituir solo la cuba de un remolque agrícola, indica las medidas útiles de largo, ancho y alto, la carga admisible y el líquido previsto. Compara la geometría de la nueva cisterna, sus bocas, apoyos y anclajes con la instalación existente, sin asumir que dos recipientes de igual capacidad son intercambiables. El fabricante debe confirmar el modelo y el profesional de montaje los requisitos de fijación y circulación. Ni el remolque ni la instalación están incluidos por defecto.',
     selectionNotes: [
       'Capacidad aproximada y líquido que llevará la cuba.',
       'Medidas útiles, carga admisible y modelo del remolque existente o previsto, si se conocen.',
@@ -108,6 +108,8 @@ export const secondaryProducts: SecondaryProduct[] = [
     faqs: [
       { question: "¿Puedo comprar la cisterna sin comprar un remolque?", answer: "Sí, puede estudiarse el suministro de la cuba o recipiente PRFV por separado. El chasis, el remolque completo y el montaje no se consideran incluidos por defecto." },
       { question: "¿Cómo saber si una cuba encaja en mi remolque?", answer: "Hay que comprobar medidas útiles, carga admisible, apoyos, anclajes y líquido a transportar. El fabricante y el profesional responsable del montaje deben validar la compatibilidad." },
+      { question: "¿Qué capacidad de cuba aguanta mi remolque?", answer: "Suma el peso del agua (1 kilo por litro) y el de la cuba vacía, y compáralo con la carga admisible del remolque y la capacidad de arrastre del tractor. Una cuba de 3.000 litros llena supone unas 3 toneladas solo de agua." },
+      { question: "¿Para qué se usa una cuba de agua en el campo?", answer: "Para regar plantaciones jóvenes o sin goteo, llevar agua al ganado en parcelas sin punto de agua, abastecer casetas o fincas sin red y tareas de limpieza. Para fitosanitarios, abonos o agua de consumo hace falta confirmar la compatibilidad del modelo." },
       { question: "¿El precio incluye montaje o descarga?", answer: "No se presuponen esos servicios. El presupuesto debe concretar qué incluye el suministro y cómo se resolverán el transporte y la descarga." },
     ],
     quoteProduct: 'Cuba de poliéster para remolque agrícola',
@@ -117,7 +119,7 @@ export const secondaryProducts: SecondaryProduct[] = [
     titleSeo: 'Cisternas de poliéster para camión y plataforma | Depofibra',
     metaDescription: 'Cisterna de poliéster para camión o plataforma. Estudiamos el recipiente PRFV sin vehículo: espacio útil, apoyos, cargas y entrega por destino.',
     eyebrow: 'PLATAFORMA / CAMIÓN',
-    summary: 'Si ya dispones de una plataforma o camión y necesitas solo la cisterna de poliéster, podemos estudiar el recipiente PRFV según capacidad, espacio útil y uso. El vehículo y el montaje no se incluyen por defecto.',
+    summary: 'Cisterna de poliéster PRFV para camión o plataforma, para transporte y reparto de agua o reserva móvil en obras, fincas y servicios. Es más ligera que una cisterna metálica de igual capacidad y no se oxida. Si ya dispones de una plataforma o camión y necesitas solo la cisterna de poliéster, podemos estudiar el recipiente PRFV según capacidad, espacio útil y uso. El vehículo y el montaje no se incluyen por defecto.',
     details: 'Para sustituir una cisterna existente o estudiar su montaje sobre una plataforma, no basta con saber los litros: deben revisarse la longitud, la anchura y la altura disponibles, la carga admisible con el conjunto lleno, los puntos de apoyo y anclaje, las conexiones y el líquido. El proveedor confirmará las características de la referencia y el profesional competente deberá validar el montaje y las exigencias de circulación. No se presume incluido el chasis, el vehículo, la instalación ni la descarga.',
     selectionNotes: [
       'Vehículo o plataforma previstos, espacio útil (largo, ancho y alto) y carga admisible.',
@@ -130,6 +132,7 @@ export const secondaryProducts: SecondaryProduct[] = [
     faqs: [
       { question: "¿Sirve cualquier cisterna de poliéster para una plataforma?", answer: "No. Deben validarse dimensiones, reparto de cargas, soportes, fijaciones y requisitos aplicables al vehículo y a su circulación." },
       { question: "¿Qué datos necesito facilitar para pedir presupuesto?", answer: "Tipo de plataforma o camión, medidas útiles, capacidad y líquido previstos, apoyos y conexiones requeridos, código postal y medios de descarga." },
+      { question: "¿Por qué una cisterna de poliéster y no de acero?", answer: "El PRFV pesa menos que el acero para la misma capacidad, lo que deja más margen de carga útil, y no se oxida con el agua. La resistencia, los apoyos y la compatibilidad con el líquido se confirman para cada referencia." },
       { question: "¿El suministro incluye vehículo y montaje?", answer: "No se consideran incluidos por defecto. La oferta debe especificar el recipiente, accesorios confirmados y cualquier servicio adicional contratado." },
     ],
     quoteProduct: 'Cisterna de poliéster para camión o plataforma',
@@ -139,8 +142,8 @@ export const secondaryProducts: SecondaryProduct[] = [
     titleSeo: 'Cubas de poliéster con configuración especial | Depofibra',
     metaDescription: 'Cubas de poliéster con accesorios o configuración especial a consultar. Indica uso, capacidad y soporte para estudiar un presupuesto adaptado.',
     eyebrow: 'CONFIGURACIÓN A CONSULTAR',
-    summary: 'Configuraciones y accesorios a estudiar según capacidad, uso y soporte.',
-    details: 'Los accesorios y detalles como conexiones, escaleras o barandillas dependen de la configuración que confirme el proveedor. No se consideran incluidos por defecto.',
+    summary: 'Cubas de poliéster con configuración a medida: sistema multilift, escaleras, barandillas, bocas de hombre o conexiones especiales. Las estudiamos con el fabricante según capacidad, uso y soporte.',
+    details: 'Una cuba especial parte de una necesidad concreta: cargarla y descargarla con un camión multilift, acceder a la parte superior con escalera y barandilla, colocar bocas o tomas en una posición determinada o adaptarla a un hueco del vehículo. Envíanos un croquis o una foto del soporte y la lista de accesorios: el fabricante confirma qué es viable y su coste. Los accesorios no se consideran incluidos por defecto.',
     selectionNotes: [
       'Uso previsto, líquido y capacidad aproximada.',
       'Conexiones, bocas de acceso y accesorios que se solicitan expresamente.',
