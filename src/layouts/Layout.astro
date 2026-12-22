@@ -18,6 +18,10 @@ interface Props {
   ogType?: 'website' | 'article';
   indexable?: boolean;
   activeNav?: 'inicio' | 'depositos' | 'piscinas' | 'fosas' | 'cubas' | 'blog' | 'contacto' | 'sobre';
+  /** Idioma de la página (por defecto español). */
+  lang?: 'es' | 'pt';
+  /** Versiones equivalentes en otros idiomas para hreflang (rutas absolutas del sitio). */
+  alternates?: { hreflang: string; path: string }[];
 }
 
 const {
@@ -29,6 +33,8 @@ const {
   ogType = 'website',
   indexable = true,
   activeNav = 'inicio',
+  lang = 'es',
+  alternates = [],
 } = Astro.props;
 
 const isPreview = Astro.site?.hostname !== 'depofibra.com'; // Solo depofibra.com puede indexarse.
@@ -40,9 +46,10 @@ const robotsContent = isPreview ? 'noindex, nofollow, noarchive' : indexable ? '
 ---
 
 <!DOCTYPE html>
-<html lang="es">
+<html lang={lang}>
 <head>
   <meta charset="utf-8" />
+  {!isPreview && alternates.map(alt => <link rel="alternate" hreflang={alt.hreflang} href={new URL(alt.path, 'https://depofibra.com').href} />)}
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <!-- Aviso de cookies: tiene que ser el primer script de la cabecera -->
   <script is:inline src="https://cdn.okisweb.com/a/408a8b10-a146-4839-8fd9-3b394b7d46fb.js"></script>
@@ -63,7 +70,7 @@ const robotsContent = isPreview ? 'noindex, nofollow, noarchive' : indexable ? '
 
   <!-- Open Graph -->
   <meta property="og:type" content={ogType} />
-  <meta property="og:locale" content="es_ES" />
+  <meta property="og:locale" content={lang === 'pt' ? 'pt_PT' : 'es_ES'} />
   <meta property="og:site_name" content={siteName} />
   <meta property="og:title" content={fullTitle} />
   <meta property="og:description" content={description} />
