@@ -165,23 +165,24 @@ export const depositFamilies: DepositFamily[] = [
     name:'Depósito vertical con patas',
     shortName:'Vertical con patas',
     eyebrow:'Depósitos · Instalación elevada',
-    intro:'Formato vertical con apoyos elevados, para estudiar configuraciones que necesitan una altura o posición de salida concreta.',
-    installation:'Superficie · Estructura elevada',geometry:'Vertical · Con patas',application:'Configuración según necesidad',
+    intro:'Un depósito vertical de poliéster con patas eleva el agua para sacarla por gravedad, sin bomba: cada metro de altura aporta unos 0,1 bar de presión. Se usa para llenar rápido la cuba del tractor, abastecer bebederos o tener una salida a la altura que necesitas. La estructura y la altura se estudian para cada capacidad.',
+    installation:'Superficie · Estructura elevada',geometry:'Vertical · Con patas',application:'Llenado por gravedad, cubas y bebederos',
     quoteProduct:'Depósito vertical con patas',
     gallery:[
       {src:'/images/depositos/vertical-con-patas/deposito-poliester-vertical-con-patas-verde-con-estructura-metalica.webp',alt:'Depósito vertical verde elevado sobre estructura de apoyo metálica azul',kind:'Fotografía de referencia'},
       {src:'/images/depositos/vertical-con-patas/deposito-poliester-vertical-con-patas-verde-con-cubierta-solar.webp',alt:'Depósito vertical verde con patas bajo una cubierta con paneles solares',kind:'Fotografía de referencia'},
       {src:'/images/depositos/vertical-con-patas/deposito-poliester-vertical-con-patas-verde-lateral-con-cubierta.webp',alt:'Vista lateral de depósito vertical verde elevado sobre apoyos metálicos',kind:'Fotografía de referencia'},
     ],
-    titleSeo:'Depósitos verticales con patas | Depofibra',
-    metaDescription:'Consulta depósitos verticales de poliéster con patas. Configuraciones elevadas, apoyo, instalación y presupuesto según necesidades.',
+    titleSeo:'Depósitos verticales de poliéster con patas | Depofibra',
+    metaDescription:'Depósitos de poliéster con patas para sacar el agua por gravedad: llenar la cuba del tractor, bebederos o riego sin bomba. Presupuesto sin compromiso.',
     highlights:[
       {title:'Altura de instalación',text:'La altura y el tipo de soporte se estudian según las necesidades del proyecto.'},
       {title:'Apoyo y estabilidad',text:'Es necesario revisar la superficie, la estructura y las cargas correspondientes.'},
       {title:'Conexiones',text:'La posición de entradas y salidas se comprueba para cada referencia.'},
     ],
     description:[
-      'Los depósitos verticales con patas son una variante de instalación que puede resultar útil cuando la salida del líquido debe situarse a una altura determinada o el proyecto requiere una estructura de apoyo.',
+      'Los depósitos verticales con patas son útiles cuando la salida del agua debe quedar a una altura determinada. El caso más habitual en el campo es llenar la cuba de tratamientos o un remolque cisterna por gravedad: se abre la válvula y el agua cae sin necesidad de bomba ni electricidad.',
+      'La presión que da la altura es limitada: unos 0,1 bar por cada metro de diferencia entre el nivel del agua y la salida. Basta para llenar cubas, abastecer bebederos o un riego por goteo de baja presión, pero no para la presión de una vivienda, que suele necesitar un grupo de presión.',
       'No todas las configuraciones usan los mismos soportes ni alcanzan las mismas alturas. Los detalles de la estructura, la capacidad y las conexiones se verifican con el proveedor para cada referencia.',
     ],
     installationPoints:[
@@ -190,6 +191,8 @@ export const depositFamilies: DepositFamily[] = [
       {title:'Montaje y descarga',text:'Planificar el acceso y los medios adecuados para manejar el conjunto.'},
     ],
     faqs:[
+      {q:'¿Para qué sirve un depósito con patas?',a:'Para sacar el agua por gravedad a la altura que necesitas: llenar la cuba del tractor o un remolque cisterna, abastecer bebederos o alimentar un riego de baja presión sin bomba.'},
+      {q:'¿Qué presión da un depósito elevado?',a:'Aproximadamente 0,1 bar por cada metro de altura entre el nivel del agua y la salida. Un depósito con el fondo a 3 metros da unos 0,3 bar en la salida, suficiente para llenar una cuba pero no para la presión de una casa.'},
       {q:'¿Puedo elegir la altura de las patas?',a:'La altura y el material de los apoyos deben confirmarse con la configuración concreta.'},
       {q:'¿Todos tienen la misma estructura?',a:'No. El sistema de apoyo depende de la referencia, la capacidad y el diseño.'},
       {q:'¿Incluye la instalación?',a:'No se presuponen trabajos de instalación; cualquier condición se confirmaría en el presupuesto.'},
