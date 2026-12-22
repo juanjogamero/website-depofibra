@@ -54,6 +54,31 @@ export const capacityLandings: CapacityLanding[] = [
     ],
   },
   {
+    slug: '8000-litros', liters: 8000, cubicMeters: 8,
+    keyword: 'depósito de agua 8000 litros',
+    titleSeo: 'Depósito de agua 8.000 litros de poliéster | Depofibra',
+    metaDescription: 'Depósito vertical de poliéster de 8.000 litros (8 m³): Ø 2.050 mm de referencia, ideal para casas de campo y fincas. Medidas y presupuesto sin compromiso.',
+    h1: 'Depósito de agua de 8.000 litros de poliéster',
+    lead: 'Un depósito vertical de poliéster de 8.000 litros (8 m³) tiene, como referencia, 2.050 mm de diámetro y una cota de ficha de 2.750 mm. Es la capacidad que sale para una casa de campo de 4 personas con 15 días de autonomía (128 litros por persona y día según el INE) y pasa por accesos más estrechos que el de 10.000 litros.',
+    decisionTitle: '8.000 litros: cuándo elegirlo frente al de 10.000',
+    decisionParagraphs: [
+      'Con 2.050 mm de diámetro, el de 8.000 litros es 40 cm más estrecho que el de 10.000 litros (2.450 mm). Si tu portón, camino o hueco junto a la casa es justo, esa diferencia puede decidir la compra.',
+      'Para una vivienda de 4 personas, 8.000 litros dan para unos 15 días con el consumo medio de los hogares. Si llenas con camión cisterna, comprueba que admite al menos una carga completa y una pequeña reserva.',
+      'La cota de ficha de 2.750 mm no es la altura total con tapa y accesorios: confírmala con el modelo antes del pedido. Depofibra comercializa depósitos de fabricantes externos y confirma modelo, tomas y entrega en cada presupuesto; el transporte estándar no incluye la descarga.',
+    ],
+    checklist: [
+      { title: 'Consumo y reposición', detail: 'Litros diarios o por turno, días de autonomía y origen del agua.' },
+      { title: 'Espacio disponible', detail: 'Diámetro y altura libre en el acceso y en el punto de apoyo, solera y conexiones.' },
+      { title: 'Entrega y descarga', detail: 'Localidad y código postal, acceso del camión y medios para descargar.' },
+    ],
+    faqs: [
+      { question: '¿Qué medidas tiene un depósito de 8.000 litros?', answer: 'La referencia vertical de base plana de 8.000 litros tiene 2.050 mm de diámetro y una cota de ficha de 2.750 mm. La altura total con tapa se confirma con el modelo.' },
+      { question: '¿Para cuántos días da un depósito de 8.000 litros?', answer: 'Con 128 litros por persona y día (INE, 2024), 4 personas gastan unos 512 litros diarios: el depósito da para unos 15 días. Si riegas o tienes animales, la autonomía baja.' },
+      { question: '¿Es mejor uno de 8.000 o uno de 10.000 litros?', answer: 'El de 10.000 da un 25 % más de agua, pero es 40 cm más ancho. Si el acceso o el espacio son justos, el de 8.000 suele ser la opción práctica.' },
+      { question: '¿Sirve para agua potable?', answer: 'Solo si el modelo tiene documentación que acredite su aptitud para consumo humano. Indícalo al pedir presupuesto.' },
+    ],
+  },
+  {
     slug: '10000-litros', liters: 10000, cubicMeters: 10,
     keyword: 'depósito de agua 10000 litros',
     titleSeo: 'Depósito de agua 10.000 litros en poliéster | Depofibra',
@@ -83,6 +108,31 @@ export const capacityLandings: CapacityLanding[] = [
       { question: '¿Cuánto cuesta un depósito de agua de 10.000 litros?', answer: 'El precio depende del modelo disponible, su configuración y el transporte hasta el código postal de entrega. No ofrecemos un precio único sin verificar estos datos. Puedes solicitar un presupuesto indicando capacidad, uso y localidad.' },
       { question: '¿Se puede pedir el depósito de 10.000 litros con tomas a medida?', answer: 'Podemos estudiar la posición y el diámetro de las entradas y salidas para la instalación prevista. El proveedor debe confirmar su viabilidad técnica, equipamiento y posibles suplementos antes de cerrar el presupuesto.' },
       { question: '¿Qué equipamiento se ofrece en los depósitos verticales de 10.000 litros?', answer: 'En la oferta comercial de la familia se contemplan tapa superior, rebosadero, medidor de capacidad y anillas. Los detalles de cada accesorio, las opciones de color y las condiciones de garantía deben confirmarse para el modelo propuesto.' },
+    ],
+  },
+  {
+    slug: '12000-litros', liters: 12000, cubicMeters: 12,
+    keyword: 'depósito de agua 12000 litros',
+    titleSeo: 'Depósito de agua 12.000 litros de poliéster | Depofibra',
+    metaDescription: 'Depósito vertical de poliéster de 12.000 litros (12 m³): Ø 2.450 mm y cota 3.000 mm de referencia. Para riego, granjas y fincas. Presupuesto sin compromiso.',
+    h1: 'Depósito de agua de 12.000 litros de poliéster',
+    lead: 'Un depósito vertical de poliéster de 12.000 litros (12 m³) tiene, como referencia, 2.450 mm de diámetro, el mismo que el de 10.000 litros, y una cota de ficha de 3.000 mm. Con la misma superficie de apoyo ganas 2.000 litros de reserva a cambio de medio metro más de altura.',
+    decisionTitle: '12.000 litros: más reserva en el mismo espacio',
+    decisionParagraphs: [
+      'Si ya has calculado que 10.000 litros se te quedan justos, el de 12.000 ocupa la misma planta (2.450 mm de diámetro) y solo crece en altura. Comprueba la altura libre en el acceso y bajo cables, ramas o cubiertas.',
+      'Para riego de apoyo, 12.000 litros permiten acumular el agua de un pozo de poco caudal durante varios días; para una explotación de 1.000 cerdos de cebo, que beben unos 7.900 litros diarios según Interporc, cubren algo más de un día y medio.',
+      'Depofibra comercializa depósitos PRFV de fabricantes externos. Antes del presupuesto confirmamos modelo, altura total con tapa, tomas y transporte; la descarga no está incluida en el transporte estándar.',
+    ],
+    checklist: [
+      { title: 'Consumo y reposición', detail: 'Litros diarios o por turno, días de autonomía y origen del agua.' },
+      { title: 'Espacio disponible', detail: 'Diámetro y altura libre en el acceso y en el punto de apoyo, solera y conexiones.' },
+      { title: 'Entrega y descarga', detail: 'Localidad y código postal, acceso del camión y medios para descargar.' },
+    ],
+    faqs: [
+      { question: '¿Qué medidas tiene un depósito de 12.000 litros?', answer: 'La referencia vertical de base plana de 12.000 litros tiene 2.450 mm de diámetro y una cota de ficha de 3.000 mm. La altura total con tapa se confirma con el modelo.' },
+      { question: '¿Qué diferencia hay con el de 10.000 litros?', answer: 'El mismo diámetro (2.450 mm) y 50 cm más de cota de ficha: 2.000 litros más en la misma superficie de apoyo.' },
+      { question: '¿Para cuántos días de riego da?', answer: 'Divide 12.000 entre los litros que consumes al día. Con 2.000 litros diarios, por ejemplo, da para 6 días sin reponer.' },
+      { question: '¿Puede enterrarse?', answer: 'No. Es una familia de superficie; para enterrar hay que elegir un aljibe horizontal enterrable.' },
     ],
   },
   {
@@ -169,6 +219,31 @@ export const capacityLandings: CapacityLanding[] = [
       { question: '¿El transporte incluye grúa o descarga?', answer: 'La entrega estándar se estudia sin descarga incluida. Es necesario pactar por separado los medios de descarga y comprobar peso, accesos, restricciones y maniobras antes del suministro.' },
       { question: '¿Sirve para agua potable o reserva contra incendios?', answer: 'La capacidad y el material no acreditan por sí solos esos usos. Solo se puede ofrecer una referencia para agua potable, protección contra incendios u otro uso regulado cuando la documentación del modelo y las exigencias del proyecto lo respalden.' },
       { question: '¿Cómo solicitar precio de un depósito de 30.000 litros?', answer: 'Indica el uso y la localidad o código postal de entrega, y si existe alguna limitación de paso o descarga. Comprobaremos modelo, dimensiones, transporte, equipamiento y condiciones antes de preparar una propuesta.' }
+    ],
+  },
+  {
+    slug: '50000-litros', liters: 50000, cubicMeters: 50,
+    keyword: 'depósito de agua 50000 litros',
+    titleSeo: 'Depósito de agua 50.000 litros de poliéster | Depofibra',
+    metaDescription: 'Depósito vertical de poliéster de 50.000 litros (50 m³): Ø 3.000 mm de referencia. Para granjas, regantes, industria y contra incendios. Pide presupuesto.',
+    h1: 'Depósito de agua de 50.000 litros de poliéster',
+    lead: 'Un depósito vertical de poliéster de 50.000 litros (50 m³) tiene, como referencia, 3.000 mm de diámetro y una cota de ficha de 7.500 mm. Es una reserva para explotaciones ganaderas, comunidades de regantes, industrias o sistemas contra incendios, y su transporte y descarga se planifican con antelación.',
+    decisionTitle: '50.000 litros: reserva grande, logística especial',
+    decisionParagraphs: [
+      'Con 3 metros de diámetro y una cota de ficha de 7,5 metros, este depósito exige un acceso amplio para el camión, una solera calculada para su peso lleno y medios de descarga adecuados, normalmente grúa. Conviene revisarlo antes de elegir la capacidad.',
+      'Si el acceso no lo permite, puede estudiarse la misma reserva con varias unidades: por ejemplo, dos de 25.000 litros (2.450 mm de diámetro y 5.800 mm de cota de referencia) o una combinación con conexión entre depósitos.',
+      'Como orientación, 50.000 litros son unos 6 días de agua de bebida para 1.000 cerdos de cebo (7,9 litros por animal y día, Interporc 2020). En contra incendios, la capacidad la fija el proyecto. Depofibra confirma modelo, tomas y logística con el fabricante antes de la oferta.',
+    ],
+    checklist: [
+      { title: 'Uso y reserva necesaria', detail: 'Proyecto, consumo diario o caudal y tiempo exigidos, y origen del agua.' },
+      { title: 'Solera y espacio', detail: 'Base calculada para el peso lleno, altura libre y separación a construcciones.' },
+      { title: 'Acceso y descarga', detail: 'Camino para vehículo pesado, radio de giro y grúa disponible.' },
+    ],
+    faqs: [
+      { question: '¿Qué medidas tiene un depósito de 50.000 litros?', answer: 'La referencia vertical de base plana de 50.000 litros tiene 3.000 mm de diámetro y una cota de ficha de 7.500 mm. Las medidas exteriores completas se confirman con el modelo.' },
+      { question: '¿Es mejor uno de 50.000 o dos de 25.000 litros?', answer: 'Uno solo ocupa menos y simplifica conexiones; dos más pequeños facilitan el transporte y la descarga en accesos difíciles. Se estudia según el espacio y la instalación.' },
+      { question: '¿Sirve como reserva contra incendios?', answer: 'Puede estudiarse si el proyecto lo acepta. La capacidad, las tomas y la documentación las define el proyectista; consulta la página de depósitos contra incendios.' },
+      { question: '¿El transporte incluye la descarga?', answer: 'No. A esta capacidad la descarga necesita grúa y debe planificarse aparte.' },
     ],
   },
 ];
