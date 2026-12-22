@@ -6,8 +6,6 @@
  * En la web se muestra como «Cota de ficha» para no afirmar que equivale a la
  * altura total (la boca de hombre y accesorios pueden modificarla).
  */
-import { vasosAR } from './vasosAR';
-
 export interface DepositDimension {
   liters: number;
   diameterMm: number;
@@ -64,7 +62,18 @@ export const horizontalCradleDimensions: DepositDimension[] = [
 ];
 
 // Tipo vaso: medidas facilitadas por dirección (19/11/2026); la segunda cota es el alto de tabla.
-export const vasoDimensions: DepositDimension[] = vasosAR.map(({ liters, diameterMm, heightMm }) => ({ liters, diameterMm, longitudinalMm: heightMm }));
+// Mismas cotas que src/data/vasosAR.ts. Se copian aquí sin import porque los scripts
+// de CI cargan este archivo directamente con Node (sin resolver imports sin extensión).
+export const vasoDimensions: DepositDimension[] = [
+  { liters: 110, diameterMm: 510, longitudinalMm: 690 },
+  { liters: 210, diameterMm: 700, longitudinalMm: 740 },
+  { liters: 310, diameterMm: 780, longitudinalMm: 900 },
+  { liters: 530, diameterMm: 960, longitudinalMm: 950 },
+  { liters: 1030, diameterMm: 1140, longitudinalMm: 1280 },
+  { liters: 2120, diameterMm: 1600, longitudinalMm: 1250 },
+  { liters: 3100, diameterMm: 1770, longitudinalMm: 1630 },
+  { liters: 4000, diameterMm: 1870, longitudinalMm: 1850 },
+];
 
 export type DimensionMode = 'vertical' | 'surface-horizontal' | 'buried-horizontal' | 'vaso';
 
