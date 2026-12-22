@@ -6,6 +6,8 @@
  * En la web se muestra como «Cota de ficha» para no afirmar que equivale a la
  * altura total (la boca de hombre y accesorios pueden modificarla).
  */
+import { vasosAR } from './vasosAR';
+
 export interface DepositDimension {
   liters: number;
   diameterMm: number;
@@ -61,11 +63,15 @@ export const horizontalCradleDimensions: DepositDimension[] = [
   { liters: 60000, diameterMm: 3000, longitudinalMm: 9000, supports: '8 o más' },
 ];
 
-export type DimensionMode = 'vertical' | 'surface-horizontal' | 'buried-horizontal';
+// Tipo vaso: medidas facilitadas por dirección (19/11/2026); la segunda cota es el alto de tabla.
+export const vasoDimensions: DepositDimension[] = vasosAR.map(({ liters, diameterMm, heightMm }) => ({ liters, diameterMm, longitudinalMm: heightMm }));
+
+export type DimensionMode = 'vertical' | 'surface-horizontal' | 'buried-horizontal' | 'vaso';
 
 export function getDepositDimensions(slug: string): { mode: DimensionMode; rows: DepositDimension[] } | null {
   if (slug === 'vertical-base-plana') return { mode: 'vertical', rows: verticalFlatBaseDimensions };
   if (slug === 'horizontal-con-cunas') return { mode: 'surface-horizontal', rows: horizontalCradleDimensions };
+  if (slug === 'tipo-vaso') return { mode: 'vaso', rows: vasoDimensions };
   if (slug === 'horizontal-enterrable') {
     return { mode: 'buried-horizontal', rows: horizontalCradleDimensions };
   }
