@@ -930,6 +930,23 @@ const articleGuides = htmlFiles.filter(file => {
   if (html.includes('<!--TABLA_')) errors.push('Guía llenado fosa: marcador de tabla sin sustituir');
   if (/\d\s?€/.test(html)) errors.push('Guía llenado fosa: contiene un precio');
 }
+{
+  const guide = htmlFiles.find(f => f.replaceAll('\\', '/').endsWith('/blog/distancia-fosa-septica-casa-vecino-pozo/index.html'));
+  const html = guide ? content(guide) : '';
+  const rows = [
+    ['Vivienda', '7 m', '10 m'],
+    ['Linderos en suelo rústico', '5 m', '5 m'],
+    ['Entubado y cementado al menos hasta 15 m de profundidad', '25 m'],
+    ['Entubado y cementado menos de 15 m', '50 m'],
+  ];
+  for (const [label, ...cells] of rows) {
+    if (!html.includes(`<th scope="row">${label}</th>${cells.map(c => `<td>${c}</td>`).join('')}`)) errors.push(`Guía distancias fosa: fila incorrecta «${label}»`);
+  }
+  for (const text of ['BOE-A-1986-10638', 'juntadeandalucia.es/boja/2015/89/3', 'href="/fosas-septicas/fosa-estanca/"']) {
+    if (!html.includes(text)) errors.push(`Guía distancias fosa: falta ${text}`);
+  }
+  if (/\d\s?€/.test(html)) errors.push('Guía distancias fosa: contiene un precio');
+}
 if (articleGuides.length < 17) errors.push('Conversión blog: faltan guías canónicas esperadas');
 for (const file of articleGuides) {
   const html = content(file);

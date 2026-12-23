@@ -6,6 +6,13 @@ export interface BlogPhoto {
   src: string; alt: string; fallback: string; credit: string; creditUrl: string;
 }
 export const blogPhotos: Record<string, BlogPhoto> = {
+  "distancia-fosa-septica-casa-vecino-pozo": {
+    src: "/images/productos/fosas-septicas.jpg",
+    alt: "Fosa de polietileno negro con boca de entrada y dos depósitos de poliéster gris en una nave, fotografía de referencia del catálogo",
+    fallback: "/images/productos/saneamiento-referencia.jpg",
+    credit: "Fotografía de referencia del catálogo",
+    creditUrl: "https://depofibra.com/fosas-septicas/",
+  },
   "cuanto-tarda-en-llenarse-una-fosa-septica": {
     src: "https://images.pexels.com/photos/4741887/pexels-photo-4741887.jpeg?auto=compress&dpr=1&h=750&w=1260",
     alt: "Vista aérea de una instalación de tratamiento de aguas, imagen de contexto, no de una fosa comercializada",
