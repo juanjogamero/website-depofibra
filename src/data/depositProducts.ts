@@ -174,7 +174,7 @@ export const depositFamilies: DepositFamily[] = [
       {src:'/images/depositos/vertical-con-patas/deposito-poliester-vertical-con-patas-verde-lateral-con-cubierta.webp',alt:'Vista lateral de depósito vertical verde elevado sobre apoyos metálicos',kind:'Fotografía de referencia'},
     ],
     titleSeo:'Depósitos verticales de poliéster con patas | Depofibra',
-    metaDescription:'Depósitos de poliéster con patas para sacar el agua por gravedad: llenar la cuba del tractor, bebederos o riego sin bomba. Presupuesto sin compromiso.',
+    metaDescription:'Depósitos verticales con patas metálicas para sacar el agua por gravedad. Qué altura necesitas, cuánto pesan llenos y diferencias con los de base plana.',
     highlights:[
       {title:'Altura de instalación',text:'La altura y el tipo de soporte se estudian según las necesidades del proyecto.'},
       {title:'Apoyo y estabilidad',text:'Es necesario revisar la superficie, la estructura y las cargas correspondientes.'},

@@ -1129,6 +1129,16 @@ for (const [slug, surface] of [['3x2', '6'], ['4-5x2-5', '11,25'], ['5x2-8', '14
 }
 if (poolFits.size !== 5 || poolFits.has(undefined)) errors.push('Piscinas: las fichas deben tener texto propio');
 
+// Guías dentro de fichas con impresiones y sin clics: visibles, enlazadas y sin importes.
+for (const [route, snippets] of [
+  ['depositos/vertical-con-patas', ['id="guia-patas"', 'Patas metálicas', '2.500 kg', 'href="/depositos/horizontal-con-cunas/"']],
+  ['fosas-septicas/fosa-biologica', ['id="guia-filtro-biologico"', 'Cómo funciona, paso a paso', 'UNE-EN 12566', 'href="/fosas-septicas/oxidacion-total/"']],
+]) {
+  const html = content(path.join(output, route, 'index.html'));
+  for (const snippet of snippets) if (!html.includes(snippet)) errors.push(`Guía de ficha: falta «${snippet}» en /${route}/`);
+  if (/\d\s?€/.test(html)) errors.push(`Guía de ficha: importe publicado en /${route}/`);
+}
+
 const counts = `${htmlFiles.length} HTML, ${checkedLinks} enlaces internos, ${checkedFragments} anclas, ${checkedMediaAssets} referencias de imágenes locales, ${checkedSitemapUrls} URLs del sitemap`;
 if (errors.length) {
   console.error(`ERROR en la auditoría de enlaces (${counts}):\n` + errors.map(e => ' - ' + e).join('\n'));

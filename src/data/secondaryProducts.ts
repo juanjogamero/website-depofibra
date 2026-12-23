@@ -48,7 +48,7 @@ export const secondaryProducts: SecondaryProduct[] = [
   {
     slug: 'fosa-biologica', family: 'fosas', title: 'Fosa séptica con filtro biológico',
     titleSeo: 'Fosa séptica con filtro biológico de poliéster | Depofibra',
-    metaDescription: 'Fosa séptica con filtro biológico PRFV: compara uso, habitantes equivalentes, documentación exigible y transporte antes de solicitar presupuesto.',
+    metaDescription: 'Cómo funciona una fosa séptica con filtro biológico, en qué se diferencia de una estanca y qué documentos pedir antes de comprar. Pide presupuesto.',
     eyebrow: 'TRATAMIENTO BIOLÓGICO',
     summary: 'Fosa séptica de poliéster PRFV que decanta los sólidos y trata el agua en un filtro donde actúan las bacterias. Es la opción habitual para casas de campo y viviendas aisladas con vertido autorizado.',
     details: 'Funciona en dos fases: primero las aguas residuales reposan para que los sólidos se depositen en el fondo, y después el agua pasa por un lecho filtrante donde las bacterias degradan parte de la materia orgánica, normalmente sin aporte de aire ni electricidad. A diferencia de la fosa estanca, no hay que vaciarla cada pocas semanas: se retiran los lodos acumulados cuando corresponde, mediante un gestor autorizado. Para elegir el tamaño se parte de los habitantes equivalentes; como orientación, una vivienda de 4 personas suele partir de unos 1.500 a 2.000 litros útiles, que se confirman con la tabla del fabricante. El vertido del agua tratada necesita autorización según el destino.',

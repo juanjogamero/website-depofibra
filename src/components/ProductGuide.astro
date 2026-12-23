@@ -1,0 +1,55 @@
+---
+/**
+ * Guía visible dentro de una ficha de producto: título a la izquierda, contenido a la derecha.
+ * Los textos admiten enlaces HTML propios; proceden de src/data, nunca del visitante.
+ */
+export interface GuideBlock {
+  title: string;
+  text?: string[];
+  list?: string[];
+  table?: { caption: string; head: string[]; rows: string[][]; wide?: boolean };
+  after?: string[];
+}
+interface Props { blocks: GuideBlock[]; id: string; label: string }
+const { blocks, id, label } = Astro.props;
+---
+<section class="pg" id={id} aria-label={label}>
+  {blocks.map(block => (
+    <div class="pg__block">
+      <h2>{block.title}</h2>
+      <div>
+        {block.text?.map(text => <p set:html={text} />)}
+        {block.list && <ul>{block.list.map(item => <li set:html={item} />)}</ul>}
+        {block.table && (
+          <div class="pg__table" tabindex="0" role="region" aria-label={block.table.caption}>
+            <table class:list={[{ 'is-wide': block.table.wide }]}>
+              <caption>{block.table.caption}</caption>
+              <thead><tr>{block.table.head.map(cell => <th scope="col">{cell}</th>)}</tr></thead>
+              <tbody>{block.table.rows.map(row => (
+                <tr>{row.map((cell, i) => i === 0 ? <th scope="row" set:html={cell} /> : <td set:html={cell} />)}</tr>
+              ))}</tbody>
+            </table>
+          </div>
+        )}
+        {block.after?.map(text => <p set:html={text} />)}
+      </div>
+    </div>
+  ))}
+</section>
+<style>
+  .pg{margin-top:clamp(43px,5vw,66px)}
+  .pg__block{display:grid;grid-template-columns:minmax(190px,.64fr) minmax(0,1.12fr);gap:clamp(12px,5vw,74px);padding:30px 0;border-top:1px solid #dfe6ed}
+  .pg h2{margin:0;color:#162a41;font:800 clamp(1.25rem,2vw,1.6rem)/1.25 var(--font-display);letter-spacing:-.03em;text-wrap:balance}
+  .pg p,.pg li{color:#536477;font:400 15px/1.8 var(--font-body);max-width:68ch}
+  .pg p{margin:0 0 14px}
+  .pg ul{list-style:disc;margin:0 0 14px;padding-left:20px}.pg li{margin:5px 0}
+  .pg :global(a){color:var(--color-primary);font-weight:700;text-decoration:underline;text-underline-offset:3px}
+  .pg__table{overflow-x:auto;margin-bottom:14px}
+  .pg__table:focus-visible{outline:2px solid var(--color-primary);outline-offset:4px}
+  .pg table{width:100%;border-collapse:collapse;font:500 14px/1.5 var(--font-body);color:var(--color-dark)}
+  .pg caption{text-align:left;color:#53687b;font-size:13px;padding-bottom:8px}
+  .pg th,.pg td{padding:11px 12px 11px 0;border-bottom:1px solid #dfe6ed;text-align:left;vertical-align:top;font-variant-numeric:tabular-nums}
+  .pg thead th{color:#53687b;font-weight:700}.pg tbody th{font-weight:700}
+  @media(max-width:850px){.pg__block{grid-template-columns:minmax(0,1fr)}}
+  @media(max-width:580px){.pg table{font-size:13px}.pg table.is-wide{min-width:440px}}
+</style>

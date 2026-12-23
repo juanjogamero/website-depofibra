@@ -47,7 +47,14 @@ Registro de cambios del proyecto web `website-depofibra`.
 
 Aquí se documentarán las modificaciones que todavía no hayan sido verificadas y publicadas.
 
-### Migración, enlazado y fichas de piscinas (PR en borrador, 23/12/2026)
+### Fosa con filtro biológico y depósitos con patas (PR en borrador, 23/12/2026)
+
+- Guía visible en ambas fichas (`ProductGuide.astro` y `productGuides.ts`), sin URL nuevas ni cambio de títulos.
+- Patas: estructura metálica, peso por apoyo, altura necesaria y comparación con base plana y con cunas.
+- Filtro biológico: funcionamiento, comparación de sistemas, qué pedir al comparar, ampliación de una fosa existente y uso.
+- Metadescripciones de las dos fichas. Sin rendimientos, homologaciones, capacidades de catálogo ni precios.
+
+### Migración, enlazado y fichas de piscinas (publicado con el PR #165, 23/12/2026)
 
 - `sitemap-urls-antiguas.xml` temporal, anunciado en `public/robots.txt`, con las 4 URL antiguas que Google aún muestra sin haber leído su redirección. Retirar cada URL de `src/data/legacyRecrawl.ts` cuando conste como «Página con redirección».
 - Páginas de Portugal enlazadas desde el pie y desde `/depositos/` (solo estaban en el sitemap).
