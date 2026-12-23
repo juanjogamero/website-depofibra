@@ -915,6 +915,21 @@ const articleGuides = htmlFiles.filter(file => {
   const rel = path.relative(output, file).replaceAll(path.sep, '/');
   return /^blog\/[^/]+\/index\.html$/.test(rel) && !rel.includes('.html/index.html');
 });
+// Guía de llenado de fosas: tablas calculadas desde src/data/septicFill.ts, fuentes, aviso y enlaces.
+{
+  const guide = htmlFiles.find(f => f.replaceAll('\\', '/').endsWith('/blog/cuanto-tarda-en-llenarse-una-fosa-septica/index.html'));
+  const html = guide ? content(guide) : '';
+  const rowOf = label => (html.match(new RegExp('<th scope="row">' + label.replace('.', '\\.') + '</th>(.*?)</tr>', 'g')) || []).map(r => r.replace(/<[^>]+>/g, '|'));
+  const expected = [['2.000 L', '1,1 años'], ['10.000 L', '12 días']];
+  for (const [label, value] of expected) {
+    if (!rowOf(label).some(row => row.includes('|' + value + '|'))) errors.push(`Guía llenado fosa: falta ${value} en la fila ${label}`);
+  }
+  for (const text of ['id="calculadora-fosa"', 'ohioline.osu.edu/factsheet/aex-740', 'Nunca entres en una fosa', 'href="/fosas-septicas/fosa-estanca/"']) {
+    if (!html.includes(text)) errors.push(`Guía llenado fosa: falta ${text}`);
+  }
+  if (html.includes('<!--TABLA_')) errors.push('Guía llenado fosa: marcador de tabla sin sustituir');
+  if (/\d\s?€/.test(html)) errors.push('Guía llenado fosa: contiene un precio');
+}
 if (articleGuides.length < 17) errors.push('Conversión blog: faltan guías canónicas esperadas');
 for (const file of articleGuides) {
   const html = content(file);
