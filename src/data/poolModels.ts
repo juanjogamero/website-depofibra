@@ -15,6 +15,14 @@ export type PoolModel = {
   measureConflict: boolean;
   titleSeo: string;
   metaDescription: string;
+  /** Largo y ancho nominales en metros; sirven para calcular superficie y agua, no como ficha técnica. */
+  lengthM: number;
+  widthM: number;
+  /** Qué cambia al elegir esta medida frente a las demás. Texto propio de cada ficha. */
+  fitTitle: string;
+  fit: string[];
+  /** Pregunta concreta de quien busca esta medida. */
+  question: { q: string; a: string };
 };
 
 export const poolModels: PoolModel[] = [
@@ -38,7 +46,18 @@ export const poolModels: PoolModel[] = [
       }
     ],
     "quoteProduct": "Piscina de poliéster 3 × 2 m",
-    "measureConflict": false
+    "measureConflict": false,
+    "lengthM": 3,
+    "widthM": 2,
+    "fitTitle": "Para patios donde cada metro cuenta",
+    "fit": [
+      "Es la medida más pequeña de las cinco: 6 m² de lámina de agua, la tercera parte que una 6 × 3. Encaja como piscina para refrescarse y para niños; no da largo para nadar.",
+      "Su ventaja práctica está en la entrega. Con 2 m de ancho nominal es la referencia que menos paso necesita, así que suele ser la primera que conviene medir si la parcela tiene una puerta estrecha o un callejón de acceso."
+    ],
+    "question": {
+      "q": "¿La piscina de 3 × 2 m se vende instalada?",
+      "a": "El presupuesto parte del vaso. Excavación, base, montaje, depuración y remates son trabajos aparte salvo que figuren por escrito. Si la quieres instalada, dilo al pedir presupuesto para que se separe cada concepto."
+    }
   },
   {
     "slug": "4-5x2-5",
@@ -60,7 +79,18 @@ export const poolModels: PoolModel[] = [
       }
     ],
     "quoteProduct": "Piscina de poliéster 4,5 × 2,5 m",
-    "measureConflict": false
+    "measureConflict": false,
+    "lengthM": 4.5,
+    "widthM": 2.5,
+    "fitTitle": "El paso intermedio entre una mini y una familiar",
+    "fit": [
+      "Con 11,25 m² casi duplica la superficie de la 3 × 2 y sigue siendo 0,5 m más estrecha que las de 6 × 3 y 7 × 3. Es la medida a comparar cuando la 3 × 2 se queda corta, pero el patio no admite 3 m de ancho.",
+      "La foto de referencia muestra escalones curvos dentro del vaso. Esos escalones restan zona de baño, así que conviene pedir el plano interior antes de decidir entre esta medida y la 5 × 2,8."
+    ],
+    "question": {
+      "q": "¿Qué diferencia hay entre la 4,5 × 2,5 y la 5 × 2,8?",
+      "a": "La 5 × 2,8 suma medio metro de largo y 30 cm de ancho: 14 m² frente a 11,25 m², cerca de un 24 % más de lámina de agua. A cambio, necesita más hueco de excavación y más paso en la entrega."
+    }
   },
   {
     "slug": "5x2-8",
@@ -86,12 +116,23 @@ export const poolModels: PoolModel[] = [
       }
     ],
     "quoteProduct": "Piscina de poliéster 5 × 2,8 m",
-    "measureConflict": false
+    "measureConflict": false,
+    "lengthM": 5,
+    "widthM": 2.8,
+    "fitTitle": "Superficie familiar sin llegar a los seis metros",
+    "fit": [
+      "Sus 14 m² la sitúan en el centro de la gama. Es una alternativa a la 6 × 3 para parcelas en las que falta un metro de largo o en las que hay que respetar una distancia a muro o linde.",
+      "Las fotos muestran la entrada con escalera en el extremo curvo. Decide hacia dónde quieres que quede ese acceso antes de marcar el hueco, porque el vaso llega de una pieza y no se puede cambiar después."
+    ],
+    "question": {
+      "q": "¿Me compensa pasar de la 5 × 2,8 a la 6 × 3?",
+      "a": "Si el espacio lo permite, la 6 × 3 aporta 18 m² frente a 14 m², un 29 % más. También sube el agua de llenado en la misma proporción, y con 3 m de ancho hay que estudiar mejor el acceso del transporte."
+    }
   },
   {
     "slug": "6x3",
-    "titleSeo": "Piscina prefabricada de poliéster 6 × 3 m | Depofibra",
-    "metaDescription": "Descubre la piscina de poliéster de 6 × 3 m en fotografías de jardín. Consulta profundidad, accesos y condiciones de entrega antes de presupuestar.",
+    "titleSeo": "Piscina de poliéster 6x3 metros: medidas y litros | Depofibra",
+    "metaDescription": "Piscina de poliéster 6 × 3 metros: 18 m² de agua, litros según profundidad, espacio que necesitas y qué debe incluir el presupuesto. Con fotos.",
     "name": "Piscina de poliéster 6 × 3 m",
     "shortName": "Piscina 6 × 3 m",
     "measure": "6 × 3 m",
@@ -108,7 +149,18 @@ export const poolModels: PoolModel[] = [
       }
     ],
     "quoteProduct": "Piscina de poliéster 6 × 3 m",
-    "measureConflict": false
+    "measureConflict": false,
+    "lengthM": 6,
+    "widthM": 3,
+    "fitTitle": "La medida que más se compara: 18 m² de agua",
+    "fit": [
+      "Una piscina 6 × 3 tiene 18 m² de lámina de agua: el triple que una 3 × 2 y 3 m² menos que una 7 × 3. Es indiferente que la busques como 6 × 3 o como 3 × 6, porque se trata del mismo vaso de 6 m de largo por 3 m de ancho.",
+      "Reserva más hueco que esos 6 × 3 m. Las medidas nominales no incluyen el borde, el espacio de trabajo de la excavación ni la zona de paso. Una franja de 1 m alrededor ya ocupa 8 × 5 m, es decir, 40 m² de parcela."
+    ],
+    "question": {
+      "q": "¿Cuánto cuesta una piscina de poliéster 6 × 3?",
+      "a": "No publicamos una cifra porque el importe cambia con el modelo, el equipamiento, el transporte hasta tu localidad y lo que quede incluido. Para comparar ofertas, pide por separado vaso, depuración, transporte, descarga, excavación y montaje: dos precios de una 6 × 3 solo son comparables si cubren lo mismo."
+    }
   },
   {
     "slug": "7x3",
@@ -134,10 +186,27 @@ export const poolModels: PoolModel[] = [
       }
     ],
     "quoteProduct": "Piscina de poliéster 7 × 3 m",
-    "measureConflict": true
+    "measureConflict": true,
+    "lengthM": 7,
+    "widthM": 3,
+    "fitTitle": "La más larga de la gama, con el mismo ancho que la 6 × 3",
+    "fit": [
+      "Con 21 m² ofrece un metro más de largo que la 6 × 3 sin aumentar el ancho. Por eso el paso necesario es parecido, y lo que cambia es la maniobra: un vaso de 7 m gira peor en calles estrechas y esquinas.",
+      "Entre las fotos de esta referencia hay una del vaso cargado sobre un remolque. Sirve para hacerse una idea del volumen real que tiene que entrar en la parcela."
+    ],
+    "question": {
+      "q": "¿Mide 7 o 7,1 metros?",
+      "a": "Las fotografías están clasificadas como 7 × 3 m y una referencia anterior indicaba 7,1 × 3 m. Son 10 cm que importan si el hueco es justo, así que la medida exterior se confirma antes de presupuestar."
+    }
   }
 ];
 
 export function getPoolModel(slug: string): PoolModel | undefined {
   return poolModels.find(model => model.slug === slug);
 }
+
+/** Lámina de agua de un rectángulo con las medidas nominales. */
+export const poolSurface = (model: PoolModel): number => model.lengthM * model.widthM;
+
+/** Profundidades medias de ejemplo; no son la profundidad de ningún modelo. */
+export const exampleDepths = [1.1, 1.3, 1.5];

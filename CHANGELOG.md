@@ -47,6 +47,16 @@ Registro de cambios del proyecto web `website-depofibra`.
 
 Aquí se documentarán las modificaciones que todavía no hayan sido verificadas y publicadas.
 
+### Migración, enlazado y fichas de piscinas (PR en borrador, 23/12/2026)
+
+- `sitemap-urls-antiguas.xml` temporal, anunciado en `public/robots.txt`, con las 4 URL antiguas que Google aún muestra sin haber leído su redirección. Retirar cada URL de `src/data/legacyRecrawl.ts` cuando conste como «Página con redirección».
+- Páginas de Portugal enlazadas desde el pie y desde `/depositos/` (solo estaban en el sitemap).
+- Cinco fichas de piscinas con texto propio, superficie, cálculo de litros, comparativa y acceso. Sin precios y sin afirmar la profundidad del modelo.
+- Categoría de piscinas: enlace a la guía de compra (sustituye al PR #144).
+- Páginas provinciales: presupuesto accesible sin JavaScript (incorpora el PR #138).
+- Página 404: WhatsApp conserva el mensaje genérico.
+- `check:links` falla si una página del sitemap no se alcanza navegando desde la portada.
+
 ### IndexNow tras cada publicación (PR en borrador, 22/12/2026)
 
 - `scripts/indexnow.mjs`: antes de desplegar compara el texto visible de cada URL del sitemap con la versión publicada; después de desplegar envía a IndexNow solo las URL nuevas, cambiadas o retiradas.

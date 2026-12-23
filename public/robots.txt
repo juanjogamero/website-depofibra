@@ -4,3 +4,4 @@ User-agent: *
 Allow: /
 
 Sitemap: https://depofibra.com/sitemap.xml
+Sitemap: https://depofibra.com/sitemap-urls-antiguas.xml

@@ -5,10 +5,15 @@ import WhatsAppIcon from './WhatsAppIcon.astro';
  * Misma identidad que las fichas de depósitos; sin precios, stock o medidas técnicas inventadas.
  */
 import Layout from '../layouts/Layout.astro';
-import { poolModels, type PoolModel } from '../data/poolModels';
+import { exampleDepths, poolModels, poolSurface, type PoolModel } from '../data/poolModels';
 
 interface Props { model: PoolModel }
 const { model } = Astro.props;
+const es = (value: number, digits = 2) => new Intl.NumberFormat('es-ES', { maximumFractionDigits: digits, useGrouping: 'always' }).format(value);
+const surface = poolSurface(model);
+const litres = (depth: number) => Math.round(surface * depth * 10) * 100;
+// Anchura máxima general de un camión: 2,55 m (anexo IX del Reglamento General de Vehículos).
+const wide = model.widthM > 2.55;
 const related = poolModels.filter(item => item.slug !== model.slug).slice(0, 4);
 const canonical = `https://depofibra.com/piscinas/${model.slug}/`;
 const whatsappNumber = String(import.meta.env.PUBLIC_WHATSAPP_NUMBER || '34642129233').replace(/\D/g, '');
@@ -126,6 +131,56 @@ const contactHref = `/contacto/?producto=${encodeURIComponent('Piscina')}&capaci
         <div class="pool-panel" role="tabpanel" id="pool-panel-delivery" aria-labelledby="pool-tab-delivery" tabindex="0" hidden>
           <div><span class="pool-eyebrow">ANTES DEL PRESUPUESTO</span><h2>Revisa cómo llegará a tu parcela.</h2></div>
           <div><ol class="pool-steps"><li><strong>Comprueba el espacio</strong><p>Mide el lugar disponible y la zona de maniobra para la instalación.</p></li><li><strong>Indica el destino</strong><p>Facilita localidad y código postal, además de cualquier limitación de acceso.</p></li><li><strong>Confirma el suministro</strong><p>Transporte, descarga, montaje y accesorios no deben suponerse incluidos sin confirmación expresa.</p></li></ol></div>
+        </div>
+      </section>
+
+      <section class="pool-data" aria-labelledby="pool-data-title">
+        <div class="pool-data__block">
+          <h2 id="pool-data-title">{model.fitTitle}</h2>
+          <div>{model.fit.map(text => <p>{text}</p>)}</div>
+        </div>
+        <div class="pool-data__block">
+          <h2>Cuántos litros caben en una piscina de {model.measure}</h2>
+          <div>
+            <p>Multiplica largo por ancho por profundidad media. Cada 10 cm de agua en {es(surface)} m² son unos {es(surface * 100, 0)} litros.</p>
+            <div class="pool-data__table"><table>
+              <caption>Cálculo sobre un rectángulo de {model.measure}</caption>
+              <thead><tr><th scope="col">Profundidad media de ejemplo</th><th scope="col">Agua aproximada</th></tr></thead>
+              <tbody>{exampleDepths.map(depth => <tr><td>{es(depth)} m</td><td>{es(litres(depth), 0)} litros</td></tr>)}</tbody>
+            </table></div>
+            <p>Es un máximo teórico. Las curvas y los escalones reducen el volumen, y la profundidad de este modelo se confirma con su ficha.</p>
+          </div>
+        </div>
+        <div class="pool-data__block">
+          <h2>Comparada con las otras medidas</h2>
+          <div>
+            <div class="pool-data__table"><table>
+              <caption>Superficie de agua según medida nominal</caption>
+              <thead><tr><th scope="col">Piscina</th><th scope="col">Superficie</th><th scope="col">Frente a {model.measure}</th></tr></thead>
+              <tbody>{poolModels.map(item => {
+                const gap = poolSurface(item) - surface;
+                const current = item.slug === model.slug;
+                return <tr class:list={[{ 'is-current': current }]}>
+                  <td>{current ? <strong>{item.measure}</strong> : <a href={`/piscinas/${item.slug}/`}>{item.measure}</a>}</td>
+                  <td>{es(poolSurface(item))} m²</td>
+                  <td>{current ? 'Esta ficha' : `${gap > 0 ? '+' : '−'}${es(Math.abs(gap))} m²`}</td>
+                </tr>;
+              })}</tbody>
+            </table></div>
+          </div>
+        </div>
+        <div class="pool-data__block">
+          <h2>Cómo entra en tu parcela</h2>
+          <div>
+            <p>{wide
+              ? `Con ${es(model.widthM)} m de ancho nominal, el vaso supera los 2,55 m de anchura máxima general de un camión. La posición de carga y la ruta se estudian para cada destino.`
+              : `Con ${es(model.widthM)} m de ancho nominal, el vaso queda por debajo de los 2,55 m de anchura máxima general de un camión. Aun así, hay que contar con el borde y con la forma de sujetarlo.`} <a href="https://www.boe.es/buscar/act.php?id=BOE-A-1999-1826" rel="noopener noreferrer" target="_blank">Reglamento General de Vehículos</a>.</p>
+            <p>Envíanos el ancho de la puerta, la distancia desde la calle hasta el hueco y si hay cables, muros o árboles. La descarga no está incluida en el transporte estándar.</p>
+          </div>
+        </div>
+        <div class="pool-data__block">
+          <h2>{model.question.q}</h2>
+          <div><p>{model.question.a}</p><p><a href="/blog/piscina-poliester-antes-de-comprar/">Qué revisar antes de comprar una piscina de poliéster</a></p></div>
         </div>
       </section>
 
@@ -259,10 +314,13 @@ const contactHref = `/contacto/?producto=${encodeURIComponent('Piscina')}&capaci
   .pool-panel{display:grid;grid-template-columns:minmax(190px,.64fr) minmax(0,1.12fr);gap:clamp(25px,5vw,74px);padding:32px 0 45px}.pool-panel[hidden]{display:none}.pool-panel h2{margin:12px 0 0;max-width:18ch;color:#162a41;font:800 clamp(1.6rem,2.6vw,2.25rem)/1.14 var(--font-display);letter-spacing:-.045em}.pool-panel p{color:#536477;font:400 15px/1.8 var(--font-body);margin-bottom:14px}
   .pool-measures{display:grid;gap:0;border-top:1px solid #dfe6ed;margin-bottom:18px}.pool-measures div{display:grid;grid-template-columns:1fr 1fr;gap:12px;border-bottom:1px solid #dfe6ed;padding:13px 0;font:600 14px/1.5 var(--font-body)}.pool-measures dt{color:#718092}.pool-measures dd{color:var(--color-dark);font-weight:800}
   .pool-steps{list-style:none}.pool-steps li{padding:12px 0;border-bottom:1px solid #e3eaf0}.pool-steps strong{font:800 14px/1.4 var(--font-display)}
+  .pool-data__block{display:grid;grid-template-columns:minmax(190px,.64fr) minmax(0,1.12fr);gap:clamp(12px,5vw,74px);padding:30px 0;border-top:1px solid #dfe6ed}.pool-data__block h2{margin:0;color:#162a41;font:800 clamp(1.25rem,2vw,1.6rem)/1.25 var(--font-display);letter-spacing:-.03em}.pool-data p{color:#536477;font:400 15px/1.8 var(--font-body);margin:0 0 14px;max-width:68ch}.pool-data a{color:var(--color-primary);font-weight:700;text-decoration:underline;text-underline-offset:3px}
+  .pool-data__table{overflow-x:auto;margin-bottom:14px}.pool-data table{width:100%;max-width:560px;border-collapse:collapse;font:500 14px/1.5 var(--font-body);color:var(--color-dark)}.pool-data caption{text-align:left;color:#53687b;font-size:13px;padding-bottom:8px}.pool-data th,.pool-data td{padding:11px 10px 11px 0;border-bottom:1px solid #dfe6ed;text-align:left;font-variant-numeric:tabular-nums}.pool-data th{color:#53687b;font-weight:700}.pool-data .is-current td{background:#eaf2fb}.pool-data .is-current td:first-child{padding-left:10px}
   .pool-related{border-top:1px solid #dfe6ed;padding-top:34px}.pool-related__heading{display:flex;justify-content:space-between;align-items:end;gap:20px;margin-bottom:22px}.pool-related__heading h2{margin-top:10px;font:800 clamp(1.5rem,2.5vw,2.15rem)/1.15 var(--font-display);letter-spacing:-.045em}.pool-related__heading>a{color:var(--color-primary);font:700 13px/1.4 var(--font-body);white-space:nowrap}
   .pool-related__grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}.pool-related__item{min-width:0}.pool-related__media{display:block;aspect-ratio:1/1;overflow:hidden;background:#f6f8fa;border-radius:13px}.pool-related__media img{display:block;width:100%;height:100%;object-fit:contain}.pool-related__item strong{display:flex;justify-content:space-between;gap:8px;margin-top:12px;color:#162a41;font:800 14px/1.4 var(--font-display)}.pool-related__item strong span{color:var(--color-primary)}.pool-related__item small{display:block;color:#6c7b8b;margin-top:5px;font:500 12px/1.5 var(--font-body)}
   @media(max-width:1100px){.pool-top{gap:26px}.pool-actions{grid-template-columns:1fr}.pool-summary h1{font-size:clamp(2rem,3.7vw,2.7rem)}}
   @media(max-width:850px){.pool-top{grid-template-columns:1fr;max-width:650px;margin-inline:auto}.pool-gallery{max-width:none}.pool-actions{grid-template-columns:1fr 1fr}.pool-panel{grid-template-columns:1fr;gap:18px}.pool-related__grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+  @media(max-width:850px){.pool-data__block{grid-template-columns:1fr}}
   @media(max-width:580px){.pool-breadcrumb{padding:14px 0 17px}.pool-gallery__stage{border-radius:12px}.pool-gallery__arrow{width:38px;height:38px}.pool-gallery__arrow--prev{left:8px}.pool-gallery__arrow--next{right:8px}.pool-gallery__thumb{width:66px;height:66px}.pool-summary h1{margin:10px 0 11px;font-size:clamp(1.95rem,8vw,2.45rem)}.pool-summary__specs{margin:17px 0;padding:12px 0}.pool-summary__trust{margin-bottom:17px}.pool-actions{grid-template-columns:1fr}.pool-btn{min-height:50px}.pool-information{margin-top:45px}.pool-tabs{gap:22px}.pool-tab{font-size:12px;min-height:52px}.pool-panel{padding:26px 0 35px}.pool-related__heading{display:block}.pool-related__heading>a{display:inline-flex;margin-top:12px}.pool-related__grid{gap:15px 10px}.pool-related__item strong{font-size:12px}}
   @media(prefers-reduced-motion:reduce){.pool-btn{transition:none}}
 </style>

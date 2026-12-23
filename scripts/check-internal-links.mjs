@@ -1092,6 +1092,43 @@ for (const [route, commercialText] of commercialGuideBridges) {
     errors.push('SEO guías comerciales: conservar contacto y CTA en ' + route);
   }
 }
+// Toda URL del sitemap debe alcanzarse navegando desde la portada: el sitemap no
+// sustituye a los enlaces. (Las páginas de Portugal se publicaron huérfanas el 22/12/2026.)
+if (existsSync(sitemapPath)) {
+  const htmlOf = route => path.join(output, route.slice(1), 'index.html');
+  const reached = new Set(['/']);
+  const queue = ['/'];
+  while (queue.length) {
+    const file = htmlOf(queue.shift());
+    if (!existsSync(file) || !statSync(file).isFile()) continue;
+    for (const [, href] of content(file).matchAll(/<a\b[^>]*\bhref=["'](\/[^"'#?]*)/gi)) {
+      if (!reached.has(href)) { reached.add(href); queue.push(href); }
+    }
+  }
+  for (const [, loc] of content(sitemapPath).matchAll(/<loc>(.*?)<\/loc>/g)) {
+    const route = new URL(loc).pathname;
+    if (!reached.has(route)) errors.push('Enlazado: página huérfana, solo está en el sitemap: ' + route);
+  }
+}
+
+// Sitemap temporal de migración: solo alias .html con redirección y canonical a la página nueva.
+const oldSitemapPath = path.join(output, 'sitemap-urls-antiguas.xml');
+if (!existsSync(oldSitemapPath) || !content(robotsPath).includes('/sitemap-urls-antiguas.xml')) errors.push('Migración: falta sitemap-urls-antiguas.xml o su aviso en robots.txt');
+else for (const [, loc] of content(oldSitemapPath).matchAll(/<loc>(.*?)<\/loc>/g)) {
+  const alias = new URL(loc).pathname.slice(1);
+  if (!legacyDirectFiles.has(alias)) errors.push('Migración: alias sin redirección verificada: /' + alias);
+}
+
+// Fichas de piscinas: cada medida conserva sus cálculos y su texto propio.
+const poolFits = new Set();
+for (const [slug, surface] of [['3x2', '6'], ['4-5x2-5', '11,25'], ['5x2-8', '14'], ['6x3', '18'], ['7x3', '21']]) {
+  const html = content(path.join(output, 'piscinas', slug, 'index.html'));
+  if (!new RegExp(`<td[^>]*>${surface} m²</td>`).test(html)) errors.push(`Piscinas: superficie incorrecta en ${slug}`);
+  if (/\d\s?€|"@type":"Offer"/.test(html)) errors.push(`Piscinas: importe publicado en ${slug}`);
+  poolFits.add(html.match(/id="pool-data-title"[^>]*>([^<]+)</)?.[1]);
+}
+if (poolFits.size !== 5 || poolFits.has(undefined)) errors.push('Piscinas: las fichas deben tener texto propio');
+
 const counts = `${htmlFiles.length} HTML, ${checkedLinks} enlaces internos, ${checkedFragments} anclas, ${checkedMediaAssets} referencias de imágenes locales, ${checkedSitemapUrls} URLs del sitemap`;
 if (errors.length) {
   console.error(`ERROR en la auditoría de enlaces (${counts}):\n` + errors.map(e => ' - ' + e).join('\n'));
