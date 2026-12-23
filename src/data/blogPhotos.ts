@@ -6,6 +6,13 @@ export interface BlogPhoto {
   src: string; alt: string; fallback: string; credit: string; creditUrl: string;
 }
 export const blogPhotos: Record<string, BlogPhoto> = {
+  "cuanta-agua-bebe-el-ganado-deposito": {
+    src: "/images/depositos/horizontal-con-cunas/deposito-poliester-horizontal-con-cunas-verde-vista-lateral.webp",
+    alt: "Depósito horizontal verde de poliéster apoyado sobre cunas, fotografía de referencia del catálogo",
+    fallback: "/images/productos/categoria-depositos.jpg",
+    credit: "Fotografía de referencia del catálogo",
+    creditUrl: "https://depofibra.com/depositos/horizontal-con-cunas/",
+  },
   "deposito-regar-olivos-litros-por-olivo": {
     src: "/images/depositos/vertical-base-plana/deposito-poliester-vertical-base-plana-verde-escala-en-exterior.webp",
     alt: "Depósito vertical verde de poliéster con escala de nivel hasta 15.000 litros sobre base de hormigón en el exterior, fotografía de referencia del catálogo",

@@ -966,6 +966,24 @@ const articleGuides = htmlFiles.filter(file => {
   if (html.includes('<!--TABLA_')) errors.push('Guía olivos: marcador de tabla sin sustituir');
   if (/\d\s?€/.test(html)) errors.push('Guía olivos: contiene un precio');
 }
+{
+  const guide = htmlFiles.find(f => f.replaceAll('\\', '/').endsWith('/blog/cuanta-agua-bebe-el-ganado-deposito/index.html'));
+  const html = guide ? content(guide) : '';
+  const rows = [
+    ['Oveja con cordero', '9 a 10,5'], ['Cabra adulta', '4 a 11'], ['Vaca nodriza con ternero', '43 a 67'],
+    ['100 ovejas con cordero', '1.050', '5.000'], ['300 ovejas con cordero', '3.150', '8.000'], ['500 ovejas con cordero', '5.250', '12.000'],
+    ['300 cabras', '3.300', '8.000'], ['50 vacas nodrizas con ternero', '3.350', '8.000'], ['100 vacas nodrizas con ternero', '6.700', '15.000'],
+    ['100 terneros de cebo', '5.500', '15.000'], ['50 vacas de leche', '5.700', '15.000'], ['100 vacas de leche', '11.400', '30.000'],
+  ];
+  for (const [label, ...cells] of rows) {
+    if (!html.includes(`<th scope="row">${label}</th>${cells.map(c => `<td>${c}</td>`).join('')}`)) errors.push(`Guía ganado: fila incorrecta «${label}»`);
+  }
+  for (const text of ['id="calculadora-ganado"', 'ontario.ca/page/water-requirements-livestock', 'href="/depositos/para-granjas/"']) {
+    if (!html.includes(text)) errors.push(`Guía ganado: falta ${text}`);
+  }
+  if (html.includes('<!--TABLA_')) errors.push('Guía ganado: marcador de tabla sin sustituir');
+  if (/\d\s?€/.test(html)) errors.push('Guía ganado: contiene un precio');
+}
 if (articleGuides.length < 17) errors.push('Conversión blog: faltan guías canónicas esperadas');
 for (const file of articleGuides) {
   const html = content(file);
