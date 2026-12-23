@@ -27,8 +27,8 @@ export const capacityLandings: CapacityLanding[] = [
   {
     slug: '5000-litros', liters: 5000, cubicMeters: 5,
     keyword: 'depósito de agua 5000 litros',
-    titleSeo: 'Depósito de agua 5.000 litros en poliéster | Depofibra',
-    metaDescription: 'Depósito de agua de 5.000 litros PRFV, vertical de base plana para riego. Compara dos geometrías de referencia, conexiones y transporte según destino.',
+    titleSeo: 'Depósito de agua 5.000 litros para riego | Depofibra',
+    metaDescription: 'Depósito vertical de 5.000 litros en poliéster PRFV para riego. Compara medidas orientativas, revisa accesos y pide presupuesto según destino y uso.',
     h1: 'Depósito de agua de 5.000 litros en poliéster',
     lead: '¿Buscas un depósito de agua de 5.000 litros para riego? Esta capacidad equivale a 5 m³. En la documentación de referencia figuran dos geometrías distintas; antes de elegir hay que comprobar el espacio disponible, el uso y las medidas definitivas con el proveedor.',
     image: '/images/depositos/vertical-base-plana/deposito-poliester-vertical-base-plana-blanco-compacto-escala.webp',
@@ -81,8 +81,8 @@ export const capacityLandings: CapacityLanding[] = [
   {
     slug: '10000-litros', liters: 10000, cubicMeters: 10,
     keyword: 'depósito de agua 10000 litros',
-    titleSeo: 'Depósito de agua 10.000 litros en poliéster | Depofibra',
-    metaDescription: 'Depósito vertical de agua de 10.000 litros (10 m³) en poliéster PRFV. Consulta medidas de referencia, conexiones y transporte por destino.',
+    titleSeo: 'Depósito de agua 10.000 litros PRFV | Depofibra',
+    metaDescription: 'Depósito de agua de 10.000 litros (10 m³) en poliéster PRFV, vertical de base plana. Consulta conexiones, medidas y transporte; pide presupuesto por destino.',
     h1: 'Depósito de agua de 10.000 litros en poliéster',
     lead: 'Un depósito vertical de poliéster de 10.000 litros (10 m³) tiene, como referencia, 2.450 mm de diámetro y una cota de ficha de 2.500 mm. Sirve para guardar agua de riego, de pozo o la reserva de una casa de campo: con el consumo medio de un hogar, 128 litros por persona y día según el INE (2024), da para unos 19 días a 4 personas. Antes del presupuesto confirmamos modelo, conexiones y medidas definitivas.',
     image: '/images/depositos/vertical-base-plana/deposito-poliester-vertical-base-plana-blanco-escala-frontal.webp',
@@ -138,8 +138,8 @@ export const capacityLandings: CapacityLanding[] = [
   {
     slug: '15000-litros', liters: 15000, cubicMeters: 15,
     keyword: 'depósito de agua 15000 litros',
-    titleSeo: 'Depósito de agua 15.000 litros en poliéster | Depofibra',
-    metaDescription: 'Depósito de agua de 15.000 litros PRFV vertical de base plana para riego. Revisa medidas, accesos, tomas y descarga; pide presupuesto por destino.',
+    titleSeo: 'Depósito de agua 15.000 litros PRFV | Depofibra',
+    metaDescription: 'Depósito de 15.000 litros PRFV de base plana para reserva de agua y riego. Comprueba altura, accesos y descarga. Solicita presupuesto según destino.',
     h1: 'Depósito de agua de 15.000 litros en poliéster',
     lead: '¿Necesitas almacenar 15.000 litros de agua para riego? Este depósito vertical de poliéster ofrece una capacidad nominal de 15 m³ para instalación en superficie. La altura, la base de apoyo y los accesos deben verificarse para el modelo concreto antes de preparar la entrega.',
     image: '/images/depositos/vertical-base-plana/deposito-poliester-vertical-base-plana-verde-escala-en-exterior.webp',
