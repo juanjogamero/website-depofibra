@@ -1,5 +1,7 @@
 ---
 import WhatsAppIcon from './WhatsAppIcon.astro';
+import ProductGuide from './ProductGuide.astro';
+import { legsGuide } from '../data/productGuides';
 import Layout from '../layouts/Layout.astro';
 import { depositFamilies, type DepositFamily } from '../data/depositProducts';
 import { getDepositDimensions } from '../data/depositDimensions';
@@ -285,6 +287,8 @@ const contactHref = `/contacto/?producto=${encodeURIComponent(product.quoteProdu
       </section>
 
       <!-- Respuestas ya documentadas en la ficha de cada familia, ahora visibles y accesibles. -->
+      {product.slug === 'vertical-con-patas' && <ProductGuide blocks={legsGuide} id="guia-patas" label="Guía para elegir un depósito con patas" />}
+
       {product.faqs.length > 0 && (
         <section class="product-faqs" aria-labelledby="product-faqs-heading">
           <div class="product-faqs__head">

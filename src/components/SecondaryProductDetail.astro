@@ -5,6 +5,8 @@ import WhatsAppIcon from './WhatsAppIcon.astro';
  * Mantiene la identidad de las fichas actuales sin atribuir datos no confirmados.
  */
 import Layout from '../layouts/Layout.astro';
+import ProductGuide from './ProductGuide.astro';
+import { biologicalFilterGuide } from '../data/productGuides';
 import { secondaryProducts, type SecondaryProduct } from '../data/secondaryProducts';
 
 interface Props { product: SecondaryProduct }
@@ -101,6 +103,8 @@ const whatsappHref = whatsappNumber ? `https://wa.me/${whatsappNumber}?text=${en
           </div>
         </div>
       </section>
+
+      {product.slug === 'fosa-biologica' && <ProductGuide blocks={biologicalFilterGuide} id="guia-filtro-biologico" label="Guía para elegir una fosa con filtro biológico" />}
 
       {product.faqs && product.faqs.length > 0 && (
         <section class="secondary-faq" aria-labelledby="secondary-faq-heading">
