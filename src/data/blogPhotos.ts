@@ -6,6 +6,13 @@ export interface BlogPhoto {
   src: string; alt: string; fallback: string; credit: string; creditUrl: string;
 }
 export const blogPhotos: Record<string, BlogPhoto> = {
+  "cuanto-tarda-en-llenarse-una-fosa-septica": {
+    src: "https://images.pexels.com/photos/4741887/pexels-photo-4741887.jpeg?auto=compress&dpr=1&h=750&w=1260",
+    alt: "Vista aérea de una instalación de tratamiento de aguas, imagen de contexto, no de una fosa comercializada",
+    fallback: "/images/productos/saneamiento-referencia.jpg",
+    credit: "Pok Rie",
+    creditUrl: "https://www.pexels.com/photo/wastewater-treatment-plant-with-round-ponds-in-factory-4741887/",
+  },
   "limpiar-deposito-agua-poliester": {
     "src": "/images/depositos/tipo-vaso/deposito-poliester-tipo-vaso-blancos-vista-interior.webp",
     "alt": "Dos depósitos blancos de poliéster, uno tumbado que muestra la superficie interior; fotografía de referencia del catálogo",

@@ -1,0 +1,116 @@
+---
+/**
+ * Calculadora orientativa de vaciado. Usa src/data/septicFill.ts, igual que las tablas
+ * del artículo. No recomienda modelos ni publica precios o disponibilidad.
+ */
+---
+<section class="calc" id="calculadora-fosa" aria-labelledby="calcf-title">
+  <span class="calc__kicker">CALCULADORA ORIENTATIVA</span>
+  <h3 id="calcf-title" class="calc__title">¿Cada cuánto habrá que vaciar tu fosa?</h3>
+  <form class="calc__form" id="calcFosaForm" novalidate>
+    <div class="calc__field">
+      <label for="calcfTipo">Tipo de fosa</label>
+      <select id="calcfTipo">
+        <option value="salida" selected>Con salida (séptica o con filtro)</option>
+        <option value="estanca">Estanca (sin salida)</option>
+      </select>
+    </div>
+    <div class="calc__field">
+      <label for="calcfLitros">Capacidad en litros</label>
+      <input id="calcfLitros" type="number" inputmode="numeric" min="1" max="100000" step="any" value="2000" autocomplete="off" />
+    </div>
+    <div class="calc__field">
+      <label for="calcfPersonas">Personas</label>
+      <input id="calcfPersonas" type="number" inputmode="numeric" min="1" max="50" step="1" value="4" autocomplete="off" />
+    </div>
+    <div class="calc__field" id="calcfDiasWrap" hidden>
+      <label for="calcfDias">Días de uso a la semana</label>
+      <input id="calcfDias" type="number" inputmode="numeric" min="1" max="7" step="1" value="7" autocomplete="off" />
+    </div>
+  </form>
+  <div class="calc__result" id="calcfResult" role="status" aria-live="polite">
+    <p class="calc__empty">Una fosa con salida de 2.000 litros, con 4 personas, necesita vaciado en alrededor de 1 año. Activa JavaScript para calcular tu caso o usa las tablas de abajo.</p>
+  </div>
+  <p class="calc__note">Es una estimación. En una fosa con salida, revisa el nivel de lodos una vez al año aunque el resultado sea mayor.</p>
+</section>
+
+<script>
+  import { sludgeYears, sealedTankDays, formatYears, formatLiters, MIN_SEPTIC_LITERS, MAX_SEPTIC_LITERS, LITERS_PER_PERSON_DAY } from '../data/septicFill';
+  const get = <T extends HTMLElement>(id: string) => document.getElementById(id) as T | null;
+  const type = get<HTMLSelectElement>('calcfTipo');
+  const liters = get<HTMLInputElement>('calcfLitros');
+  const people = get<HTMLInputElement>('calcfPersonas');
+  const days = get<HTMLInputElement>('calcfDias');
+  const daysWrap = get<HTMLDivElement>('calcfDiasWrap');
+  const out = get<HTMLDivElement>('calcfResult');
+
+  function render() {
+    if (!type || !liters || !people || !days || !daysWrap || !out) return;
+    const sealed = type.value === 'estanca';
+    daysWrap.hidden = !sealed;
+    const l = Number(liters.value), p = Number(people.value), d = Number(days.value);
+    if (!(l > 0) || l > 100000 || !Number.isInteger(p) || p < 1 || p > 50 || (sealed && (!Number.isInteger(d) || d < 1 || d > 7))) {
+      out.innerHTML = '<p class="calc__error">Revisa los datos: litros y personas en números positivos, y de 1 a 7 días de uso.</p>';
+      return;
+    }
+    const who = p === 1 ? '1 persona' : p + ' personas';
+    let figure = '', detail = '', result = '';
+    if (sealed) {
+      const n = sealedTankDays(l, p, d) as number;
+      result = n < 1 ? 'menos de 1 día' : n === 1 ? '1 día' : formatLiters(n) + ' días';
+      figure = '<strong>' + result + '</strong><span>hasta llenarse</span>';
+      detail = who + ' × ' + LITERS_PER_PERSON_DAY + ' litros al día' + (d < 7 ? ', ' + d + (d === 1 ? ' día' : ' días') + ' por semana' : '') + '. Avisa al camión antes de llegar a ese límite.';
+    } else {
+      const y = sludgeYears(l, p);
+      if (y === null) {
+        const why = l < MIN_SEPTIC_LITERS
+          ? 'Tu fosa es más pequeña que las que recoge la tabla (desde unos 1.900 litros). Se vaciará antes que una de 2.000 litros con las mismas personas.'
+          : 'La tabla llega a unos ' + formatLiters(Math.floor(MAX_SEPTIC_LITERS / 100) * 100) + ' litros y 6 personas. Para tu caso, usa el plan de mantenimiento del fabricante.';
+        out.innerHTML = '<p class="calc__hint">' + why + '</p>';
+        return;
+      }
+      result = formatYears(y);
+      figure = '<strong>' + result.replace(/^unos |^alrededor de /, '') + '</strong><span>aproximados entre vaciados</span>';
+      detail = who + ' en vivienda habitual y fosa de ' + formatLiters(l) + ' litros.';
+    }
+    out.innerHTML = '<p class="calc__figure">' + figure + '</p><p class="calc__detail">' + detail + '</p>' +
+      '<a class="calc__cta" href="/contacto/" data-contact-cta>Consultar una fosa para mi caso ↗</a>';
+    out.querySelector('.calc__cta')?.addEventListener('click', event => {
+      const open = (window as any).openQuoteModalFromCalculator;
+      if (typeof open !== 'function') return;
+      event.preventDefault();
+      const kind = sealed ? 'estanca' : 'con salida';
+      open('Fosa séptica', 'Calculadora de vaciado: fosa ' + kind + ' de ' + formatLiters(l) + ' L para ' + who + (sealed && d < 7 ? ', ' + d + ' días por semana' : '') + '. Resultado orientativo: ' + result + '. Confirmar sistema, modelo, permisos y transporte.', 'Fosa ' + kind + ': ' + formatLiters(l) + ' L, ' + who);
+    });
+  }
+  type?.addEventListener('change', render);
+  [liters, people, days].forEach(el => el?.addEventListener('input', render));
+  get<HTMLFormElement>('calcFosaForm')?.addEventListener('submit', event => event.preventDefault());
+  render();
+</script>
+
+<style>
+  .calc{margin:28px 0 36px;padding:24px;border:1px solid #cfdceb;border-radius:16px;background:#f5f9fd}
+  .calc__kicker{font:800 10px/1.4 var(--font-display);letter-spacing:.12em;color:#01488e}
+  .calc__title{font:800 clamp(20px,2.2vw,26px)/1.25 var(--font-display);letter-spacing:-.035em;color:#002d59;margin:8px 0 8px}
+  .calc__lead{font-size:14px;line-height:1.7;color:#536c85;margin:0 0 16px}
+  .calc__form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+  .calc__field{display:grid;gap:6px}
+  .calc__field label{font:700 12px var(--font-display);color:#002d59}
+  .calc__field input,.calc__field select{width:100%;min-height:46px;padding:10px 12px;border:1px solid #9fb6cc;border-radius:10px;background:#fff;color:#0f172a;font:500 16px var(--font-body)}
+  .calc__field input:focus-visible,.calc__field select:focus-visible{outline:3px solid #01488e;outline-offset:1px}
+  .calc__field[hidden]{display:none}
+  .calc__result{margin-top:16px;padding:16px 18px;border-radius:12px;background:#fff;border:1px solid #dbe6f1}
+  .calc__result :global(p){margin:0 0 8px}
+  .calc__result :global(.calc__figure){display:flex;flex-wrap:wrap;align-items:baseline;gap:8px;color:#002d59}
+  .calc__result :global(.calc__figure strong){font:800 clamp(26px,4vw,34px)/1.1 var(--font-display);letter-spacing:-.04em}
+  .calc__result :global(.calc__figure span){font-size:13px;color:#536c85}
+  .calc__result :global(.calc__detail){font-size:13px;color:#536c85}
+  .calc__result :global(.calc__hint){font-size:14px;line-height:1.7}
+  .calc__result :global(.calc__empty){color:#64748b;font-size:14px}
+  .calc__result :global(.calc__error){color:#9a1c1c;font-size:14px;font-weight:600}
+  .calc__result :global(.calc__cta){display:inline-flex;align-items:center;min-height:46px;margin-top:6px;padding:12px 18px;border-radius:999px;background:#01488e;color:#fff;text-decoration:none;font:800 13px var(--font-display)}
+  .calc__result :global(.calc__cta:hover){background:#002d59;color:#fff}
+  .calc__note{font-size:12px;line-height:1.6;color:#64748b;margin:12px 0 0}
+  @media(max-width:640px){.calc{padding:18px}.calc__form{grid-template-columns:1fr}}
+</style>
