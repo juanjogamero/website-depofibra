@@ -121,6 +121,7 @@ const robotsContent = isPreview ? 'noindex, nofollow, noarchive' : indexable ? '
     (function () {
       try {
         var generic = 'Hola, quiero consultar un producto de Depofibra.';
+        if (document.getElementById('not-found-title')) return; // La 404 conserva el mensaje genérico.
         var h1 = document.querySelector('h1');
         var topic = (h1 ? h1.textContent : document.title).replace(/\s+/g, ' ').trim().slice(0, 90);
         if (!topic) return;
