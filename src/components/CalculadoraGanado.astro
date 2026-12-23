@@ -1,0 +1,106 @@
+---
+/**
+ * Calculadora orientativa de agua de bebida para ganado. Usa src/data/livestockWater.ts,
+ * igual que las tablas del artículo. Los litros por animal son editables.
+ */
+import { ANIMALS, RESERVE_DAYS } from '../data/livestockWater';
+const initial = ANIMALS[1];
+---
+<section class="calc" id="calculadora-ganado" aria-labelledby="calcg-title">
+  <span class="calc__kicker">CALCULADORA ORIENTATIVA</span>
+  <h3 id="calcg-title" class="calc__title">¿Qué depósito necesita tu ganado?</h3>
+  <form class="calc__form" id="calcGanadoForm" novalidate>
+    <div class="calc__field">
+      <label for="calcgAnimal">Animal</label>
+      <select id="calcgAnimal">{ANIMALS.map(a => <option value={a.id} data-liters={a.high} selected={a.id === initial.id}>{a.label}</option>)}</select>
+    </div>
+    <div class="calc__field">
+      <label for="calcgNumero">Número de animales</label>
+      <input id="calcgNumero" type="number" inputmode="numeric" min="1" max="100000" step="1" value="300" autocomplete="off" />
+    </div>
+    <div class="calc__field">
+      <label for="calcgLitros">Litros por animal y día</label>
+      <input id="calcgLitros" type="number" inputmode="decimal" min="0.1" max="300" step="any" value={initial.high} autocomplete="off" />
+    </div>
+    <div class="calc__field">
+      <label for="calcgDias">Días de reserva</label>
+      <input id="calcgDias" type="number" inputmode="numeric" min="1" max="30" step="1" value={RESERVE_DAYS} autocomplete="off" />
+    </div>
+  </form>
+  <div class="calc__result" id="calcgResult" role="status" aria-live="polite">
+    <p class="calc__empty">300 ovejas con cordero necesitan unos 6.930 litros para dos días, con un 10 % de margen. Activa JavaScript para calcular tu caso o usa las tablas de abajo.</p>
+  </div>
+  <p class="calc__note">Solo cuenta el agua de bebida. Suma aparte la limpieza. Si tienes contador, usa tu consumo real de verano.</p>
+</section>
+
+<script>
+  import { firstTank, tankUrl, fmt, TANK_SIZES } from '../data/oliveTank';
+  import { herdReserve } from '../data/livestockWater';
+  const get = <T extends HTMLElement>(id: string) => document.getElementById(id) as T | null;
+  const animal = get<HTMLSelectElement>('calcgAnimal');
+  const count = get<HTMLInputElement>('calcgNumero');
+  const liters = get<HTMLInputElement>('calcgLitros');
+  const days = get<HTMLInputElement>('calcgDias');
+  const out = get<HTMLDivElement>('calcgResult');
+
+  function render() {
+    if (!animal || !count || !liters || !days || !out) return;
+    const n = Number(count.value), l = Number(liters.value), d = Number(days.value);
+    if (!Number.isInteger(n) || n < 1 || n > 100000 || !(l > 0) || l > 300 || !Number.isInteger(d) || d < 1 || d > 30) {
+      out.innerHTML = '<p class="calc__error">Revisa los datos: animales en número entero, hasta 300 litros por animal y de 1 a 30 días.</p>';
+      return;
+    }
+    const total = herdReserve(n, l, d);
+    const tank = firstTank(total);
+    const kind = animal.selectedOptions[0]?.text ?? '';
+    const heads = n === 1 ? '1 animal' : fmt(n) + ' animales';
+    const time = d === 1 ? '1 día' : d + ' días';
+    const hint = tank
+      ? 'La primera capacidad que lo cubre con ficha en la web es la de <a class="calc__tank">' + fmt(tank) + ' litros</a>.'
+      : 'Supera los ' + fmt(TANK_SIZES[TANK_SIZES.length - 1]) + ' litros. Compara varios depósitos o <a href="/depositos/gran-capacidad/">gran capacidad</a>.';
+    out.innerHTML = '<p class="calc__figure"><strong>' + fmt(total) + ' litros</strong><span>de reserva orientativa</span></p>' +
+      '<p class="calc__detail">' + heads + ' × ' + fmt(l) + ' litros × ' + time + ', más un 10 % de margen.</p>' +
+      '<p class="calc__hint">' + hint + '</p>' +
+      '<a class="calc__cta" href="/contacto/" data-contact-cta>Consultar un depósito para mi ganado ↗</a>';
+    if (tank) out.querySelector('.calc__tank')?.setAttribute('href', tankUrl(tank));
+    out.querySelector('.calc__cta')?.addEventListener('click', event => {
+      const open = (window as any).openQuoteModalFromCalculator;
+      if (typeof open !== 'function') return;
+      event.preventDefault();
+      open('Depósito', 'Calculadora de ganado: ' + heads + ' (' + kind + ') a ' + fmt(l) + ' L por animal y día, ' + time + ' de reserva. Resultado orientativo: ' + fmt(total) + ' L. Confirmar aptitud para agua de bebida animal, modelo, accesos y transporte.', 'Ganado: ' + heads + ', reserva de ' + fmt(total) + ' L');
+    });
+  }
+  animal?.addEventListener('change', () => {
+    if (liters) liters.value = animal.selectedOptions[0]?.dataset.liters ?? liters.value;
+    render();
+  });
+  [count, liters, days].forEach(el => el?.addEventListener('input', render));
+  get<HTMLFormElement>('calcGanadoForm')?.addEventListener('submit', event => event.preventDefault());
+  render();
+</script>
+
+<style>
+  .calc{margin:28px 0 36px;padding:24px;border:1px solid #cfdceb;border-radius:16px;background:#f5f9fd}
+  .calc__kicker{font:800 10px/1.4 var(--font-display);letter-spacing:.12em;color:#01488e}
+  .calc__title{font:800 clamp(20px,2.2vw,26px)/1.25 var(--font-display);letter-spacing:-.035em;color:#002d59;margin:8px 0 8px}
+  .calc__lead{font-size:14px;line-height:1.7;color:#536c85;margin:0 0 16px}
+  .calc__form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+  .calc__field{display:grid;gap:6px}
+  .calc__field label{font:700 12px var(--font-display);color:#002d59}
+  .calc__field input,.calc__field select{width:100%;min-height:46px;padding:10px 12px;border:1px solid #9fb6cc;border-radius:10px;background:#fff;color:#0f172a;font:500 16px var(--font-body)}
+  .calc__field input:focus-visible,.calc__field select:focus-visible{outline:3px solid #01488e;outline-offset:1px}
+  .calc__field[hidden]{display:none}
+  .calc__result{margin-top:16px;padding:16px 18px;border-radius:12px;background:#fff;border:1px solid #dbe6f1}
+  .calc__result :global(p){margin:0 0 8px}
+  .calc__result :global(.calc__figure){display:flex;flex-wrap:wrap;align-items:baseline;gap:8px;color:#002d59}
+  .calc__result :global(.calc__figure strong){font:800 clamp(26px,4vw,34px)/1.1 var(--font-display);letter-spacing:-.04em}
+  .calc__result :global(.calc__figure span){font-size:13px;color:#536c85}
+  .calc__result :global(.calc__detail){font-size:13px;color:#536c85}
+  .calc__result :global(.calc__hint){font-size:14px;line-height:1.7}
+  .calc__result :global(.calc__empty){color:#64748b;font-size:14px}
+  .calc__result :global(.calc__error){color:#9a1c1c;font-size:14px;font-weight:600}
+  .calc__result :global(.calc__cta){display:inline-flex;align-items:center;min-height:46px;margin-top:6px;padding:12px 18px;border-radius:999px;background:#01488e;color:#fff;text-decoration:none;font:800 13px var(--font-display)}
+  .calc__result :global(.calc__cta:hover){background:#002d59;color:#fff}
+  .calc__note{font-size:12px;line-height:1.6;color:#64748b;margin:12px 0 0}
+  @media(max-width:640px){.calc{padding:18px}.calc__form{grid-template-columns:1fr}}
+</style>
