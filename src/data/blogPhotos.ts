@@ -6,6 +6,13 @@ export interface BlogPhoto {
   src: string; alt: string; fallback: string; credit: string; creditUrl: string;
 }
 export const blogPhotos: Record<string, BlogPhoto> = {
+  "deposito-regar-olivos-litros-por-olivo": {
+    src: "/images/depositos/vertical-base-plana/deposito-poliester-vertical-base-plana-verde-escala-en-exterior.webp",
+    alt: "Depósito vertical verde de poliéster con escala de nivel hasta 15.000 litros sobre base de hormigón en el exterior, fotografía de referencia del catálogo",
+    fallback: "/images/productos/categoria-depositos.jpg",
+    credit: "Fotografía de referencia del catálogo",
+    creditUrl: "https://depofibra.com/depositos/vertical-base-plana/",
+  },
   "distancia-fosa-septica-casa-vecino-pozo": {
     src: "/images/productos/fosas-septicas.jpg",
     alt: "Fosa de polietileno negro con boca de entrada y dos depósitos de poliéster gris en una nave, fotografía de referencia del catálogo",
