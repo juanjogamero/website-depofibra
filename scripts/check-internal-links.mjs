@@ -947,6 +947,25 @@ const articleGuides = htmlFiles.filter(file => {
   }
   if (/\d\s?€/.test(html)) errors.push('Guía distancias fosa: contiene un precio');
 }
+{
+  const guide = htmlFiles.find(f => f.replaceAll('\\', '/').endsWith('/blog/deposito-regar-olivos-litros-por-olivo/index.html'));
+  const html = guide ? content(guide) : '';
+  const rows = [
+    ['25', '2.000', '5.000', '5.000', '8.000'],
+    ['50', '4.000', '5.000', '10.000', '15.000'],
+    ['100', '8.000', '10.000', '20.000', '30.000'],
+    ['150', '12.000', '15.000', '30.000', '50.000'],
+    ['200', '16.000', '20.000', '50.000', 'Más de<br>50.000'],
+  ];
+  for (const [label, ...cells] of rows) {
+    if (!html.includes(`<th scope="row">${label}</th>${cells.map(c => `<td>${c}</td>`).join('')}`)) errors.push(`Guía olivos: fila incorrecta «${label}»`);
+  }
+  for (const text of ['id="calculadora-olivos"', 'core.ac.uk/download/60860495.pdf', 'href="/depositos/para-olivar/"']) {
+    if (!html.includes(text)) errors.push(`Guía olivos: falta ${text}`);
+  }
+  if (html.includes('<!--TABLA_')) errors.push('Guía olivos: marcador de tabla sin sustituir');
+  if (/\d\s?€/.test(html)) errors.push('Guía olivos: contiene un precio');
+}
 if (articleGuides.length < 17) errors.push('Conversión blog: faltan guías canónicas esperadas');
 for (const file of articleGuides) {
   const html = content(file);

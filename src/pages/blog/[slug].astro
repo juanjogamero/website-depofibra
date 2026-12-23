@@ -3,7 +3,9 @@ import Layout from '../../layouts/Layout.astro';
 import BlogCard from '../../components/BlogCard.astro';
 import CalculadoraLitros from '../../components/CalculadoraLitros.astro';
 import CalculadoraFosa from '../../components/CalculadoraFosa.astro';
+import CalculadoraOlivos from '../../components/CalculadoraOlivos.astro';
 import {articleTables} from '../../data/septicFill';
+import {oliveTables} from '../../data/oliveTank';
 import {blogArticles, type BlogArticle} from '../../data/blogArticles';
 import {blogPhotos} from '../../data/blogPhotos';
 export function getStaticPaths() {
@@ -31,9 +33,10 @@ const otherFamilies = recentGuides.filter(item => familyOf(item.category) !== fa
 const others = [...sameFamily, ...otherFamilies].slice(0, 3);
 const showCalculator = article.slug === 'calcular-capacidad-deposito-agua-riego';
 const showSepticCalculator = article.slug === 'cuanto-tarda-en-llenarse-una-fosa-septica';
+const showOliveCalculator = article.slug === 'deposito-regar-olivos-litros-por-olivo';
 let headingIndex=0;
 const contents:{id:string;title:string}[]=[];
-const htmlWithTables=Object.entries(articleTables).reduce((html,[mark,table])=>html.replace(mark,table),article.html);
+const htmlWithTables=Object.entries({...articleTables,...oliveTables}).reduce((html,[mark,table])=>html.replace(mark,table),article.html);
 const articleHtml=htmlWithTables.replace(/<h2>([\s\S]*?)<\/h2>/g, (_match,contentsHtml:string)=>{
   const title=contentsHtml.replace(/<[^>]*>/g,'').trim();
   const id=`apartado-${++headingIndex}`;
@@ -77,10 +80,12 @@ const articleHtml=htmlWithTables.replace(/<h2>([\s\S]*?)<\/h2>/g, (_match,conten
         )}
       </figure>
       <div class="ba-layout">
-        {(showCalculator || showSepticCalculator) ? (
+        {(showCalculator || showSepticCalculator || showOliveCalculator) ? (
           <article class="ba-prose">
             <Fragment set:html={articleHtml.slice(0, articleHtml.indexOf('<section>'))}/>
-            {showCalculator ? <CalculadoraLitros /> : <CalculadoraFosa />}
+            {showCalculator && <CalculadoraLitros />}
+            {showSepticCalculator && <CalculadoraFosa />}
+            {showOliveCalculator && <CalculadoraOlivos />}
             <Fragment set:html={articleHtml.slice(articleHtml.indexOf('<section>'))}/>
           </article>
         ) : (
