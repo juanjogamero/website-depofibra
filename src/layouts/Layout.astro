@@ -53,6 +53,9 @@ const robotsContent = isPreview ? 'noindex, nofollow, noarchive' : indexable ? '
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <!-- Aviso de cookies: tiene que ser el primer script de la cabecera -->
   <script is:inline src="https://cdn.okisweb.com/a/408a8b10-a146-4839-8fd9-3b394b7d46fb.js"></script>
+  <!-- El aviso recibe el foco antes de que llegue su hoja de estilos. Fijarlo a la ventana evita que el
+       navegador salte al pie en la primera visita. :where() no pesa: los estilos del aviso mandan. -->
+  <style is:inline>:where(#cc-main){position:fixed;left:0;bottom:0}</style>
   <title>{fullTitle}</title>
   <meta name="description" content={description} />
   <meta name="robots" content={robotsContent} />
