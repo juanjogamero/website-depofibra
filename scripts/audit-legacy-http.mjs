@@ -12,6 +12,7 @@ const routes = [
   ['/depositos-poliester-valencia.html', '/depositos/valencia/'],
   ['/fosas-septicas-sevilla.html', '/fosas-septicas/sevilla/'],
   ['/depositos-agua-murcia.html', '/depositos/murcia/'],
+  ['/piscinas-poliester-badajoz.html', '/piscinas/extremadura/'],
 ];
 const detail = [];
 const extractTag = (html, token) =>

@@ -1,0 +1,108 @@
+---
+/**
+ * Piscinas de poliéster en Extremadura. Destino de la antigua /piscinas-poliester-badajoz.html,
+ * que seguía recibiendo búsquedas de Badajoz, Zafra, Don Benito, etc. (Search Console, 24/12/2026).
+ * Sin sede, instaladores ni transporte propio en la zona: no afirmarlo.
+ * Fuentes:
+ *  - Suelo: perfil S060 (El Frontón, Almendralejo), Sociedad Española de la Ciencia del Suelo.
+ *  - Permisos: Ley 11/2018 (LOTUS), arts. 69 y 146, y nota jurídica del SAAEL (Diputación de Cáceres).
+ */
+import CategoryInterior from '../../../components/CategoryInterior.astro';
+import { poolModels, poolSurface } from '../../../data/poolModels';
+
+const number = (value: number) => value.toLocaleString('es-ES', { maximumFractionDigits: 2 });
+/** Parcela ocupada con una franja libre de 1 m alrededor de la medida nominal. */
+const plot = (length: number, width: number) =>
+  `${number(length + 2)} × ${number(width + 2)} m (${number((length + 2) * (width + 2))} m²)`;
+
+const page = {
+  nav: 'piscinas',
+  title: 'Piscinas de poliéster en Extremadura',
+  seoTitle: 'Piscinas prefabricadas en Badajoz y Extremadura | Depofibra',
+  canonicalPath: '/piscinas/extremadura/',
+  breadcrumb: 'Piscinas en Extremadura',
+  localLink: { href: '/blog/piscina-poliester-antes-de-comprar/', label: 'Cinco comprobaciones antes de comprar una piscina de poliéster' },
+  eyebrow: 'BADAJOZ Y CÁCERES · PISCINAS PREFABRICADAS',
+  description: 'Piscinas prefabricadas de poliéster para Badajoz y Cáceres, de 3 × 2 a 7 × 3 m. Qué mirar del terreno arcilloso, los permisos y la entrega.',
+  intro: 'Cinco medidas de piscina de poliéster, de 3 × 2 a 7 × 3 m, con entrega a consultar en tu municipio de Badajoz o Cáceres. Aquí tienes lo que cambia al ponerla en Extremadura: el terreno, el permiso y el acceso del vaso, que llega de una pieza.',
+  items: poolModels.map((model) => ({
+    id: `extremadura-${model.slug}`,
+    name: model.shortName,
+    specification: `${number(poolSurface(model))} M² DE AGUA`,
+    subtitle: `${number(poolSurface(model))} m² de lámina de agua. Medida nominal, a confirmar.`,
+    image: model.gallery[0].src,
+    href: `/piscinas/${model.slug}/`,
+    visualType: 'photo',
+    tags: [],
+    detail: `Con 1 m libre alrededor ocupa ${plot(model.lengthM, model.widthM)} de parcela. El paso hasta el hueco debe admitir un vaso de ${number(model.widthM)} m de ancho nominal, más el margen de maniobra.`,
+    quoteProduct: 'Piscina',
+    quoteNote: `Extremadura: piscina ${model.measure} (modelo y dimensiones a confirmar)`,
+  })),
+  note: 'Fotografías de referencia por medida; no son instalaciones en Extremadura. Medidas, profundidad, equipamiento y disponibilidad se confirman antes de presupuestar. Depofibra atiende desde Casariche (Sevilla) y no tiene tienda en Extremadura.',
+  guideTitle: 'Qué cambia al poner una piscina en Extremadura',
+  guideDescription: 'El vaso es el mismo que en cualquier otro sitio. Lo que conviene resolver antes de comprarlo es dónde se apoya, qué permiso pide tu ayuntamiento y por dónde entra.',
+  guideRows: [
+    {
+      title: 'Tierra de Barros: arcilla que se mueve',
+      detail: 'En un perfil de suelo estudiado en Almendralejo, la arcilla va del 47 % al 58 % en los primeros 120 cm, y se abren grietas desde la superficie en época seca. Es un suelo que se hincha con el agua y se retrae al secarse. Si tu parcela es de barros, pide a quien haga la obra que estudie el terreno, el drenaje y el relleno antes de excavar.',
+    },
+    {
+      title: 'Otras zonas, otro terreno',
+      detail: 'Ese dato es de un punto concreto y no vale para toda la región. En otra comarca puedes encontrar roca, arena o agua a poca profundidad, y cada caso cambia la excavación. Una cata en el sitio exacto del hueco evita sorpresas.',
+    },
+    {
+      title: 'Casa en el pueblo: pregunta por la licencia',
+      detail: 'La ley del suelo extremeña (LOTUS) somete a licencia de obras la colocación de instalaciones prefabricadas, sean provisionales o permanentes. Tu ayuntamiento confirma el trámite, los documentos y la distancia a linderos que pide el planeamiento.',
+    },
+    {
+      title: 'Parcela en el campo: un paso más',
+      detail: 'En suelo rústico, los usos sujetos a calificación rústica necesitan obtenerla antes de la licencia o la comunicación municipal. Consulta si tu caso la requiere antes de encargar el vaso, porque puede condicionar que se autorice la piscina.',
+    },
+    {
+      title: 'Entrega en Badajoz o Cáceres',
+      detail: 'El transporte se estudia según modelo, código postal y acceso. Mide portones, calles, cables y ramas, y prevé la descarga: el transporte estándar no la incluye.',
+    },
+  ],
+  faqs: [
+    {
+      question: '¿Lleváis piscinas prefabricadas a Badajoz y Cáceres?',
+      answer: 'Podemos estudiar la entrega en cualquier municipio de las dos provincias. Depende del modelo, del código postal y de si el camión puede llegar y maniobrar. Se confirma en el presupuesto, no antes.',
+    },
+    {
+      question: '¿Tenéis tienda o exposición en Extremadura?',
+      answer: 'No. Depofibra atiende desde Casariche (Sevilla), con visitas solo con cita previa. La consulta y el presupuesto se pueden hacer por WhatsApp, teléfono o formulario.',
+    },
+    {
+      question: '¿Instaláis la piscina?',
+      answer: 'No la des por incluida. El presupuesto parte del vaso; excavación, base, montaje, depuración y remates son trabajos aparte salvo que figuren por escrito. Si la quieres instalada, dilo al pedir presupuesto.',
+    },
+    {
+      question: '¿Hace falta licencia para una piscina prefabricada en Extremadura?',
+      answer: 'Cuenta con ello y pregunta en tu ayuntamiento antes de comprar. La LOTUS sujeta a licencia la ubicación de instalaciones prefabricadas, y en suelo rústico puede hacer falta además la calificación rústica previa.',
+    },
+    {
+      question: '¿Se puede enterrar una piscina de poliéster en terreno de barros?',
+      answer: 'No se puede asegurar sin ver el terreno. Una arcilla que se hincha y se retrae empuja y mueve lo que tiene al lado, así que un profesional debe definir la excavación, el drenaje y el relleno, siguiendo las instrucciones del fabricante del vaso.',
+    },
+    {
+      question: '¿Cuánto cuesta una piscina de poliéster en Badajoz?',
+      answer: 'Depende del modelo, el equipamiento, el transporte hasta tu localidad y lo que quede incluido. Para comparar ofertas, pide por separado vaso, depuración, transporte, descarga, excavación y montaje.',
+    },
+  ],
+};
+---
+<CategoryInterior {...page}>
+  <div slot="related-destinations" class="ext-links">
+    <p>
+      <strong>Fuentes:</strong> <a href="https://secs.com.es/pdf/S060.PDF" rel="noopener">perfil de suelo de Almendralejo</a> (Sociedad Española de la Ciencia del Suelo), <a href="https://www.boe.es/buscar/act.php?id=BOE-A-2019-1790" rel="noopener">Ley 11/2018, LOTUS</a> (BOE) y <a href="https://saael.dip-caceres.es/wp-content/uploads/sites/5/2022/11/2022-08-31-INSTALACION-DE-MOBIL-HOME-EN-FINCA-PRIVADA-DE-SUELO-RUSTICO.pdf" rel="noopener">nota sobre instalaciones prefabricadas</a> (Diputación de Cáceres). Consultadas el 24 de diciembre de 2026. Esta información es orientativa.
+    </p>
+    <p>
+      ¿Buscas un depósito de agua? Mira los <a href="/depositos/badajoz/">depósitos de poliéster en Badajoz</a>.
+    </p>
+  </div>
+</CategoryInterior>
+
+<style>
+  .ext-links p { font-size: 14px; line-height: 1.7; color: var(--color-gray-600); margin-top: 14px; }
+  .ext-links a { color: var(--color-primary); text-decoration: underline; text-underline-offset: 3px; }
+</style>
