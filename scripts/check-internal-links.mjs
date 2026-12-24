@@ -142,7 +142,7 @@ const legacyDirectFiles = new Map([
   ['blog/normativa-fosas-septicas-2026.html', '/blog/normativa-fosas-septicas-2026-permisos-documentacion/'],
   ['blog/mantenimiento-piscina-poliester.html', '/blog/mantenimiento-piscina-poliester/'],
   ['blog/guia-tecnica-prfv.html', '/blog/que-es-prfv-depositos-fibra-vidrio/'],
-  ['piscinas-poliester-badajoz.html', '/piscinas/'],
+  ['piscinas-poliester-badajoz.html', '/piscinas/extremadura/'],
 ]);
 for (const [legacy, destination] of legacyDirectFiles) {
   const file = path.join(output, legacy);
@@ -860,6 +860,19 @@ const fosasCategory = targetFile('/fosas-septicas/');
 if (!fosasCategory ||
     !content(fosasCategory).includes('href="/fosas-septicas/sevilla/"')) {
   errors.push('SEO fosas Sevilla: falta enlace desde categoría');
+}
+
+// Piscinas en Extremadura: destino de la antigua página de Badajoz, sin sede ni instalación prometidas.
+const extremaduraPools = targetFile('/piscinas/extremadura/');
+if (!extremaduraPools) errors.push('SEO piscinas Extremadura: falta la página');
+else {
+  const html = content(extremaduraPools);
+  for (const required of ['https://depofibra.com/piscinas/extremadura/', 'Piscinas de poliéster en Extremadura', 'secs.com.es/pdf/S060.PDF',
+    'no tiene tienda en Extremadura', 'href="/piscinas/6x3/"', 'href="/depositos/badajoz/"', 'open-quote-trigger']) {
+    if (!html.includes(required)) errors.push('SEO piscinas Extremadura: falta ' + required);
+  }
+  if (/somos fabricantes|nuestra fábrica|\d\s?€/i.test(html)) errors.push('Veracidad piscinas Extremadura: fabricación o precio no permitido');
+  if (!content(targetFile('/piscinas/')).includes('href="/piscinas/extremadura/"')) errors.push('SEO piscinas Extremadura: falta enlace desde /piscinas/');
 }
 
 // SEO/GEO: página comercial singular para necesidades de configuración;

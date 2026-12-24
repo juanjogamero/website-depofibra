@@ -63,4 +63,11 @@ const page = {
   ]
 };
 ---
-<CategoryInterior {...page} />
+<CategoryInterior {...page}>
+  <p slot="related-destinations" class="pool-zone">¿La quieres en Badajoz o Cáceres? Mira qué cambia con el terreno, los permisos y la entrega de <a href="/piscinas/extremadura/">piscinas de poliéster en Extremadura</a>.</p>
+</CategoryInterior>
+
+<style>
+  .pool-zone { font-size: 15px; line-height: 1.7; color: var(--color-gray-600); margin-top: 14px; }
+  .pool-zone a { color: var(--color-primary); text-decoration: underline; text-underline-offset: 3px; }
+</style>

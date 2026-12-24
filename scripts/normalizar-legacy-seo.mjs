@@ -33,7 +33,7 @@ const oldToNew = new Map([
   ['blog/normativa-fosas-septicas-2026.html', '/blog/normativa-fosas-septicas-2026-permisos-documentacion/'],
   ['blog/mantenimiento-piscina-poliester.html', '/blog/mantenimiento-piscina-poliester/'],
   ['blog/guia-tecnica-prfv.html', '/blog/que-es-prfv-depositos-fibra-vidrio/'],
-  ['piscinas-poliester-badajoz.html', '/piscinas/'],
+  ['piscinas-poliester-badajoz.html', '/piscinas/extremadura/'],
 ]);
 
 for (const [oldPath, destination] of oldToNew) {
